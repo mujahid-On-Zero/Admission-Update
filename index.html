@@ -309,6 +309,7 @@
     }
     .badge-open { background: var(--success-bg); color: var(--success-text); }
     .badge-soon { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-closed { background: var(--danger-bg); color: var(--danger-text); }
     .badge-2nd { background: var(--card-sub); color: var(--muted); border: 1px solid var(--border); }
 
     /* Live Pulse Animation */
@@ -491,7 +492,7 @@
       color: inherit;
     }
 
-    /* Compact Promo Buttons Block (No "বিজ্ঞাপন" Label) */
+    /* Compact Promo Buttons Block */
     .promo-showcase-block {
       background: var(--card);
       border: 1px solid var(--border);
@@ -529,7 +530,6 @@
       transform: scale(0.99);
     }
 
-    /* Subtle Glass Shine Sweep Effect */
     .promo-fancy-btn::after {
       content: "";
       position: absolute;
@@ -708,6 +708,10 @@
       background: #f59e0b;
       box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
     }
+    .v-timeline-dot.closed {
+      background: #dc2626;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.3);
+    }
     @keyframes dotPulse {
       0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
       70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
@@ -762,7 +766,7 @@
       opacity: 0.88;
     }
 
-    /* Exam Timeline Cards (Desktop & Mobile Responsive) */
+    /* Exam Timeline Cards */
     .exam-row-compact {
       background: var(--card-sub);
       border: 1px solid var(--border);
@@ -927,7 +931,7 @@
     .inline-feedback.error { display: block; background: var(--danger-bg); color: var(--danger-text); }
     .inline-feedback.success { display: block; background: var(--success-bg); color: var(--success-text); }
 
-    /* Details Page View & Update Log View (Same Tab) */
+    /* Details Page View & Update Log View */
     .hidden { display: none !important; }
     .top-nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .btn-back {
@@ -945,7 +949,7 @@
       cursor: pointer;
     }
 
-    /* Pinned (Sticky) Side Horizontal Scrolling Unit Tabs on Details Page with Gap */
+    /* Pinned (Sticky) Side Horizontal Scrolling Unit Tabs on Details Page */
     .unit-tabs-sticky {
       position: sticky;
       top: 114px;
@@ -1267,7 +1271,7 @@
       line-height: 1.55;
     }
 
-    /* User-Friendly Marks Distribution Section + Visual Breakdown Bar + Sub-Sections */
+    /* User-Friendly Marks Distribution Section */
     .marks-highlights {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1285,7 +1289,6 @@
     .mark-metric small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
     .mark-metric b { display: block; font-size: 0.92rem; color: var(--primary); margin-top: 2px; line-height: 1.3; }
 
-    /* Visual Marks Ratio Bar */
     .marks-ratio-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1313,7 +1316,6 @@
     .marks-seg-mcq { background: var(--primary); height: 100%; }
     .marks-seg-sec { background: var(--accent); height: 100%; }
 
-    /* Separate MCQ & Written/Practical Sub-Sections */
     .marks-sub-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1397,7 +1399,6 @@
       line-height: 1.45;
     }
 
-    /* Mobile-Specific User-Friendly Adjustments (<= 600px) */
     @media (max-width: 600px) {
       .detail-card { padding: 14px 12px; }
       .info-box { padding: 12px 10px; }
@@ -1572,7 +1573,7 @@
       opacity: 0.88;
     }
 
-    /* Prev/Next University Navigation Buttons on Details Page */
+    /* Prev/Next University Navigation Buttons */
     .uni-pager-bar {
       margin-top: 14px;
       display: grid;
@@ -1719,192 +1720,6 @@
       flex-shrink: 0;
       margin-top: 2px;
     }
-
-    /* AI Section Banner (Placed Directly Above Website Version Pill) */
-    .pre-footer-ai-wrapper {
-      max-width: 860px;
-      margin: 8px auto 0;
-      padding: 0 16px;
-    }
-    .ai-entry-banner {
-      background: var(--header-bg);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .ai-entry-banner:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.25);
-    }
-    .ai-entry-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-    .ai-entry-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-    .ai-entry-text h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 2px;
-    }
-    .ai-entry-text p {
-      font-size: 0.8rem;
-      opacity: 0.9;
-      line-height: 1.35;
-    }
-    .ai-entry-cta {
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-    }
-
-    /* AI Details Chat Interface */
-    .ai-quick-prompts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-    .ai-prompt-chip {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(30, 64, 175, 0.2);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .ai-prompt-chip:hover {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    [data-theme="dark"] .ai-prompt-chip:hover { color: #0f172a; }
-
-    .ai-chat-window {
-      background: var(--card-sub);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      height: 360px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .ai-msg-row {
-      display: flex;
-      flex-direction: column;
-      max-width: 86%;
-    }
-    .ai-msg-row.user {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-    .ai-msg-row.bot {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
-    .ai-msg-bubble {
-      padding: 9px 13px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      line-height: 1.55;
-      word-break: break-word;
-    }
-    .ai-msg-row.user .ai-msg-bubble {
-      background: var(--primary);
-      color: #ffffff;
-      border-bottom-right-radius: 3px;
-    }
-    [data-theme="dark"] .ai-msg-row.user .ai-msg-bubble { color: #0f172a; }
-    .ai-msg-row.bot .ai-msg-bubble {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 3px;
-    }
-    .ai-yt-link-btn {
-      display: inline-block;
-      margin: 4px 0;
-      padding: 4px 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(15, 118, 110, 0.25);
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .ai-yt-link-btn:hover { opacity: 0.88; }
-
-    .ai-input-bar {
-      display: flex;
-      gap: 8px;
-    }
-    .ai-input-bar input {
-      flex: 1;
-      padding: 10px 13px;
-      border: 1.5px solid var(--border);
-      background: var(--card-sub);
-      color: var(--text);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    .ai-input-bar input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-    .ai-send-btn {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .ai-send-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    [data-theme="dark"] .ai-send-btn { color: #0f172a; }
 
     /* Pre-Footer Update Banner Link & Install App Card */
     .pre-footer-update {
@@ -2074,22 +1889,23 @@
       <section id="universitiesSec">
         <input type="text" id="searchInput" class="search-box" placeholder="বিশ্ববিদ্যালয় খুঁজুন (যেমন: ঢাবি, রাবি, চবি, জাবি, গুচ্ছ, BUP)..." />
 
-        <!-- ফিল্টার অপশন (পছন্দের সেভ করা সহ) -->
+        <!-- ফিল্টার অপশন (পছন্দের সেভ করা ও আবেদন শেষ সহ) -->
         <div class="status-filters">
           <button class="status-filter-btn active" data-sfilter="all">সব</button>
           <button class="status-filter-btn" data-sfilter="saved">★ পছন্দের তালিকা</button>
           <button class="status-filter-btn" data-sfilter="secondTime">সেকেন্ড টাইম আছে</button>
           <button class="status-filter-btn" data-sfilter="open">আবেদন চলমান</button>
           <button class="status-filter-btn" data-sfilter="upcoming">আবেদন আসন্ন</button>
+          <button class="status-filter-btn" data-sfilter="closed">আবেদন শেষ</button>
         </div>
 
         <div class="uni-grid" id="uniGrid"></div>
       </section>
 
-      <!-- আকর্ষণীয় প্রোমো বাটন ব্লক (বিশ্ববিদ্যালয় গ্রিড ও ভর্তি রোডম্যাপের মাঝখানে) -->
+      <!-- আকর্ষণীয় প্রোমো বাটন ব্লক -->
       <div class="promo-showcase-block" id="homePromoContainer"></div>
 
-      <!-- ১ম ধাপ: হোমপেইজে নতুন সেকশন (বিভিন্ন বিশ্ববিদ্যালয়ের প্রস্তুতি নিন) -->
+      <!-- হোমপেইজে নতুন সেকশন (বিভিন্ন বিশ্ববিদ্যালয়ের প্রস্তুতি নিন) -->
       <section class="prep-home-section" id="prepSec">
         <div class="prep-home-copy">
           <span class="prep-home-badge">🎓 ফোকাস অনলাইন ক্লাস আর্কাইভ</span>
@@ -2224,13 +2040,11 @@
           <span class="badge badge-open"><span class="live-pulse"></span> ওয়েবসাইট প্লেয়ার</span>
         </div>
 
-        <!-- ২০২৬ সেশনের ক্লাস সংক্রান্ত স্পষ্ট নোটিশ -->
         <div class="special-condition-box" style="margin-bottom: 14px;">
           <h3>📌 ২০২৬ সেশনের ক্লাস সংক্রান্ত জরুরি বিজ্ঞপ্তি</h3>
           <p>২০২৬ সেশনের নতুন ক্লাসগুলো এই ওয়েবসাইটে দেওয়া হবে না; এগুলো শুধুমাত্র <strong>ফোকাসের অফিশিয়াল ওয়েবসাইটে ভর্তিকৃত শিক্ষার্থীদের</strong> জন্য সংরক্ষিত। এখানে বিগত বছরের উন্মুক্ত ক্লাসগুলো বিষয়ভিত্তিকভাবে সাজানো রয়েছে।</p>
         </div>
 
-        <!-- বিষয়ভিত্তিক ক্লাসের তালিকা -->
         <div id="prepSubjectsContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
       </article>
     </div>
@@ -2264,7 +2078,6 @@
           <span class="badge badge-open"><span class="live-pulse"></span> লাইভ লগ</span>
         </div>
 
-        <!-- Horizontal Scrolling University Filter for Updates -->
         <div class="update-filter-scroll" id="updateFilterBar">
           <button type="button" class="update-uni-pill-btn active" data-ufilter="ALL">সব আপডেট</button>
           <button type="button" class="update-uni-pill-btn" data-ufilter="DU">DU</button>
@@ -2282,62 +2095,7 @@
       </article>
     </div>
 
-    <!-- চতুর্থ পেইজ: AI ভর্তি সহায়িকা ও ক্লাস সার্চ ডিটেইলস পেইজ -->
-    <div id="aiChatView" class="hidden">
-      <div class="top-nav-bar">
-        <button class="btn-back" onclick="goHome(true)">← মূল পাতায় ফিরে যান</button>
-      </div>
-
-      <article class="detail-card">
-        <div class="detail-header">
-          <div>
-            <h2>🤖 AI ভর্তি সহায়িকা ও ক্লাস সার্চ</h2>
-            <span>ফোকাস ও নির্দিষ্ট ৩টি ইউটিউব চ্যানেল থেকে ক্লাস খুঁজে নাও এবং ভর্তির তথ্য জানো</span>
-          </div>
-          <span class="badge badge-open"><span class="live-pulse"></span> Gemini AI</span>
-        </div>
-
-        <!-- কুইক প্রশ্ন বাটন -->
-        <div class="ai-quick-prompts">
-          <button type="button" class="ai-prompt-chip" onclick="sendQuickAiPrompt('রাজশাহী বিশ্ববিদ্যালয়ের ইংরেজি ক্লাস দাও')">📚 রাবির ইংরেজি ক্লাস</button>
-          <button type="button" class="ai-prompt-chip" onclick="sendQuickAiPrompt('ঢাকা বিশ্ববিদ্যালয়ের আবেদনের শেষ তারিখ কবে?')">📅 ঢাবির আবেদনের শেষ সময়</button>
-          <button type="button" class="ai-prompt-chip" onclick="sendQuickAiPrompt('জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের গণিত ও মানসিক দক্ষতা ক্লাস দাও')">🧮 জাবির গণিত ও আইকিউ ক্লাস</button>
-          <button type="button" class="ai-prompt-chip" onclick="sendQuickAiPrompt('গুচ্ছের সাধারণ জ্ঞান ক্লাস খুঁজে দাও')">🌍 গুচ্ছের জিকে ক্লাস</button>
-        </div>
-
-        <!-- চ্যাট মেসেজ বক্স -->
-        <div class="ai-chat-window" id="aiChatMessages">
-          <div class="ai-msg-row bot">
-            <div class="ai-msg-bubble">
-              আসসালামু আলাইকুম! আমি তোমার <strong>AI ভর্তি সহায়িকা</strong>।<br>
-              তুমি আমাকে নির্দিষ্ট ৩টি ইউটিউব চ্যানেল থেকে যেকোনো বিষয় বা বিশ্ববিদ্যালয়ের ক্লাস খুঁজে দিতে বলতে পারো, অথবা ভর্তি পরীক্ষার তারিখ, ফি ও জিপিএ যোগ্যতা সম্পর্কে প্রশ্ন করতে পারো।
-            </div>
-          </div>
-        </div>
-
-        <!-- ইনপুট বার -->
-        <form class="ai-input-bar" id="aiChatForm">
-          <input type="text" id="aiChatInput" placeholder="যেমন: চবির বাংলা ক্লাস দাও অথবা জবির পরীক্ষা কবে?" autocomplete="off" required />
-          <button type="submit" class="ai-send-btn" id="aiSendBtn">পাঠান ➤</button>
-        </form>
-      </article>
-    </div>
-
   </main>
-
-  <!-- AI সহায়িকা সেকশন (ওয়েবসাইট ভার্সনের ঠিক উপরে) -->
-  <div class="pre-footer-ai-wrapper" id="preFooterAiSection">
-    <div class="ai-entry-banner" role="button" tabindex="0" onclick="openAiPage(true)">
-      <div class="ai-entry-left">
-        <div class="ai-entry-icon">🤖</div>
-        <div class="ai-entry-text">
-          <h4>AI ভর্তি সহায়িকা ও ক্লাস সার্চ</h4>
-          <p>যেকোনো ক্লাসের ভিডিও খুঁজে পেতে বা ভর্তি তথ্য জানতে কথা বলো</p>
-        </div>
-      </div>
-      <span class="ai-entry-cta">চ্যাট চালু করুন →</span>
-    </div>
-  </div>
 
   <!-- Pre-Footer Update Version Link -->
   <div class="pre-footer-update">
@@ -2346,7 +2104,7 @@
     </a>
   </div>
 
-  <!-- Add to Home Screen / Install App Card (Above Footer, Below Update Log) -->
+  <!-- Add to Home Screen / Install App Card -->
   <div class="install-app-wrapper" id="installAppSection">
     <div class="install-app-card">
       <div class="install-app-text">
@@ -2371,7 +2129,7 @@
     </p>
   </footer>
 
-  <!-- External Data File (Contains admissionData, promoButtonsData, siteUpdates, sameDayClashes & prepCourseData) -->
+  <!-- External Data File -->
   <script src="data.js"></script>
 
   <script>
@@ -2430,8 +2188,9 @@
       });
     })();
 
-    /* Render Attractive Promo Buttons by Context ('home' or uni.id) */
+    /* Render Attractive Promo Buttons */
     function buildPromoButtonsHtml(contextKey) {
+      if (typeof promoButtonsData === "undefined") return "";
       const matched = promoButtonsData.filter(item => {
         if (contextKey === "home") return item.showOnHome;
         if (item.onlyUni) return item.onlyUni === contextKey;
@@ -2465,9 +2224,26 @@
       return String(str).replace(/\d/g, d => bn[d]);
     }
 
+    /* Automatic Application Status Detection based on ISO Dates */
+    function getDynamicAppStatus(uni) {
+      if (!uni.applyStartISO || !uni.applyEndISO) {
+        return uni.appStatus || "upcoming";
+      }
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startParts = uni.applyStartISO.split("-").map(Number);
+      const endParts = uni.applyEndISO.split("-").map(Number);
+      const startDate = new Date(startParts[0], startParts[1] - 1, startParts[2]);
+      const endDate = new Date(endParts[0], endParts[1] - 1, endParts[2]);
+
+      if (todayMid < startDate) return "upcoming";
+      if (todayMid <= endDate) return "open";
+      return "closed";
+    }
+
     /* Live Countdown Helper for Application & Exam Dates */
     function getAutoApplyNote(uni) {
-      if (!uni.applyStartISO || !uni.applyEndISO) return uni.applyNote;
+      if (!uni.applyStartISO || !uni.applyEndISO) return uni.applyNote || "";
       const now = new Date();
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const startParts = uni.applyStartISO.split("-").map(Number);
@@ -2538,6 +2314,7 @@
     }
 
     function updateFooterPill() {
+      if (typeof siteUpdates === "undefined") return;
       const latest = siteUpdates[0];
       if (!latest) return;
       const meta = formatUpdateMeta(latest.timestamp);
@@ -2583,8 +2360,6 @@
     const updatesView = document.getElementById("updatesView");
     const prepUnisView = document.getElementById("prepUnisView");
     const prepClassesView = document.getElementById("prepClassesView");
-    const aiChatView = document.getElementById("aiChatView");
-    const preFooterAiSection = document.getElementById("preFooterAiSection");
     const uniGrid = document.getElementById("uniGrid");
     const detailContent = document.getElementById("detailContent");
     const unitTabsContainer = document.getElementById("unitTabsContainer");
@@ -2605,8 +2380,6 @@
       detailView.classList.add("hidden");
       updatesView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
-      aiChatView.classList.add("hidden");
-      preFooterAiSection.classList.remove("hidden");
       prepUnisView.classList.remove("hidden");
 
       document.title = "বিভিন্ন বিশ্ববিদ্যালয়ের ভর্তি প্রস্তুতি | Admission Update";
@@ -2667,8 +2440,6 @@
       detailView.classList.add("hidden");
       updatesView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
-      aiChatView.classList.add("hidden");
-      preFooterAiSection.classList.remove("hidden");
       prepClassesView.classList.remove("hidden");
 
       document.title = `${course.fullName} — ভর্তি প্রস্তুতি ক্লাস`;
@@ -2727,113 +2498,6 @@
       }
     }
 
-    /* Open AI Chat Details Page */
-    function openAiPage(pushHistory = true) {
-      selectedUniId = null;
-      homeView.classList.add("hidden");
-      detailView.classList.add("hidden");
-      updatesView.classList.add("hidden");
-      prepUnisView.classList.add("hidden");
-      prepClassesView.classList.add("hidden");
-      preFooterAiSection.classList.add("hidden");
-      aiChatView.classList.remove("hidden");
-
-      document.title = "AI ভর্তি সহায়িকা ও ক্লাস সার্চ | Admission Update";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (pushHistory) {
-        history.pushState({ aiChat: true }, "", "#ai");
-      }
-    }
-
-    /* Build Site Context Summary for Gemini */
-    function buildSiteContextForAi() {
-      if (typeof admissionData === "undefined") return "";
-      return admissionData.map(u => {
-        const unitsSummary = u.units.map(un => `${un.tabLabel}: আসন ${un.totalSeats}, পরীক্ষা ${un.examDate}, ফি ${un.appFee}, মানবিক GPA ${un.gpa.humanities.total}`).join(" | ");
-        return `${u.fullName}: আবেদন ${u.applyTimeline} (${u.secondTime ? "সেকেন্ড টাইম আছে" : "শুধু ২০২৬ ব্যাচ"}) -> ${unitsSummary}`;
-      }).join("\n");
-    }
-
-    /* Format AI Text with Clickable YouTube Links & Line Breaks */
-    function formatAiResponseHtml(rawText) {
-      const escaped = rawText
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-      const withBold = escaped.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-      const withLinks = withBold.replace(
-        /(https?:\/\/[^\s<]+)/g,
-        '<a href="$1" class="ai-yt-link-btn" target="_blank" rel="noopener noreferrer">▶ ভিডিওটি দেখুন ↗</a>'
-      );
-      return withLinks.replace(/\n/g, "<br>");
-    }
-
-    function appendAiChatBubble(text, sender) {
-      const box = document.getElementById("aiChatMessages");
-      if (!box) return null;
-      const row = document.createElement("div");
-      row.className = `ai-msg-row ${sender}`;
-      const bubble = document.createElement("div");
-      bubble.className = "ai-msg-bubble";
-      bubble.innerHTML = sender === "bot" ? formatAiResponseHtml(text) : text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      row.appendChild(bubble);
-      box.appendChild(row);
-      box.scrollTop = box.scrollHeight;
-      return bubble;
-    }
-
-    async function handleAiUserQuery(userText) {
-      const trimmed = userText.trim();
-      if (!trimmed) return;
-
-      const inputEl = document.getElementById("aiChatInput");
-      const sendBtn = document.getElementById("aiSendBtn");
-
-      appendAiChatBubble(trimmed, "user");
-      inputEl.value = "";
-      inputEl.disabled = true;
-      sendBtn.disabled = true;
-
-      const loadingBubble = appendAiChatBubble("অনুসন্ধান করা হচ্ছে, একটু অপেক্ষা করো...", "bot");
-
-      try {
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: trimmed,
-            siteContext: buildSiteContextForAi()
-          })
-        });
-
-        const data = await res.json();
-        if (res.ok && data.reply) {
-          loadingBubble.innerHTML = formatAiResponseHtml(data.reply);
-        } else {
-          loadingBubble.innerHTML = data.error || "দুঃখিত, এই মুহূর্তে উত্তর পাওয়া যায়নি। API Key সেটআপ করা আছে কি না যাচাই করো।";
-        }
-      } catch (err) {
-        loadingBubble.innerHTML = "নেটওয়ার্ক বা সার্ভার সংযোগে সমস্যা হচ্ছে। একটু পর আবার চেষ্টা করো।";
-      } finally {
-        inputEl.disabled = false;
-        sendBtn.disabled = false;
-        inputEl.focus();
-        const box = document.getElementById("aiChatMessages");
-        if (box) box.scrollTop = box.scrollHeight;
-      }
-    }
-
-    function sendQuickAiPrompt(promptText) {
-      handleAiUserQuery(promptText);
-    }
-
-    document.getElementById("aiChatForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inputEl = document.getElementById("aiChatInput");
-      handleAiUserQuery(inputEl.value);
-    });
-
     /* Theme Switcher (Round Color Dots) */
     function setTheme(themeName) {
       document.documentElement.setAttribute("data-theme", themeName);
@@ -2852,16 +2516,18 @@
       if (savedTheme) setTheme(savedTheme);
     } catch (e) {}
 
-    /* Render Home University Cards (Same Tab Navigation + Bookmark Star) */
+    /* Render Home University Cards (Auto Status + Bookmark Star) */
     function renderHome() {
       uniGrid.innerHTML = "";
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = admissionData.filter(uni => {
+        const dynamicStatus = getDynamicAppStatus(uni);
         if (statusFilter === "saved" && !bookmarkedUnis.includes(uni.id)) return false;
         if (statusFilter === "secondTime" && !uni.secondTime) return false;
-        if (statusFilter === "open" && uni.appStatus !== "open") return false;
-        if (statusFilter === "upcoming" && uni.appStatus !== "upcoming") return false;
+        if (statusFilter === "open" && dynamicStatus !== "open") return false;
+        if (statusFilter === "upcoming" && dynamicStatus !== "upcoming") return false;
+        if (statusFilter === "closed" && dynamicStatus !== "closed") return false;
 
         if (q !== "") {
           const unitText = uni.units.map(u => `${u.tabLabel} ${u.unitName}`).join(" ");
@@ -2880,11 +2546,17 @@
       }
 
       filtered.forEach(uni => {
-        const isOpen = uni.appStatus === "open";
+        const dynamicStatus = getDynamicAppStatus(uni);
         const isSaved = bookmarkedUnis.includes(uni.id);
-        const statusHtml = isOpen
-          ? `<span class="badge badge-open"><span class="live-pulse"></span> আবেদন চলমান</span>`
-          : `<span class="badge badge-soon">আবেদন আসন্ন</span>`;
+        let statusHtml = "";
+
+        if (dynamicStatus === "open") {
+          statusHtml = `<span class="badge badge-open"><span class="live-pulse"></span> আবেদন চলমান</span>`;
+        } else if (dynamicStatus === "upcoming") {
+          statusHtml = `<span class="badge badge-soon">আবেদন আসন্ন</span>`;
+        } else {
+          statusHtml = `<span class="badge badge-closed">আবেদন শেষ</span>`;
+        }
 
         const secondTimeHtml = uni.secondTime
           ? `<span class="badge badge-2nd">সেকেন্ড টাইম আছে</span>`
@@ -2941,18 +2613,25 @@
         container.innerHTML = `
           <div class="v-timeline">
             ${sortedApply.map(uni => {
-              const isOpen = uni.appStatus === "open";
+              const dynamicStatus = getDynamicAppStatus(uni);
               const liveCountdown = getAutoApplyNote(uni);
+              let badgeHtml = "";
+              if (dynamicStatus === "open") {
+                badgeHtml = `<span class="badge badge-open"><span class="live-pulse"></span> ${liveCountdown}</span>`;
+              } else if (dynamicStatus === "upcoming") {
+                badgeHtml = `<span class="badge badge-soon">${liveCountdown}</span>`;
+              } else {
+                badgeHtml = `<span class="badge badge-closed">${liveCountdown}</span>`;
+              }
+
               return `
                 <div class="v-timeline-item">
-                  <span class="v-timeline-dot ${isOpen ? 'open' : 'soon'}"></span>
+                  <span class="v-timeline-dot ${dynamicStatus}"></span>
                   <div class="v-tl-top">
                     <a href="#${uni.id}" class="v-tl-uni-link" onclick="event.preventDefault(); openDetailPage('${uni.id}', true)">
                       ${uni.fullName} →
                     </a>
-                    ${isOpen
-                      ? `<span class="badge badge-open"><span class="live-pulse"></span> ${liveCountdown}</span>`
-                      : `<span class="badge badge-soon">${liveCountdown}</span>`}
+                    ${badgeHtml}
                   </div>
                   <div class="v-tl-bottom">
                     <span class="v-tl-date-pill">📅 ${uni.applyTimeline}</span>
@@ -3110,8 +2789,6 @@
       updatesView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
-      aiChatView.classList.add("hidden");
-      preFooterAiSection.classList.remove("hidden");
       detailView.classList.remove("hidden");
       renderDetail();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3126,8 +2803,6 @@
       detailView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
-      aiChatView.classList.add("hidden");
-      preFooterAiSection.classList.remove("hidden");
       updatesView.classList.remove("hidden");
       renderUpdatesPage();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3184,8 +2859,7 @@
       const wasSubView = !detailView.classList.contains("hidden")
         || !updatesView.classList.contains("hidden")
         || !prepUnisView.classList.contains("hidden")
-        || !prepClassesView.classList.contains("hidden")
-        || !aiChatView.classList.contains("hidden");
+        || !prepClassesView.classList.contains("hidden");
       const prepPlayer = document.getElementById("prepMainPlayer");
       if (prepPlayer) prepPlayer.src = "";
 
@@ -3194,8 +2868,6 @@
       updatesView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
-      aiChatView.classList.add("hidden");
-      preFooterAiSection.classList.remove("hidden");
       homeView.classList.remove("hidden");
       document.title = "Admission Update ২০২৬-২৭ | বিশ্ববিদ্যালয় ভর্তি তথ্য ও সহায়িকা";
       renderHome();
@@ -3258,9 +2930,15 @@
         </button>
       `).join("");
 
-      const statusBadge = uni.appStatus === "open"
-        ? `<span class="badge badge-open"><span class="live-pulse"></span> আবেদন চলমান</span>`
-        : `<span class="badge badge-soon">আবেদন আসন্ন</span>`;
+      const dynamicStatus = getDynamicAppStatus(uni);
+      let statusBadge = "";
+      if (dynamicStatus === "open") {
+        statusBadge = `<span class="badge badge-open"><span class="live-pulse"></span> আবেদন চলমান</span>`;
+      } else if (dynamicStatus === "upcoming") {
+        statusBadge = `<span class="badge badge-soon">আবেদন আসন্ন</span>`;
+      } else {
+        statusBadge = `<span class="badge badge-closed">আবেদন শেষ</span>`;
+      }
 
       const examLiveStatus = getAutoExamCountdown(activeUnit.examStartISO);
 
@@ -3310,7 +2988,7 @@
         </div>
       `;
 
-      /* Dynamic Marks Distribution Sub-Sections (MCQ vs Written/Practical) */
+      /* Dynamic Marks Distribution Sub-Sections */
       const secType = activeUnit.marks.secType || "none";
       const hasSecondSection = secType === "written" || secType === "practical";
       const thirdMetricLabel = secType === "practical" ? "ব্যবহারিক অংশ" : "লিখিত অংশ";
@@ -3384,14 +3062,12 @@
         </div>
       `;
 
-      /* Attractive Book & Model Test Promo Buttons Block (Below Section 3 Marks Distribution) */
       const detailPromoHtml = `
         <div class="promo-showcase-block in-details full-span">
           ${buildPromoButtonsHtml(uni.id)}
         </div>
       `;
 
-      /* Optional Collapsible Subject Syllabus Box (e.g. DU B Unit) */
       const syllabusBoxHtml = activeUnit.subjectSyllabus ? `
         <div class="info-box full-span">
           <button type="button" class="syllabus-toggle-btn" onclick="toggleSyllabusBox(this)">
@@ -3409,7 +3085,6 @@
         </div>
       ` : "";
 
-      /* Optional Quota Section (e.g. DU & JU Quotas) */
       const quotaBoxHtml = uni.quotas ? `
         <div class="info-box full-span">
           <h3>৪. কোটা সংক্রান্ত তথ্য</h3>
@@ -3424,7 +3099,6 @@
         </div>
       ` : "";
 
-      /* Unit-Specific Disclaimer Box (For 2025-26 Data or Partial Circulars) */
       const disclaimerBoxHtml = activeUnit.disclaimer ? `
         <div class="unit-disclaimer-box full-span">
           <span>⚠️</span>
@@ -3432,14 +3106,12 @@
         </div>
       ` : "";
 
-      /* Online Helpdesk Link inside Helpline Card (if available) */
       const helpdeskLinkHtml = uni.helpdeskUrl ? `
         <a href="${uni.helpdeskUrl}" class="helpdesk-action-link" target="_blank" rel="noopener noreferrer">
           🛠️ ${uni.helpdeskText || "অনলাইন সহায়তা কেন্দ্রে জমা দিন"} ↗
         </a>
       ` : "";
 
-      /* Two-Tier or Central Office Helpline Section */
       let helplineHtml = "";
       if (activeUnit.unitHelpline && uni.centralOffice) {
         const unitPhonesHtml = activeUnit.unitHelpline.phones.map(p => `
@@ -3530,7 +3202,6 @@
           ${statusBadge}
         </div>
 
-        <!-- Exam Status Strip -->
         <div class="exam-status-strip">
           <span class="exam-status-date">🗓️ ভর্তি পরীক্ষা: ${activeUnit.examDate}</span>
           <span class="exam-status-badge">${examLiveStatus}</span>
@@ -3622,7 +3293,6 @@
           ${disclaimerBoxHtml}
         </div>
 
-        <!-- Organized Official Verification Box -->
         <div class="verify-box">
           <div class="verify-box-title">তথ্য যাচাই করতে বিশ্ববিদ্যালয়ের ভর্তি ওয়েবসাইট ভিজিট করুন।</div>
           <div class="verify-actions-grid">
@@ -3640,7 +3310,6 @@
           ${helplineHtml}
         </div>
 
-        <!-- University Switcher Buttons (Direct University Names) -->
         <div class="uni-pager-bar">
           <button type="button" class="btn-uni-pager" onclick="openDetailPage('${prevUni.id}', true)">
             ← ${prevUni.fullName}
@@ -3650,7 +3319,6 @@
           </button>
         </div>
 
-        <!-- Bottom Share Bar -->
         <div class="share-bottom-bar">
           <div class="share-buttons-group">
             <button type="button" class="btn-share-main" onclick="copyShareLink(this)">🔗 বন্ধুদের সাথে তথ্যটি শেয়ার করো</button>
@@ -3682,8 +3350,7 @@
         if (!detailView.classList.contains("hidden")
           || !updatesView.classList.contains("hidden")
           || !prepUnisView.classList.contains("hidden")
-          || !prepClassesView.classList.contains("hidden")
-          || !aiChatView.classList.contains("hidden")) {
+          || !prepClassesView.classList.contains("hidden")) {
           e.preventDefault();
           goHome(true);
         }
@@ -3725,8 +3392,6 @@
       const prepList = typeof prepCourseData !== "undefined" ? prepCourseData : [];
       if (hashId === "updates") {
         openUpdatesPage(pushHistory);
-      } else if (hashId === "ai") {
-        openAiPage(pushHistory);
       } else if (hashId === "prep") {
         openPrepUnisPage(pushHistory);
       } else if (hashId.startsWith("prep-")) {
