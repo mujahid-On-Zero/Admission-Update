@@ -53,6 +53,14 @@ const DISCLAIMER_25_26 = "২০২৬–২৭ শিক্ষাবর্ষ�
 /* Site Version & Update Log Data */
 const siteUpdates = [
   {
+    version: "v2.2",
+    timestamp: "2026-12-07T12:45:00+06:00",
+    changes: [
+      { uni: "BUP", text: "বিইউপি (BUP)-এর অফিশিয়াল সার্কুলার অনুযায়ী অটোমেটিক আবেদন সময়সীমা (০১ ডিসেম্বর ২০২৬ – ০৫ জানুয়ারি ২০২৭), FASS অনুষদে BA (Hons) in Islamic Studies বিভাগ সংযোজন এবং ইউনিটভিত্তিক সরাসরি শেয়ারযোগ্য লিংক (?uni=bup&unit=Fsss) আপডেট করা হয়েছে।" },
+      { uni: "ALL", text: "হোম পেইজ থেকে AI সেকশন সরিয়ে প্রতিটি বিশ্ববিদ্যালয়ের ইউনিটভিত্তিক কুয়েরি প্যারামিটার রাউটিং (?uni=du&unit=ka) ও স্বয়ংক্রিয় আবেদন স্ট্যাটাস আপডেট যুক্ত করা হয়েছে।" }
+    ]
+  },
+  {
     version: "v2.1",
     timestamp: "2026-11-25T20:40:00+06:00",
     changes: [
@@ -140,13 +148,13 @@ const admissionData = [
     shortName: "ঢাবি",
     fullName: "ঢাকা বিশ্ববিদ্যালয় (DU)",
     summaryText: "ক (বিভাগ পরিবর্তন), খ, গ, চ ও IBA ইউনিট",
-    appStatus: "open",
+    appStatus: "closed",
     secondTime: false,
     applyOrder: 1,
     applyStartISO: "2026-11-11",
     applyEndISO: "2026-11-28",
     applyTimeline: "১১ নভেম্বর – ২৮ নভেম্বর ২০২৬ (শনিবার রাত ১২:০০টা পর্যন্ত বর্ধিত)",
-    applyNote: "আবেদন চলমান (বর্ধিত শেষ সময়: ২৮ নভেম্বর রাত ১২টা)",
+    applyNote: "আবেদন সময়সীমা শেষ",
     website: "https://admission.eis.du.ac.bd/",
     generalCircularUrl: "https://admission.eis.du.ac.bd/bn/gf6s7h89rthg463786e4q6a3b679w6jrn46a",
     helpline: "09666361991",
@@ -170,6 +178,7 @@ const admissionData = [
     lastUpdated: "২৫ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "ka",
         tabLabel: "ক ইউনিট (বিভাগ পরিবর্তন)",
         unitName: "ক ইউনিট (বিজ্ঞান অনুষদ — বিভাগ পরিবর্তন কোটা)",
         pdfUrl: "https://admission.eis.du.ac.bd/bn/b45de047fde97gsg488cadae3cfe8e88dc01",
@@ -224,6 +233,7 @@ const admissionData = [
         specialCondition: "মানবিক ও ব্যবসায় শিক্ষা শাখার শিক্ষার্থীদের জন্য বাংলা, ইংরেজি ও আইসিটি আবশ্যিক এবং গণিত, পরিসংখ্যান, ভূগোল, মনোবিজ্ঞান বা অর্থনীতি হতে যেকোনো ১টি অপশনাল বিষয়ে পরীক্ষা দিতে হবে। শুধুমাত্র ২০২৬ ব্যাচের শিক্ষার্থীরা আবেদন করতে পারবে।"
       },
       {
+        slug: "kha",
         tabLabel: "খ ইউনিট (কলা ও সামাজিক বিজ্ঞান)",
         unitName: "খ ইউনিট (কলা, আইন ও সামাজিক বিজ্ঞান অনুষদ)",
         pdfUrl: "https://admission.eis.du.ac.bd/bn/b45de047fde9788c53fradae3cfe8e88dc02",
@@ -284,6 +294,7 @@ const admissionData = [
         specialCondition: "সকল বিভাগের শিক্ষার্থীদের জন্য একই প্রশ্নপত্র ও নম্বর বণ্টন প্রযোজ্য। শুধুমাত্র ২০২৬ সালে HSC/সমমান উত্তীর্ণ শিক্ষার্থীরা আবেদন করতে পারবে (সেকেন্ড টাইম নেই)।"
       },
       {
+        slug: "ga",
         tabLabel: "গ ইউনিট (ব্যবসায় শিক্ষা)",
         unitName: "গ ইউনিট (ব্যবসায় শিক্ষা অনুষদ — বিজ্ঞান ও মানবিক শাখা)",
         pdfUrl: "https://admission.eis.du.ac.bd/bn/b45de047fde9788cad5h6esae3cfe8e88dc03",
@@ -338,6 +349,7 @@ const admissionData = [
         specialCondition: "বিজ্ঞান ও মানবিক শাখার শিক্ষার্থীদের জন্য নির্ধারিত ১২০টি (বিজ্ঞান ৯৫টি ও মানবিক ২৫টি) আসনে MCQ ৬০ নম্বর (বাংলা আবশ্যিক ১২, ইংরেজি আবশ্যিক ১২, আইসিটি আবশ্যিক ১২ এবং গণিত অথবা অর্থনীতি ২৪) ও লিখিত ৪০ নম্বরের পরীক্ষা অনুষ্ঠিত হয়। শুধু ২০২৬ ব্যাচ আবেদনযোগ্য।"
       },
       {
+        slug: "cha",
         tabLabel: "চ ইউনিট (চারুকলা)",
         unitName: "চ ইউনিট (চারুকলা অনুষদ)",
         pdfUrl: "https://admission.eis.du.ac.bd/bn/b45de047fde97fsgfg8cadaghge3cfe8e88dc05",
@@ -381,6 +393,7 @@ const admissionData = [
         specialCondition: "সকল বিভাগের শিক্ষার্থীদের জন্য একই নম্বর বণ্টন প্রযোজ্য। চ ইউনিটের ভর্তি পরীক্ষা বিভাগীয় শহরে অনুষ্ঠিত হবে না; এটি শুধুমাত্র ঢাকা বিশ্ববিদ্যালয় ক্যাম্পাস কেন্দ্রে অনুষ্ঠিত হবে।"
       },
       {
+        slug: "iba",
         tabLabel: "আইবিএ (IBA)",
         unitName: "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন (IBA)",
         pdfUrl: "https://admission.eis.du.ac.bd/bn/b45de047fde973543hj88ae3cfe8e88dc06",
@@ -433,13 +446,13 @@ const admissionData = [
     shortName: "রাবি",
     fullName: "রাজশাহী বিশ্ববিদ্যালয় (RU)",
     summaryText: "A (মানবিক), B (বাণিজ্য) ও C (অ-বিজ্ঞান কোটা)",
-    appStatus: "open",
+    appStatus: "closed",
     secondTime: true,
     applyOrder: 2,
     applyStartISO: "2026-11-15",
     applyEndISO: "2026-11-30",
     applyTimeline: "১৫ নভেম্বর – ৩০ নভেম্বর ২০২৬",
-    applyNote: "আবেদন চলমান (শেষ হতে বাকি ৫ দিন)",
+    applyNote: "আবেদন সময়সীমা শেষ",
     website: "https://admission.ru.ac.bd/",
     generalCircularUrl: "https://admission.ru.ac.bd/student/notices",
     helpline: "+880-1703-899973",
@@ -455,6 +468,7 @@ const admissionData = [
     lastUpdated: "২২ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "a",
         tabLabel: "A ইউনিট (মানবিক)",
         unitName: "A ইউনিট (কলা, আইন, সামাজিক বিজ্ঞান ও চারুকলা)",
         pdfUrl: "https://admstorage.ru.ac.bd/storage/files/tHfN8SU5LaA8Y4u3u5HS5XcHMa1E7uJR_1794901245.pdf",
@@ -491,6 +505,7 @@ const admissionData = [
         specialCondition: "সেকেন্ড টাইম (২০২৫ ব্যাচ) পরীক্ষার সুযোগ রয়েছে এবং কোনো নম্বর কাটা হয় না। ইংরেজি বিভাগে ভর্তির জন্য মূল পরীক্ষার ইংরেজি অংশে আলাদা পাস নম্বর ও লিখিত পরীক্ষায় উত্তীর্ণ হতে হবে।"
       },
       {
+        slug: "b",
         tabLabel: "B ইউনিট (বাণিজ্য)",
         unitName: "B ইউনিট (বিজনেস স্টাডিজ অনুষদ ও আইবিএ)",
         pdfUrl: "https://admstorage.ru.ac.bd/storage/files/tHfN8SU5LaA8Y4u3u5HS5XcHMa1E7uJR_1794901245.pdf",
@@ -526,6 +541,7 @@ const admissionData = [
         specialCondition: "বাণিজ্য ও অ-বাণিজ্য শিক্ষার্থীদের জন্য আলাদা প্রশ্নপত্রে পরীক্ষা অনুষ্ঠিত হয়। সেকেন্ড টাইম শিক্ষার্থীদের কোনো নম্বর কাটা হয় না।"
       },
       {
+        slug: "c",
         tabLabel: "C ইউনিট (অ-বিজ্ঞান)",
         unitName: "C ইউনিট (বিজ্ঞান অনুষদ — অ-বিজ্ঞান কোটা)",
         pdfUrl: "https://admstorage.ru.ac.bd/storage/files/tHfN8SU5LaA8Y4u3u5HS5XcHMa1E7uJR_1794901245.pdf",
@@ -599,6 +615,7 @@ const admissionData = [
     lastUpdated: "২২ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "b",
         tabLabel: "B ইউনিট (সমাজবিজ্ঞান)",
         unitName: "B ইউনিট (সমাজবিজ্ঞান ও আইন অনুষদ)",
         pdfUrl: "https://api.juadmission.org/storage/uploads/2026-2027/circular/notice_1_1795271673ebce.pdf",
@@ -641,6 +658,7 @@ const admissionData = [
         specialCondition: "সেকেন্ড টাইম (২০২৫ ব্যাচ) পরীক্ষার সুযোগ রয়েছে। বিভাগভিত্তিক আলাদা কোনো আসন কোটা নেই; ছাত্র (৫০%) ও ছাত্রী (৫০%) আসনে স্কোরভিত্তিক সমন্বিত মেধাক্রমে ভর্তি নেওয়া হবে। ইউনিটভিত্তিক চূড়ান্ত পরীক্ষার তারিখ ও শিফট পরবর্তীতে admission.juniv.edu ওয়েবসাইটে প্রকাশিত হবে।"
       },
       {
+        slug: "c",
         tabLabel: "C ইউনিট (কলা)",
         unitName: "C ইউনিট (কলা ও মানবিকী অনুষদ এবং তুলনামূলক সাহিত্য ও সংস্কৃতি ইনস্টিটিউট)",
         pdfUrl: "https://api.juadmission.org/storage/uploads/2026-2027/circular/notice_1_1795271673ebce.pdf",
@@ -681,6 +699,7 @@ const admissionData = [
         specialCondition: "সেকেন্ড টাইম পরীক্ষার সুযোগ রয়েছে। বিভাগভিত্তিক কোনো আসন ভাগ নেই; ছাত্র (৫০%) ও ছাত্রী (৫০%) আসনে স্কোরভিত্তিক সমন্বিত মেধাক্রমে নির্বাচন করা হবে। বাংলা ও ইংরেজি বিভাগে ভর্তির জন্য MCQ পরীক্ষার সংশ্লিষ্ট বিষয় অংশে ন্যূনতম ৫০% নম্বর পেতে হবে।"
       },
       {
+        slug: "c1",
         tabLabel: "C1 উপ-ইউনিট (নাটক ও চারুকলা)",
         unitName: "C1 উপ-ইউনিট (নাটক ও নাট্যতত্ত্ব বিভাগ এবং চারুকলা বিভাগ)",
         pdfUrl: "https://api.juadmission.org/storage/uploads/2026-2027/circular/notice_1_1795271673ebce.pdf",
@@ -725,6 +744,7 @@ const admissionData = [
         specialCondition: "নাটক ও নাট্যতত্ত্বে ২৮টি (ছাত্র ১৪, ছাত্রী ১৪) এবং চারুকলায় ৩৬টি (ছাত্র ১৮, ছাত্রী ১৮) আসন রয়েছে। C1 ইউনিটভুক্ত বিভাগসমূহে ভর্তিচ্ছুদের MCQ ও ব্যবহারিক পরীক্ষায় পৃথকভাবে পাস করতে হবে এবং ২০ নম্বরের ব্যবহারিক পরীক্ষায় ন্যূনতম ৪০% নম্বর পেতে হবে।"
       },
       {
+        slug: "e",
         tabLabel: "E ইউনিট (বিজনেস)",
         unitName: "E ইউনিট (বিজনেস স্টাডিজ অনুষদ)",
         pdfUrl: "https://api.juadmission.org/storage/uploads/2026-2027/circular/notice_1_1795271673ebce.pdf",
@@ -764,6 +784,7 @@ const admissionData = [
         specialCondition: "ব্যবসায় শিক্ষা এবং বিজ্ঞান/মানবিক শিক্ষার্থীদের জন্য আলাদা প্রশ্নপত্রে ৮০টি MCQ প্রশ্নে (মোট ৯০ নম্বর) পরীক্ষা অনুষ্ঠিত হলেও আসন বণ্টনে বিভাগভিত্তিক কোনো কোটা নেই; ছাত্র (৫০%) ও ছাত্রী (৫০%) আসনে স্কোরভিত্তিক সমন্বিত মেধাক্রমে ভর্তি হবে। সেকেন্ড টাইম সুযোগ রয়েছে।"
       },
       {
+        slug: "iba",
         tabLabel: "IBA-JU",
         unitName: "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন (IBA-JU)",
         pdfUrl: "https://api.juadmission.org/storage/uploads/2026-2027/circular/notice_1_1795271673ebce.pdf",
@@ -832,6 +853,7 @@ const admissionData = [
     lastUpdated: "২৫ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "b",
         tabLabel: "B ইউনিট (কলা ও আইন)",
         unitName: "B ইউনিট (কলা অনুষদ ও আইন অনুষদ)",
         pdfUrl: "https://jnuadmission.com/notices/35/pdf",
@@ -872,6 +894,7 @@ const admissionData = [
         specialCondition: "শুধুমাত্র ২০২৬ ব্যাচের শিক্ষার্থীরা আবেদন করতে পারবে (সেকেন্ড টাইম নেই)। ইংরেজি বিভাগে ভর্তির জন্য ভর্তি পরীক্ষার ইংরেজি অংশে কমপক্ষে ৫০% নম্বর পেতে হবে। সংগীত ও নাট্যকলা বিভাগে MCQ-র পর ৫০ নম্বরের ব্যবহারিক পরীক্ষা নেওয়া হবে। পরীক্ষার হলে প্রবেশপত্রের সাথে Payment Slip সঙ্গে আনতে হবে।"
       },
       {
+        slug: "c",
         tabLabel: "C ইউনিট (ব্যবসায় শিক্ষা)",
         unitName: "C ইউনিট (বিজনেস স্টাডিজ অনুষদ)",
         pdfUrl: "https://jnuadmission.com/notices/35/pdf",
@@ -907,6 +930,7 @@ const admissionData = [
         specialCondition: "শুধুমাত্র ২০২৬ ব্যাচের শিক্ষার্থীরা আবেদন করতে পারবে। বাণিজ্য শাখা ও অন্যান্য (বিজ্ঞান/মানবিক) শাখার শিক্ষার্থীদের জন্য আলাদা বিষয়ে পরীক্ষা নেওয়া হবে। পরীক্ষার হলে প্রবেশপত্রের সাথে Payment Slip অবশ্যই আনতে হবে।"
       },
       {
+        slug: "d",
         tabLabel: "D ইউনিট (সামাজিক বিজ্ঞান)",
         unitName: "D ইউনিট (সামাজিক বিজ্ঞান অনুষদ)",
         pdfUrl: "https://jnuadmission.com/notices/35/pdf",
@@ -947,6 +971,7 @@ const admissionData = [
         specialCondition: "শুধুমাত্র ২০২৬ ব্যাচের শিক্ষার্থীরা আবেদন করতে পারবে। ফিল্ম অ্যান্ড টেলিভিশন বিভাগে ভর্তিচ্ছুদের MCQ-র পর ৫০ নম্বরের ব্যবহারিক পরীক্ষায় অংশ নিতে হবে। পরীক্ষার হলে প্রবেশপত্রের সাথে Payment Slip অবশ্যই সঙ্গে আনতে হবে।"
       },
       {
+        slug: "e",
         tabLabel: "E ইউনিট (চারুকলা)",
         unitName: "E ইউনিট (চারুকলা অনুষদ — ড্রইং অ্যান্ড পেইন্টিং, প্রিন্টমেকিং, ত্রিমাত্রিক শিল্প ও নকশা)",
         pdfUrl: "https://jnuadmission.com/notices/35/pdf",
@@ -992,11 +1017,13 @@ const admissionData = [
     shortName: "বিইউপি",
     fullName: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP)",
     summaryText: "FASS, FBS ও FSSS অনুষদসমূহ",
-    appStatus: "upcoming",
+    appStatus: "open",
     secondTime: true,
     applyOrder: 5,
+    applyStartISO: "2026-12-01",
+    applyEndISO: "2027-01-05",
     applyTimeline: "০১ ডিসেম্বর ২০২৬ – ০৫ জানুয়ারি ২০২৭",
-    applyNote: "আবেদন আসন্ন (শুরু হতে বাকি ৬ দিন)",
+    applyNote: "আবেদন চলমান",
     website: "https://admission.bup.edu.bd/",
     generalCircularUrl: "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
     helpline: "09666790790",
@@ -1010,11 +1037,12 @@ const admissionData = [
       email: "admission@bup.edu.bd",
       address: "মিরপুর সেনানিবাস, ঢাকা-১২১৬ (প্রবেশপত্র ডাউনলোড: ১১ জানুয়ারি ২০২৭ থেকে)।"
     },
-    lastUpdated: "২৪ নভেম্বর ২০২৬",
+    lastUpdated: "০৭ ডিসেম্বর ২০২৬",
     units: [
       {
+        slug: "Fass",
         tabLabel: "FASS (কলা ও সমাজবিজ্ঞান)",
-        unitName: "FASS (কলা ও সামাজিক বিজ্ঞান অনুষদ)",
+        unitName: "FASS (কলা ও সামাজিক বিজ্ঞান অনুষদ — Development Studies, Disaster Mgmt, Economics, English, Public Admin, Sociology, Islamic Studies)",
         pdfUrl: "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
         appFee: "১,২০০ টাকা",
         mandatorySubject: "English-এ SSC ও HSC উভয়টিতে A-; Economics-এ Econ/Acc/Stat/H.Math-এ A-; Disaster Mgmt-এ HSC H.Math/Stat-এ A-",
@@ -1049,6 +1077,7 @@ const admissionData = [
         specialCondition: "সেকেন্ড টাইম (২০২৫ ও ২০২৬ ব্যাচ) পরীক্ষার সুযোগ রয়েছে। মেধাস্কোরে জিপিএ-র পরিবর্তে SSC ও HSC-এর মোট প্রাপ্ত নম্বরের শতাংশ (২০% ও ২৫%) এবং MCQ পরীক্ষার ৫৫% নম্বর গণনা করা হবে। ক্যালকুলেটর নিষিদ্ধ।"
       },
       {
+        slug: "Fbs",
         tabLabel: "FBS (বিজনেস স্টাডিজ)",
         unitName: "FBS (বিজনেস স্টাডিজ অনুষদ — BBA-General ও অন্যান্য ৪ বিভাগ)",
         pdfUrl: "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
@@ -1078,13 +1107,14 @@ const admissionData = [
           pass: "ইংরেজিতে ন্যূনতম ৪০% নম্বর পেতে হবে",
           mcqSubjects: [
             { name: "BBA-General (সকল শাখা — বিকাল ৩:৩০)", dist: "English ২৫, Math & Analytical ৪০, GK ১০" },
-            { name: "অন্য ৪ বিভাগ (ব্যবসায় শিক্ষা — সকাল ১০:৩০)", dist: "English ২৫, Business Org & Mgmt ৪০, GK ১০" },
+            { name: "অন্য ৪ বিভাগ (ব্যবসায় শিক্ষা — সকাল ১০:৩০)", dist: "English ২৫, Finance/Mkt/Acc/Mgmt ৪০, GK ১০" },
             { name: "অন্য ৪ বিভাগ (বিজ্ঞান ও মানবিক — সকাল ১০:৩০)", dist: "English ২৫, Math & Analytical ৪০, GK ১০" }
           ]
         },
         specialCondition: "Finance & Banking, Marketing, AIS এবং Management Studies বিভাগের পরীক্ষা সকাল ১০:৩০–১১:৩০ এবং BBA-General প্রোগ্রামের পরীক্ষা বিকাল ০৩:৩০–০৪:৩০ পর্যন্ত অনুষ্ঠিত হবে (উভয় ক্ষেত্রে আলাদা ১,২০০ টাকা ফি প্রযোজ্য)। সেকেন্ড টাইম সুযোগ রয়েছে।"
       },
       {
+        slug: "Fsss",
         tabLabel: "FSSS (নিরাপত্তা ও কৌশলগত)",
         unitName: "FSSS (নিরাপত্তা ও কৌশলগত অধ্যয়ন অনুষদ — IR, LLB, MCJ, Peace Studies)",
         pdfUrl: "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
@@ -1131,12 +1161,13 @@ const admissionData = [
     secondTime: true,
     applyOrder: 6,
     applyTimeline: "ডিসেম্বর ২০২৬ (সম্ভাব্য)",
-    applyNote: "শীঘ্রই আবেদন শুরু (বাকি আছে প্রায় ২০ দিন)",
+    applyNote: "শীঘ্রই আবেদন শুরু",
     website: "https://admission.cu.ac.bd/",
     helpline: "01555-555140",
     lastUpdated: "১৮ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "b",
         tabLabel: "B ইউনিট (কলা)",
         unitName: "B ইউনিট (কলা ও মানববিদ্যা অনুষদ)",
         pdfUrl: "https://admission.cu.ac.bd/",
@@ -1174,6 +1205,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "b1",
         tabLabel: "B1 উপ-ইউনিট (চারুকলা)",
         unitName: "B1 উপ-ইউনিট (চারুকলা, নাট্যকলা ও সংগীত)",
         pdfUrl: "https://admission.cu.ac.bd/",
@@ -1214,6 +1246,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "b2",
         tabLabel: "B2 উপ-ইউনিট (আরবি ও ই.স্টাডিজ)",
         unitName: "B2 উপ-ইউনিট (আরবি, ইসলামিক স্টাডিজ ও পালি)",
         pdfUrl: "https://admission.cu.ac.bd/",
@@ -1251,6 +1284,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "c",
         tabLabel: "C ইউনিট (ব্যবসায়)",
         unitName: "C ইউনিট (ব্যবসায় প্রশাসন অনুষদ)",
         pdfUrl: "https://admission.cu.ac.bd/",
@@ -1288,6 +1322,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "d",
         tabLabel: "D ইউনিট (সমাজবিজ্ঞান)",
         unitName: "D ইউনিট (সমাজবিজ্ঞান, আইন ও ভূগোল)",
         pdfUrl: "https://admission.cu.ac.bd/",
@@ -1325,6 +1360,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "d1",
         tabLabel: "D1 উপ-ইউনিট (স্পোর্টস)",
         unitName: "D1 উপ-ইউনিট (ফিজিক্যাল এডুকেশন অ্যান্ড স্পোর্টস সায়েন্স)",
         pdfUrl: "https://admission.cu.ac.bd/",
@@ -1375,12 +1411,13 @@ const admissionData = [
     secondTime: true,
     applyOrder: 7,
     applyTimeline: "ডিসেম্বর ২০২৬ – জানুয়ারি ২০২৭",
-    applyNote: "অনলাইন পোর্টাল শীঘ্রই চালু হবে (বাকি ৩০ দিন)",
+    applyNote: "অনলাইন পোর্টাল শীঘ্রই চালু হবে",
     website: "https://admission.ku.ac.bd/",
     helpline: "01534-296430",
     lastUpdated: "১৮ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "c",
         tabLabel: "C ইউনিট (কলা ও মানবিক)",
         unitName: "C ইউনিট (কলা ও মানবিক, সামাজিক বিজ্ঞান, আইন, শিক্ষা ও চারুকলা)",
         pdfUrl: "https://admission.ku.ac.bd/",
@@ -1420,6 +1457,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "d",
         tabLabel: "D ইউনিট (বিবিএ)",
         unitName: "D ইউনিট (ব্যবস্থাপনা ও ব্যবসায় প্রশাসন স্কুল)",
         pdfUrl: "https://admission.ku.ac.bd/",
@@ -1468,12 +1506,13 @@ const admissionData = [
     secondTime: true,
     applyOrder: 8,
     applyTimeline: "ডিসেম্বর ২০২৬ – জানুয়ারি ২০২৭",
-    applyNote: "শীঘ্রই আবেদন শুরু (বাকি আছে প্রায় ৩১ দিন)",
+    applyNote: "শীঘ্রই আবেদন শুরু",
     website: "https://admission.cou.ac.bd/",
     helpline: "01557-330381",
     lastUpdated: "১৮ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "b",
         tabLabel: "B ইউনিট (কলা ও আইন)",
         unitName: "B ইউনিট (কলা ও মানবিক, সামাজিক বিজ্ঞান ও আইন)",
         pdfUrl: "https://admission.cou.ac.bd/",
@@ -1511,6 +1550,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "c",
         tabLabel: "C ইউনিট (ব্যবসায় শিক্ষা)",
         unitName: "C ইউনিট (ব্যবসায় শিক্ষা অনুষদ)",
         pdfUrl: "https://admission.cou.ac.bd/",
@@ -1558,12 +1598,13 @@ const admissionData = [
     secondTime: true,
     applyOrder: 9,
     applyTimeline: "জানুয়ারি ২০২৭ (সম্ভাব্য)",
-    applyNote: "শীঘ্রই আবেদন শুরু (বাকি আছে প্রায় ৪৩ দিন)",
+    applyNote: "শীঘ্রই আবেদন শুরু",
     website: "https://gstadmission.ac.bd/",
     helpline: "09613-330000",
     lastUpdated: "১৮ নভেম্বর ২০২৬",
     units: [
       {
+        slug: "b",
         tabLabel: "B ইউনিট (মানবিক)",
         unitName: "B ইউনিট (মানবিক ও বিভাগ পরিবর্তন)",
         pdfUrl: "https://gstadmission.ac.bd/",
@@ -1600,6 +1641,7 @@ const admissionData = [
         disclaimer: DISCLAIMER_25_26
       },
       {
+        slug: "c",
         tabLabel: "C ইউনিট (বাণিজ্য)",
         unitName: "C ইউনিট (ব্যবসায় শিক্ষা)",
         pdfUrl: "https://gstadmission.ac.bd/",
