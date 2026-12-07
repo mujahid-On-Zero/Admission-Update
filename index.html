@@ -161,6 +161,11 @@
       transition: all 0.2s ease;
     }
     .h-nav-link:hover { background: #ffffff; color: #1e3a8a; }
+    .h-nav-link.gk-highlight {
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
 
     .container { width: 100%; max-width: 860px; margin: 0 auto; padding: 16px; flex: 1; }
 
@@ -338,7 +343,7 @@
 
     .details-cta { color: var(--primary); font-weight: 700; white-space: nowrap; }
 
-    /* Homepage Preparation Banner Section */
+    /* Homepage Preparation & GK Practice Banner Sections */
     .prep-home-section {
       background: var(--header-bg);
       color: #ffffff;
@@ -351,6 +356,20 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
+    }
+    .gk-exam-home-section {
+      background: linear-gradient(135deg, #065f46 0%, #0f766e 55%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .prep-home-copy {
       flex: 1;
@@ -374,7 +393,7 @@
     }
     .prep-home-copy p {
       font-size: 0.85rem;
-      opacity: 0.9;
+      opacity: 0.92;
       line-height: 1.45;
     }
     .btn-prep-open {
@@ -388,11 +407,19 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
       transition: transform 0.15s ease;
     }
     .btn-prep-open:hover {
       transform: translateY(-2px);
+    }
+    .btn-gk-start {
+      background: #f59e0b;
+      color: #ffffff;
     }
 
     /* Sticky In-Page Video Player & Subject Class List */
@@ -1872,6 +1899,7 @@
     <nav class="horizontal-nav" id="horizontalNavBar" aria-label="সেকশন নেভিগেশন">
       <div class="horizontal-nav-inner">
         <a href="#universitiesSec" class="h-nav-link" onclick="goHome(false)">🏛️ বিশ্ববিদ্যালয়সমূহ</a>
+        <a href="gk-practice.html" class="h-nav-link gk-highlight">📝 GK প্র্যাকটিস</a>
         <a href="#prepSec" class="h-nav-link" onclick="goHome(false)">🎓 ভর্তি প্রস্তুতি</a>
         <a href="#roadmapSec" class="h-nav-link" onclick="goHome(false)">📅 ভর্তি রোডম্যাপ</a>
         <a href="#calculatorSec" class="h-nav-link" onclick="goHome(false)">🧮 যোগ্যতা ক্যালকুলেটর</a>
@@ -1904,6 +1932,16 @@
 
       <!-- আকর্ষণীয় প্রোমো বাটন ব্লক -->
       <div class="promo-showcase-block" id="homePromoContainer"></div>
+
+      <!-- FOCUS GK Practice এক্সাম সেকশন -->
+      <section class="gk-exam-home-section" id="gkPracticeSec">
+        <div class="prep-home-copy">
+          <span class="prep-home-badge">📝 সাম্প্রতিক সাধারণ জ্ঞান হাইলাইটস-২০২৬ • DU Standard</span>
+          <h2>FOCUS GK Practice — অনলাইন মডেল টেস্ট</h2>
+          <p>বাংলাদেশ, আন্তর্জাতিক, খেলাধুলা, টপিক সার্চ, পৃষ্ঠাভিত্তিক (২–৩৪) এবং ১–১০ নং মডেল টেস্টের মাধ্যমে নিজের প্রস্তুতি যাচাই করো।</p>
+        </div>
+        <a href="gk-practice.html" class="btn-prep-open btn-gk-start">পরীক্ষা শুরু করো →</a>
+      </section>
 
       <!-- হোমপেইজে নতুন সেকশন (বিভিন্ন বিশ্ববিদ্যালয়ের প্রস্তুতি নিন) -->
       <section class="prep-home-section" id="prepSec">
