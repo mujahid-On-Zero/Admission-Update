@@ -1889,7 +1889,7 @@
       <section id="universitiesSec">
         <input type="text" id="searchInput" class="search-box" placeholder="বিশ্ববিদ্যালয় খুঁজুন (যেমন: ঢাবি, রাবি, চবি, জাবি, গুচ্ছ, BUP)..." />
 
-        <!-- ফিল্টার অপশন (পছন্দের সেভ করা ও আবেদন শেষ সহ) -->
+        <!-- ফিল্টার অপশন -->
         <div class="status-filters">
           <button class="status-filter-btn active" data-sfilter="all">সব</button>
           <button class="status-filter-btn" data-sfilter="saved">★ পছন্দের তালিকা</button>
@@ -2021,7 +2021,6 @@
         <button class="btn-back" onclick="openPrepUnisPage(true)">← বিশ্ববিদ্যালয় তালিকায় ফিরে যান</button>
       </div>
 
-      <!-- একদম ওপরে ফিক্সড ভিডিও প্লেয়ার -->
       <div class="prep-player-sticky">
         <div class="prep-video-wrapper">
           <iframe id="prepMainPlayer" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -2222,6 +2221,57 @@
     function toBnDigits(str) {
       const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
       return String(str).replace(/\d/g, d => bn[d]);
+    }
+
+    /* Helper: Generate Clean Named Unit Slug (e.g., #du-ka, #du-kha, #Bup-Fsss) */
+    function getUnitSlug(unit, idx) {
+      if (unit && unit.slug) return String(unit.slug).trim();
+      const raw = (unit && (unit.tabLabel || unit.unitName)) ? String(unit.tabLabel || unit.unitName).trim() : "";
+
+      // Check English Faculty / Unit Acronym (e.g., FSSS, FBS, FASS, FST, A, B, C, D)
+      const engAcronym = raw.match(/\b([A-Za-z][A-Za-z0-9]{0,7})\b/);
+      if (engAcronym) {
+        const word = engAcronym[1];
+        if (word.length > 1) {
+          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        }
+        return word.toLowerCase();
+      }
+
+      // Check Bengali Unit Letter (ক, খ, গ, ঘ, চ) or Common Names
+      const cleanBn = raw.replace(/ইউনিট|বিভাগ|\(.*?\)/g, "").trim();
+      const bnToken = cleanBn.split(/[\s\-–—]+/)[0];
+      const bnToSlugMap = {
+        "ক": "ka",
+        "খ": "kha",
+        "গ": "ga",
+        "ঘ": "gha",
+        "ঙ": "umo",
+        "চ": "cha",
+        "ছ": "chha",
+        "জ": "ja",
+        "বিজ্ঞান": "science",
+        "মানবিক": "arts",
+        "কলা": "arts",
+        "বাণিজ্য": "business",
+        "ব্যবসায়": "business",
+        "চারুকলা": "fine-arts",
+        "আইবিএ": "iba"
+      };
+
+      if (bnToSlugMap[bnToken]) return bnToSlugMap[bnToken];
+      return `unit-${idx + 1}`;
+    }
+
+    function buildUnitHash(uni, uIdx) {
+      const unit = uni.units[uIdx] || uni.units[0];
+      return `${uni.id}-${getUnitSlug(unit, uIdx)}`;
+    }
+
+    function getUnitShareUrl(uniId = selectedUniId, uIdx = selectedUnitIndex) {
+      const uni = admissionData.find(u => u.id === uniId);
+      if (!uni) return `${window.location.origin}${window.location.pathname}`;
+      return `${window.location.origin}${window.location.pathname}#${buildUnitHash(uni, uIdx)}`;
     }
 
     /* Automatic Application Status Detection based on ISO Dates */
@@ -2584,7 +2634,7 @@
             <span class="details-cta">বিস্তারিত →</span>
           </div>
         `;
-        card.addEventListener("click", () => openDetailPage(uni.id, true));
+        card.addEventListener("click", () => openDetailPage(uni.id, true, 0));
         uniGrid.appendChild(card);
       });
     }
@@ -2615,6 +2665,7 @@
             ${sortedApply.map(uni => {
               const dynamicStatus = getDynamicAppStatus(uni);
               const liveCountdown = getAutoApplyNote(uni);
+              const firstUnitHash = buildUnitHash(uni, 0);
               let badgeHtml = "";
               if (dynamicStatus === "open") {
                 badgeHtml = `<span class="badge badge-open"><span class="live-pulse"></span> ${liveCountdown}</span>`;
@@ -2628,7 +2679,7 @@
                 <div class="v-timeline-item">
                   <span class="v-timeline-dot ${dynamicStatus}"></span>
                   <div class="v-tl-top">
-                    <a href="#${uni.id}" class="v-tl-uni-link" onclick="event.preventDefault(); openDetailPage('${uni.id}', true)">
+                    <a href="#${firstUnitHash}" class="v-tl-uni-link" onclick="event.preventDefault(); openDetailPage('${uni.id}', true, 0)">
                       ${uni.fullName} →
                     </a>
                     ${badgeHtml}
@@ -2781,10 +2832,15 @@
       `;
     });
 
-    /* Same Tab Navigation: Home, Details & Updates */
-    function openDetailPage(uniId, pushHistory = true) {
+    /* Same Tab Navigation: Home, Details (#du-ka, #Bup-Fsss) & Updates */
+    function openDetailPage(uniId, pushHistory = true, unitIdx = 0) {
+      const uni = admissionData.find(u => u.id === uniId);
+      if (!uni) return;
+
+      const safeUnitIdx = (typeof unitIdx === "number" && unitIdx >= 0 && unitIdx < uni.units.length) ? unitIdx : 0;
       selectedUniId = uniId;
-      selectedUnitIndex = 0;
+      selectedUnitIndex = safeUnitIdx;
+
       homeView.classList.add("hidden");
       updatesView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
@@ -2793,7 +2849,7 @@
       renderDetail();
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (pushHistory) {
-        history.pushState({ uniId }, "", `#${uniId}`);
+        history.pushState({ uniId, unitIndex: safeUnitIdx }, "", `#${buildUnitHash(uni, safeUnitIdx)}`);
       }
     }
 
@@ -2893,7 +2949,7 @@
 
     function copyShareLink(btnEl) {
       if (!selectedUniId) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}#${selectedUniId}`;
+      const shareUrl = getUnitShareUrl(selectedUniId, selectedUnitIndex);
       navigator.clipboard?.writeText(shareUrl);
       const orig = btnEl.textContent;
       btnEl.textContent = "লিংক কপি হয়েছে ✓";
@@ -2902,7 +2958,7 @@
 
     function shareInstagram(btnEl) {
       if (!selectedUniId) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}#${selectedUniId}`;
+      const shareUrl = getUnitShareUrl(selectedUniId, selectedUnitIndex);
       navigator.clipboard?.writeText(shareUrl);
       const orig = btnEl.textContent;
       btnEl.textContent = "লিংক কপি হয়েছে (DM খুলছে...)";
@@ -2920,9 +2976,10 @@
       const prevUni = admissionData[(uniIdx - 1 + admissionData.length) % admissionData.length];
       const nextUni = admissionData[(uniIdx + 1) % admissionData.length];
 
-      document.title = `${uni.fullName} — ভর্তি তথ্য ২০২৬-২৭`;
       if (selectedUnitIndex >= uni.units.length) selectedUnitIndex = 0;
       const activeUnit = uni.units[selectedUnitIndex];
+
+      document.title = `${uni.fullName} (${activeUnit.tabLabel}) — ভর্তি তথ্য ২০২৬-২৭`;
 
       unitTabsContainer.innerHTML = uni.units.map((u, uIdx) => `
         <button class="unit-tab-btn ${uIdx === selectedUnitIndex ? 'active' : ''}" onclick="switchUnitTab(${uIdx})">
@@ -3187,7 +3244,7 @@
         </a>
       ` : "";
 
-      const pageUrl = `${window.location.origin}${window.location.pathname}#${uni.id}`;
+      const pageUrl = getUnitShareUrl(uni.id, selectedUnitIndex);
       const shareText = encodeURIComponent(`${uni.fullName} (${activeUnit.tabLabel}) ভর্তি তথ্য ২০২৬-২৭ দেখো এখানে:\n${pageUrl}`);
       const waHref = `https://wa.me/?text=${shareText}`;
       const tgHref = `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(`${uni.fullName} (${activeUnit.tabLabel}) ভর্তি তথ্য ২০২৬-২৭`)}`;
@@ -3311,10 +3368,10 @@
         </div>
 
         <div class="uni-pager-bar">
-          <button type="button" class="btn-uni-pager" onclick="openDetailPage('${prevUni.id}', true)">
+          <button type="button" class="btn-uni-pager" onclick="openDetailPage('${prevUni.id}', true, 0)">
             ← ${prevUni.fullName}
           </button>
-          <button type="button" class="btn-uni-pager" onclick="openDetailPage('${nextUni.id}', true)">
+          <button type="button" class="btn-uni-pager" onclick="openDetailPage('${nextUni.id}', true, 0)">
             ${nextUni.fullName} →
           </button>
         </div>
@@ -3335,6 +3392,10 @@
     function switchUnitTab(uIdx) {
       selectedUnitIndex = uIdx;
       renderDetail();
+      const uni = admissionData.find(u => u.id === selectedUniId);
+      if (uni) {
+        history.pushState({ uniId: selectedUniId, unitIndex: uIdx }, "", `#${buildUnitHash(uni, uIdx)}`);
+      }
       const activeBtn = unitTabsContainer.children[uIdx];
       if (activeBtn) {
         activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
@@ -3388,8 +3449,9 @@
     });
 
     function handleHashRouting(pushHistory = false) {
-      const hashId = window.location.hash.replace("#", "");
+      const hashId = decodeURIComponent(window.location.hash.replace("#", ""));
       const prepList = typeof prepCourseData !== "undefined" ? prepCourseData : [];
+
       if (hashId === "updates") {
         openUpdatesPage(pushHistory);
       } else if (hashId === "prep") {
@@ -3401,8 +3463,31 @@
         } else {
           openPrepUnisPage(pushHistory);
         }
-      } else if (hashId && admissionData.some(u => u.id === hashId)) {
-        openDetailPage(hashId, pushHistory);
+      } else if (hashId) {
+        const lowerHash = hashId.toLowerCase();
+        // Match exact university id (e.g. #du)
+        const exactUni = admissionData.find(u => u.id.toLowerCase() === lowerHash);
+        if (exactUni) {
+          openDetailPage(exactUni.id, pushHistory, 0);
+          return;
+        }
+
+        // Match unit-specific hash (e.g. #du-ka, #Bup-Fsss, or #du-1)
+        const dashIdx = hashId.indexOf("-");
+        if (dashIdx > 0) {
+          const uniPart = hashId.slice(0, dashIdx).toLowerCase();
+          const unitPart = hashId.slice(dashIdx + 1).toLowerCase();
+          const matchedUni = admissionData.find(u => u.id.toLowerCase() === uniPart);
+          if (matchedUni) {
+            let foundIdx = matchedUni.units.findIndex((u, idx) => getUnitSlug(u, idx).toLowerCase() === unitPart);
+            if (foundIdx === -1 && !isNaN(parseInt(unitPart, 10))) {
+              foundIdx = parseInt(unitPart, 10);
+            }
+            openDetailPage(matchedUni.id, pushHistory, foundIdx >= 0 ? foundIdx : 0);
+            return;
+          }
+        }
+        goHome(false);
       } else {
         goHome(false);
       }
