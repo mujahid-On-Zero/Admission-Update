@@ -1,2140 +1,1093 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GK Practice — Admission & Job Preparation</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GK প্রশ্নব্যাংক ও মডেল টেস্ট | ফোকাস (FOCUS)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #F8FAFC;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --border-subtle: #E2E8F0;
-      --accent-primary: #4F46E5;
-      --accent-teal: #0D9488;
-      --card-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #0d9488;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
-    body.theme-paper {
-      --bg-canvas: #F5F2EB;
-      --bg-surface: #FDFBF7;
-      --bg-subtle: #EAE5D9;
-      --text-primary: #292524;
-      --text-secondary: #57534E;
-      --border-subtle: #E7E0D2;
-      --accent-primary: #B45309;
-      --accent-teal: #0F766E;
-      --card-shadow: 0 2px 10px -2px rgba(41, 37, 36, 0.06);
+    [data-theme="paper"] {
+      --bg: #f5f2eb;
+      --surface: #fbf9f4;
+      --surface-alt: #ece6d8;
+      --text: #292524;
+      --text-muted: #57534e;
+      --border: #dcd5c5;
+      --primary: #b45309;
+      --primary-hover: #92400e;
+      --primary-soft: #fef3c7;
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 2px 8px rgba(41, 37, 36, 0.06);
     }
 
-    body.theme-mint {
-      --bg-canvas: #F0FDF4;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #DCFCE7;
-      --text-primary: #064E3B;
-      --text-secondary: #047857;
-      --border-subtle: #BBF7D0;
-      --accent-primary: #059669;
-      --accent-teal: #0D9488;
-      --card-shadow: 0 2px 10px -2px rgba(6, 78, 59, 0.06);
+    [data-theme="mint"] {
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --surface-alt: #dcfce7;
+      --text: #064e3b;
+      --text-muted: #374151;
+      --border: #bbf7d0;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #d1fae5;
+      --accent: #0284c7;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --shadow: 0 2px 8px rgba(6, 78, 59, 0.05);
     }
 
-    body.theme-dark {
-      --bg-canvas: #0F172A;
-      --bg-surface: #1E293B;
-      --bg-subtle: #283548;
-      --text-primary: #F1F5F9;
-      --text-secondary: #94A3B8;
-      --border-subtle: #334155;
-      --accent-primary: #6366F1;
-      --accent-teal: #14B8A6;
-      --card-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --accent: #2dd4bf;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.15);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.15);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
 
-    body.theme-amoled {
-      --bg-canvas: #09090B;
-      --bg-surface: #141417;
-      --bg-subtle: #1E1E24;
-      --text-primary: #FAFAFA;
-      --text-secondary: #A1A1AA;
-      --border-subtle: #27272A;
-      --accent-primary: #8B5CF6;
-      --accent-teal: #2DD4BF;
-      --card-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.75);
+    [data-theme="midnight"] {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-alt: #1f1f23;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --border: #27272a;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --accent: #34d399;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow: none;
     }
 
-    /* Hide Google Translate default top bar & tooltips cleanly */
-    .goog-te-banner-frame.skiptranslate,
-    .goog-te-gadget-icon,
-    #goog-gt-tt,
-    .goog-te-balloon-frame,
-    .skiptranslate > iframe {
-      display: none !important;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
       top: 0 !important;
-      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.65;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    h1, h2, h3, .font-heading {
-      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    /* Hide Google Translate Top Banner */
+    .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt { display: none !important; }
+    .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+    .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
+    #google_translate_element { display: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-pill:hover, .btn-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--card-shadow);
+    /* Container & Nav Tabs */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
-    .subtle-box {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
+    /* Control Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Compact Question Card Spacing */
-    .q-card-compact {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.85rem;
-      padding: 12px 13px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    /* Model Test Grid */
+    .mt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+    .mt-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mt-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mt-card strong { display: block; font-size: 15px; color: var(--primary); }
+    .mt-card span { font-size: 12px; color: var(--text-muted); }
+
+    /* Exam Sticky Bar */
+    .exam-bar {
+      position: sticky;
+      top: 55px;
+      z-index: 90;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .exam-bar .btn-submit {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
     }
 
+    /* Compact Question Cards */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
     .q-text {
-      font-size: 1.03rem;
-      line-height: 1.65;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.45;
     }
-
-    .opt-text {
-      font-size: 0.94rem;
-      line-height: 1.5;
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
     }
-
-    .exp-text {
-      font-size: 0.87rem;
-      line-height: 1.58;
+    @media (min-width: 600px) {
+      .opt-grid { grid-template-columns: 1fr 1fr; }
     }
-
-    .mcq-option {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.65rem;
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
       padding: 7px 10px;
-      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-key {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected .opt-key {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--text);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--text);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .q-exp {
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
-    .mcq-option:hover:not(:disabled) {
-      border-color: var(--accent-primary);
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
     }
 
-    .mcq-option:active:not(:disabled) {
-      transform: scale(0.995);
+    /* Result Summary */
+    .result-box {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
     }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-item {
+      background: var(--surface-alt);
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .stat-item strong { display: block; font-size: 17px; }
+    .stat-item span { font-size: 12px; color: var(--text-muted); }
 
-    @keyframes slideFadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Promo Card & Footer */
+    .promo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
     }
-
-    .animate-reveal {
-      animation: slideFadeIn 0.22s ease forwards;
+    .promo-cover {
+      width: 68px;
+      height: 92px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #312e81, #4f46e5);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.2);
     }
-
-    .btn-pill-primary {
-      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-teal) 100%);
-      color: #FFFFFF;
-      border-radius: 9999px;
-      box-shadow: 0 5px 14px -3px rgba(79, 70, 229, 0.35);
-      transition: transform 0.12s ease, filter 0.12s ease;
+    .promo-info h4 { font-size: 15px; margin-bottom: 3px; }
+    .promo-info p { font-size: 13px; color: var(--text-muted); margin-bottom: 7px; }
+    footer {
+      text-align: center;
+      padding: 18px 12px 28px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
     }
-
-    .btn-pill-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
+    footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
     }
-
-    .btn-pill-primary:active:not(:disabled) {
-      transform: scale(0.985);
-    }
+    footer a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <div id="google_translate_element"></div>
 
-  <!-- Hidden Google Translate Mount -->
-  <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
-
-  <!-- Clean Minimal Header -->
-  <header class="surface-card sticky top-0 z-40 border-x-0 border-t-0 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <a href="index.html" class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full subtle-box hover:border-indigo-500 transition">
-        <span>←</span>
-        <span>মূল পাতা</span>
-      </a>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- One-Click EN / বাংলা Auto-Translate Toggle -->
-        <button
-          type="button"
-          id="lang-toggle-btn"
-          onclick="toggleSiteLanguage()"
-          class="notranslate inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full subtle-box text-xs font-bold hover:border-indigo-500 transition"
-          title="এক ক্লিকে ইংরেজি / বাংলা পরিবর্তন করুন (BUP প্রস্তুতি)"
-        >
-          <span>🌐</span>
-          <span id="lang-toggle-label">EN</span>
-        </button>
-
-        <!-- Icon-Only 5-Theme Switcher (No Text Label) -->
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          onclick="cycleTheme()"
-          class="notranslate w-9 h-9 rounded-full subtle-box inline-flex items-center justify-center text-base leading-none hover:border-indigo-500 transition"
-          title="আলো থিম"
-          aria-label="থিম পরিবর্তন করুন"
-        >
-          ☀️
-        </button>
-      </div>
+  <header>
+    <a href="index.html" class="back-link notranslate">← মূল পাতা</a>
+    <div class="header-title">GK প্রশ্নব্যাংক ও মডেল টেস্ট</div>
+    <div class="header-actions notranslate">
+      <button id="langToggle" class="btn-pill" onclick="toggleLanguage()" title="English / বাংলা অনুবাদ">EN</button>
+      <button id="themeToggle" class="theme-btn" onclick="cycleTheme()" title="থিম পরিবর্তন">☀️</button>
     </div>
   </header>
 
-  <!-- Main App Container -->
-  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
-    <div class="surface-card rounded-2xl p-8 text-center">
-      <p class="font-heading font-bold text-base">প্রশ্নব্যাংক লোড হচ্ছে...</p>
+  <main class="container">
+    <!-- Section Navigation -->
+    <nav class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-sec="mix" onclick="switchSection('mix')">মিক্স অনুশীলন</button>
+      <button class="tab-btn" data-sec="bangladesh" onclick="switchSection('bangladesh')">বাংলাদেশ বিষয়াবলি</button>
+      <button class="tab-btn" data-sec="international" onclick="switchSection('international')">আন্তর্জাতিক বিষয়াবলি</button>
+      <button class="tab-btn" data-sec="sports" onclick="switchSection('sports')">খেলাধুলা ও পুরস্কার</button>
+      <button class="tab-btn" data-sec="model-test" onclick="switchSection('model-test')">মডেল টেস্ট (০১–১৫)</button>
+      <button class="tab-btn" data-sec="custom-exam" onclick="switchSection('custom-exam')">কাস্টম মডেল টেস্ট</button>
+      <button class="tab-btn" data-sec="history" onclick="switchSection('history')">ভুল প্রশ্ন ও ইতিহাস</button>
+    </nav>
+
+    <!-- Active Exam Sticky Header -->
+    <div id="examBar" class="exam-bar hidden">
+      <span id="examTitle">মডেল টেস্ট চলছে</span>
+      <span id="examTimer">সময়: ২০:০০</span>
+      <span id="examStrikes">সতর্কতা: ০/৩</span>
+      <button class="btn-submit" onclick="submitExam(false)">সাবমিট করুন</button>
+    </div>
+
+    <!-- Exam Result Box -->
+    <div id="resultBox" class="result-box hidden"></div>
+
+    <!-- Dynamic Section Controls -->
+    <section id="sectionPanel" class="panel"></section>
+
+    <!-- Questions Container -->
+    <section id="questionList" class="q-list"></section>
+
+    <!-- Pagination -->
+    <div id="pagination" class="pagination"></div>
+
+    <!-- Promo Card -->
+    <div class="promo-card">
+      <div class="promo-cover notranslate">NEXT CHOICE<br/>প্রশ্নব্যাংক</div>
+      <div class="promo-info">
+        <h4>Next Choice প্রশ্নব্যাংক</h4>
+        <p>বিশ্ববিদ্যালয় ভর্তি প্রস্তুতির বিগত বছরের নির্ভুল প্রশ্ন, ব্যাখ্যা ও শর্টকাট টেকনিক এক মলাটে।</p>
+        <a href="https://www.instagram.com/mujahid.zh?evlk=MTI5ZHVtbzVvZDhmbA==" target="_blank" rel="noopener" class="btn-outline" style="text-decoration:none; display:inline-block;">বিস্তারিত দেখুন →</a>
+      </div>
     </div>
   </main>
 
-  <!-- Clean Footer with Hyperlinked Developer Name -->
-  <footer class="surface-card border-x-0 border-b-0 mt-auto">
-    <div class="max-w-5xl mx-auto px-4 py-4 text-center">
-      <p class="notranslate text-xs sm:text-sm font-semibold opacity-85">
-        Developed By
-        <a
-          href="https://www.instagram.com/mujahid.zh?evlk=MTI5ZHVtbzVvZDhmbA=="
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-bold underline decoration-indigo-500/60 hover:text-indigo-500 transition"
-        >
-          Mujahidul Islam
-        </a>
-      </p>
-    </div>
+  <footer>
+    <p>ঢাকা বিশ্ববিদ্যালয় ও বিইউপি ভর্তি প্রস্তুতির ডিজিটাল প্রশ্নব্যাংক অনুশীলন প্ল্যাটফর্ম।</p>
+    <p style="margin-top:4px;" class="notranslate">Developed By <a href="https://www.instagram.com/mujahid.zh?evlk=MTI5ZHVtbzVvZDhmbA==" target="_blank" rel="noopener">Mujahidul Islam</a></p>
   </footer>
 
-  <!-- Quick Fact Modal -->
-  <div id="quickfact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-4">
-    <div class="surface-card rounded-2xl max-w-lg w-full p-5 shadow-2xl animate-reveal">
-      <div class="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-slate-300/30">
-        <div>
-          <span id="qf-source-tag" class="text-[11px] font-bold bg-indigo-500/15 text-indigo-600 px-3 py-0.5 rounded-full"></span>
-          <h3 id="qf-title" class="font-heading text-base sm:text-lg font-bold mt-1.5"></h3>
-        </div>
-        <button type="button" onclick="closeModal('quickfact-modal')" class="w-8 h-8 rounded-full subtle-box flex items-center justify-center text-xs font-bold">✕</button>
-      </div>
-      <div id="qf-content" class="subtle-box rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
-      <div class="mt-4 text-right">
-        <button type="button" onclick="closeModal('quickfact-modal')" class="btn-pill-primary px-5 py-2 text-xs font-bold">বুঝেছি</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Quick Jump Drawer Modal -->
-  <div id="jump-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-4">
-    <div class="surface-card rounded-2xl max-w-lg w-full p-5 shadow-2xl animate-reveal">
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-300/30">
-        <div>
-          <h3 class="font-heading text-base sm:text-lg font-bold">প্রশ্ন নেভিগেশন ম্যাপ</h3>
-          <p class="text-xs opacity-75">প্রশ্ন নম্বরে ট্যাপ করে সরাসরি সেই প্রশ্নে যাও</p>
-        </div>
-        <button type="button" onclick="closeModal('jump-modal')" class="w-8 h-8 rounded-full subtle-box flex items-center justify-center text-xs font-bold">✕</button>
-      </div>
-      <div class="flex flex-wrap gap-3 text-[11px] font-semibold mb-3">
-        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> উত্তর দেওয়া</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> বুকমার্ক</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-400 inline-block"></span> বাকি</span>
-      </div>
-      <div id="jump-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-64 overflow-y-auto pr-1"></div>
-    </div>
-  </div>
-
-  <!-- Pause Modal -->
-  <div id="pause-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
-    <div class="surface-card rounded-2xl max-w-md w-full p-6 text-center shadow-2xl animate-reveal">
-      <div class="w-12 h-12 rounded-full bg-amber-500/15 text-amber-500 flex items-center justify-center mx-auto mb-3 text-xl font-bold">⏸</div>
-      <h3 class="font-heading text-xl font-bold mb-1.5">পরীক্ষা সাময়িক বিরতিতে আছে</h3>
-      <p class="text-xs sm:text-sm opacity-80 mb-3">টাইমার স্থগিত রাখা হয়েছে। নিচের বাটনে চাপ দিলে ঠিক এখান থেকেই আবার শুরু হবে।</p>
-      <div id="pause-time-display" class="inline-block font-mono font-bold text-sm px-4 py-1 rounded-full subtle-box mb-5"></div>
-      <button type="button" onclick="resumeExamFromPause()" class="btn-pill-primary w-full py-3 px-6 font-bold text-sm">
-        ▶ পুনরায় পরীক্ষা শুরু করুন
-      </button>
-    </div>
-  </div>
-
-  <!-- Submit Confirmation Modal -->
-  <div id="submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-4">
-    <div class="surface-card rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl animate-reveal">
-      <h3 class="font-heading text-lg sm:text-xl font-bold mb-2">উত্তরপত্র জমা দিতে চাও?</h3>
-      <p id="submit-modal-msg" class="text-xs sm:text-sm opacity-85 mb-5 leading-relaxed"></p>
-      <div class="flex flex-col-reverse sm:flex-row justify-end gap-2">
-        <button type="button" onclick="closeModal('submit-modal')" class="px-4 py-2 rounded-full subtle-box font-bold text-xs">ফিরে যাও</button>
-        <button type="button" onclick="finalizeAndGradeExam()" class="btn-pill-primary px-5 py-2 font-bold text-xs">হ্যাঁ, জমা দিন ✓</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3-Strike Tab Switch Warning Modal -->
-  <div id="tab-warning-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4">
-    <div class="surface-card rounded-2xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl border-2 border-rose-500 animate-reveal">
-      <div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-600 flex items-center justify-center mx-auto mb-2.5 text-xl font-bold">⚠️</div>
-      <span id="tab-warning-badge" class="inline-block bg-rose-600 text-white text-xs font-bold px-3 py-0.5 rounded-full mb-2"></span>
-      <h3 class="font-heading text-lg font-bold text-rose-600 mb-1.5">ট্যাব পরিবর্তন বা মিনিমাইজ শনাক্ত হয়েছে!</h3>
-      <p id="tab-warning-msg" class="text-xs sm:text-sm opacity-90 leading-relaxed mb-5"></p>
-      <button type="button" onclick="acknowledgeTabWarning()" class="btn-pill-primary w-full py-2.5 px-5 font-bold text-xs sm:text-sm">
-        বুঝেছি, পরীক্ষায় ফিরে যান
-      </button>
-    </div>
-  </div>
-
-  <!-- Toast Banner -->
-  <div id="toast-banner" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-xl border border-slate-700 max-w-[92vw] text-center"></div>
-
   <script>
-    /* ==========================================================================
-       1. CONSTANTS & HELPERS
-       ========================================================================== */
-    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-    const BN_OPTIONS = ['ক', 'খ', 'গ', 'ঘ'];
-    const QUESTIONS_PER_PAGE = 10;
+    // 1. Themes (Icon-only)
+    const THEMES = [
+      { id: 'light', icon: '☀️', label: 'আলো' },
+      { id: 'paper', icon: '📜', label: 'পেপার' },
+      { id: 'mint', icon: '🌿', label: 'মিন্ট' },
+      { id: 'dark', icon: '🌙', label: 'ডার্ক' },
+      { id: 'midnight', icon: '🖤', label: 'মিডনাইট' }
+    ];
+    let themeIndex = 0;
 
-    function toBn(num) {
-      return String(num).replace(/\d/g, function (d) {
-        return BN_DIGITS[Number(d)];
-      });
+    function applyTheme(idx) {
+      themeIndex = (idx + THEMES.length) % THEMES.length;
+      const t = THEMES[themeIndex];
+      document.documentElement.setAttribute('data-theme', t.id);
+      const btn = document.getElementById('themeToggle');
+      btn.textContent = t.icon;
+      btn.title = t.label;
+      localStorage.setItem('gk_theme_v1', t.id);
+    }
+    function cycleTheme() { applyTheme(themeIndex + 1); }
+
+    // 2. Resilient LocalStorage State
+    const STORAGE_KEY = 'gk_practice_state_v1';
+    let userState = { wrongIds: [], history: [] };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.wrongIds)) userState = saved;
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userState)); } catch (e) {}
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
+    // 3. Curated, Factual & Deduplicated Question Bank
+    const RAW_QUESTIONS = [
+      // Bangladesh Affairs
+      { id: 'bd1', cat: 'bangladesh', q: 'বাংলাদেশের ২০২৬–২৭ অর্থবছরের প্রস্তাবিত জাতীয় বাজেটের মোট আকার কত?', opts: ['৯ লাখ ৩৮ হাজার কোটি টাকা', '৭ লাখ ৯৭ হাজার কোটি টাকা', '৮ লাখ ৫০ হাজার কোটি টাকা', '১০ লাখ ১২ হাজার কোটি টাকা'], ans: 0, exp: '২০২৬–২৭ অর্থবছরের বাজেটের আকার ৯ লাখ ৩৮ হাজার কোটি টাকা।' },
+      { id: 'bd2', cat: 'bangladesh', q: '২০২৬–২৭ অর্থবছরের বাজেটে সুদ পরিশোধ এবং শিক্ষা খাতে বরাদ্দের হার যথাক্রমে কত?', opts: ['১৩.৬% ও ১৩.১%', '১২.৫% ও ১১.৮%', '১৪.২% ও ১২.০%', '১০.৮% ও ১৫.০%'], ans: 0, exp: 'মোট বাজেটের ১৩.৬% সুদ পরিশোধে এবং ১৩.১% শিক্ষা খাতে বরাদ্দ রাখা হয়েছে।' },
+      { id: 'bd3', cat: 'bangladesh', q: 'বাংলাদেশে সরকারি ‘ফ্যামিলি কার্ড’ পাইলট প্রকল্প উদ্বোধন করা হয় কবে এবং এর মাসিক ভাতা কত?', opts: ['১০ মার্চ ২০২৬; ২,৫০০ টাকা', '২৬ মার্চ ২০২৬; ২,০০০ টাকা', '১৪ এপ্রিল ২০২৬; ৩,০০০ টাকা', '১ জানুয়ারি ২০২৬; ১,৫০০ টাকা'], ans: 0, exp: '১০ মার্চ ২০২৬ ফ্যামিলি কার্ড উদ্বোধন করা হয়; এর আওতায় মাসিক ২,৫০০ টাকা সহায়তা দেওয়া হয়।' },
+      { id: 'bd4', cat: 'bangladesh', q: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) উদ্ভাবিত কালো চালের বোরো ধানের জাত ‘ব্রি ধান-১১৫’ কোন ভিটামিন সমৃদ্ধ?', opts: ['ভিটামিন ই (Vitamin E)', 'ভিটামিন এ (Vitamin A)', 'ভিটামিন ডি (Vitamin D)', 'ভিটামিন কে (Vitamin K)'], ans: 0, exp: 'ব্রি ধান-১১৫ হলো ভিটামিন ই ও অ্যান্টি-অক্সিডেন্ট সমৃদ্ধ কালো ধানের জাত। বিআরআরআই উদ্ভাবিত মোট জাত ১২৭টি।' },
+      { id: 'bd5', cat: 'bangladesh', q: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) এ পর্যন্ত মোট কয়টি ধানের জাত উদ্ভাবন করেছে?', opts: ['১২৭টি', '১১৫টি', '১২০টি', '১৩২টি'], ans: 0, exp: 'ব্রি ধান-১১৫সহ বিআরআরআই উদ্ভাবিত মোট ধানের জাত ১২৭টি।' },
+      { id: 'bd6', cat: 'bangladesh', q: 'বাংলাদেশের চতুর্থ গণভোট ও ত্রয়োদশ জাতীয় সংসদ নির্বাচন অনুষ্ঠিত হয় কবে?', opts: ['১২ ফেব্রুয়ারি ২০২৬', '৭ জানুয়ারি ২০২৬', '৫ আগস্ট ২০২৬', '২০ মার্চ ২০২৬'], ans: 0, exp: '১২ ফেব্রুয়ারি ২০২৬ তারিখে ত্রয়োদশ জাতীয় সংসদ নির্বাচন ও চতুর্থ গণভোট অনুষ্ঠিত হয়।' },
+      { id: 'bd7', cat: 'bangladesh', q: 'বাংলাদেশের ২৩তম রাষ্ট্রপতি নির্বাচনে (২০ আগস্ট ২০২৬) নির্বাচিত হন কে?', opts: ['মির্জা ফখরুল ইসলাম আলমগীর', 'কর্নেল (অব.) অলি আহমদ', 'ড. খলিলুর রহমান', 'আমীর খসরু মাহমুদ চৌধুরী'], ans: 0, exp: '২০ আগস্ট ২০২৬ অনুষ্ঠিত রাষ্ট্রপতি নির্বাচনে ২৫৫ ভোট পেয়ে মির্জা ফখরুল ইসলাম আলমগীর নির্বাচিত হন।' },
+      { id: 'bd8', cat: 'bangladesh', q: 'প্রস্তাবিত পদ্মা ব্যারেজ প্রকল্পটি কোন জেলায় নির্মিত হচ্ছে?', opts: ['রাজবাড়ী (পাংশা)', 'মুন্সীগঞ্জ (মাওয়া)', 'শরীয়তপুর (জাজিরা)', 'পাবনা (ঈশ্বরদী)'], ans: 0, exp: 'রাজবাড়ী জেলার পাংশায় পদ্মা ব্যারেজ নির্মাণের পরিকল্পনা নেওয়া হয়েছে।' },
+      { id: 'bd9', cat: 'bangladesh', q: '‘কৃষক কার্ড’ কর্মসূচির আওতায় যোগ্য কৃষকরা বছরে কত টাকা সরাসরি ব্যাংক হিসাবে সহায়তা পান?', opts: ['২,৫০০ টাকা', '৫,০০০ টাকা', '১,৫০০ টাকা', '৩,০০০ টাকা'], ans: 0, exp: 'কৃষক কার্ডের মাধ্যমে বছরে ২,৫০০ টাকা সরাসরি ব্যাংক অ্যাকাউন্টে প্রদান করা হয়।' },
+      { id: 'bd10', cat: 'bangladesh', q: 'বাংলাদেশের সংবিধানের কত নম্বর অনুচ্ছেদে ‘ন্যায়পাল’ নিয়োগের বিধান রয়েছে?', opts: ['৭৭ নম্বর অনুচ্ছেদ', '৭০ নম্বর অনুচ্ছেদ', '১১৮ নম্বর অনুচ্ছেদ', '১৪২ নম্বর অনুচ্ছেদ'], ans: 0, exp: 'সংবিধানের ৭৭ নম্বর অনুচ্ছেদে ন্যায়পাল প্রতিষ্ঠার বিধান আছে।' },
+      { id: 'bd11', cat: 'bangladesh', q: 'ঐতিহাসিক ছয় দফা দাবি আনুষ্ঠানিকভাবে কোথায় ঘোষণা করা হয়েছিল?', opts: ['লাহোরে', 'ঢাকায়', 'করাচিতে', 'আগরতলায়'], ans: 0, exp: '১৯৬৬ সালের ৫–৬ ফেব্রুয়ারি লাহোরে ছয় দফা দাবি উত্থাপন করা হয়।' },
+      { id: 'bd12', cat: 'bangladesh', q: 'বাংলাদেশের একমাত্র প্রবাল দ্বীপ সেন্টমার্টিনের স্থানীয় নাম কী?', opts: ['নারিকেল জিঞ্জিরা', 'সোনাদিয়া', 'নিঝুম দ্বীপ', 'ছেঁড়াদ্বীপ'], ans: 0, exp: 'সেন্টমার্টিন দ্বীপের স্থানীয় নাম নারিকেল জিঞ্জিরা।' },
 
-    function escapeJsAttr(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
+      // International Affairs
+      { id: 'int1', cat: 'international', q: 'আন্তর্জাতিক বিচার আদালতে (ICJ) গাম্বিয়া বনাম মিয়ানমার মামলার চূড়ান্ত রায়ে কত ভোটে মিয়ানমার রোহিঙ্গা গণহত্যার জন্য দোষী সাব্যস্ত হয়?', opts: ['৯–৬ ভোটে', '১৫–০ ভোটে', '১০–৫ ভোটে', '৮–৭ ভোটে'], ans: 0, exp: '১৯ নভেম্বর ২০২৬ তারিখে ICJ ৯–৬ ভোটে মিয়ানমারকে রোহিঙ্গা গণহত্যার জন্য দায়ী সাব্যস্ত করে।' },
+      { id: 'int2', cat: 'international', q: 'জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচিত হয়েছেন কোন বাংলাদেশি?', opts: ['ড. খলিলুর রহমান', 'হুমায়ুন রশীদ চৌধুরী', 'ড. এ কে আব্দুল মোমেন', 'সৈয়দ মুয়াজ্জেম আলী'], ans: 0, exp: 'বাংলাদেশের ড. খলিলুর রহমান জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচিত হন।' },
+      { id: 'int3', cat: 'international', q: 'কপ-৩১ (COP31) জলবায়ু পরিবর্তন সম্মেলন ২০২৬ কোথায় অনুষ্ঠিত হয়?', opts: ['আন্তালিয়া, তুরস্ক', 'বাকু, আজারবাইজান', 'বেলেম, ব্রাজিল', 'দুবাই, সংযুক্ত আরব আমিরাত'], ans: 0, exp: 'নভেম্বর ২০২৬-এ তুরস্কের আন্তালিয়ায় COP31 সম্মেলন অনুষ্ঠিত হয়।' },
+      { id: 'int4', cat: 'international', q: 'সম্প্রতি আলোচিত কৌশলগত ‘সুয়ালকি করিডোর’ (Suwalki Corridor) কোন দুটি দেশের সীমান্তে অবস্থিত?', opts: ['পোল্যান্ড ও লিথুয়ানিয়া', 'বেলারুশ ও ইউক্রেন', 'লাটভিয়া ও এস্তোনিয়া', 'ফিনল্যান্ড ও রাশিয়া'], ans: 0, exp: 'সুয়ালকি করিডোর পোল্যান্ড ও লিথুয়ানিয়ার মধ্যবর্তী একটি গুরুত্বপূর্ণ ভূ-কৌশলগত স্থলপথ।' },
+      { id: 'int5', cat: 'international', q: '৭ আগস্ট ২০২৬ স্বাক্ষরিত ‘মক্কা যৌথ প্রতিরক্ষা চুক্তি’ (মক্কা প্যাক্ট)-এর সদর দপ্তর কোথায়?', opts: ['রিয়াদ, সৌদি আরব', 'মক্কা, সৌদি আরব', 'কায়রো, মিশর', 'ইস্তাম্বুল, তুরস্ক'], ans: 0, exp: 'মক্কা যৌথ প্রতিরক্ষা চুক্তির সদর দপ্তর সৌদি আরবের রিয়াদে অবস্থিত।' },
+      { id: 'int6', cat: 'international', q: 'নাসার (NASA) মানববাহী চন্দ্রাভিযান ‘আর্টেমিস-২’ (Artemis II) উৎক্ষেপণ করা হয় কবে?', opts: ['১ এপ্রিল ২০২৬', '২০ জুলাই ২০২৬', '১৫ জানুয়ারি ২০২৬', '১০ মে ২০২৬'], ans: 0, exp: '১ এপ্রিল ২০২৬ নাসা চারজন নভোচারীসহ আর্টেমিস-২ মিশন উৎক্ষেপণ করে।' },
+      { id: 'int7', cat: 'international', q: '‘ব্লু ইকোনমি’ (Blue Economy) নিচের কোন অর্থনৈতিক ক্ষেত্রের সাথে সম্পর্কিত?', opts: ['সমুদ্র সম্পদ ও সামুদ্রিক অর্থনীতি', 'নবায়নযোগ্য জ্বালানি ও পরিবেশ', 'ডিজিটাল ও সৃজনশীল প্রযুক্তি', 'বয়স্ক নাগরিকদের সেবা অর্থনীতি'], ans: 0, exp: 'সমুদ্র ও সামুদ্রিক সম্পদভিত্তিক টেকসই অর্থনীতিকে ব্লু ইকোনমি বলা হয়।' },
+      { id: 'int8', cat: 'international', q: '‘অরেঞ্জ ইকোনমি’ (Orange Economy) বলতে কী বোঝায়?', opts: ['সৃজনশীল ও সাংস্কৃতিক শিল্প অর্থনীতি', 'কৃষি ও বনায়ন অর্থনীতি', 'কয়লা ও জীবাশ্ম জ্বালানি অর্থনীতি', 'স্বাস্থ্য ও চিকিৎসা অর্থনীতি'], ans: 0, exp: 'শিল্প, সাহিত্য, ডিজাইন ও সৃজনশীল মেধাভিত্তিক অর্থনীতি হলো অরেঞ্জ ইকোনমি।' },
+      { id: 'int9', cat: 'international', q: 'বিশ্বে বৃহত্তম প্রণালি কোনটি যা পারস্য উপসাগরকে ওমান উপসাগরের সাথে যুক্ত করেছে?', opts: ['হরমুজ প্রণালি', 'মালাক্কা প্রণালি', 'জিব্রাল্টার প্রণালি', 'বসফরাস প্রণালি'], ans: 0, exp: 'হরমুজ প্রণালি পারস্য উপসাগর ও ওমান উপসাগরকে যুক্ত করেছে এবং বিশ্ব জ্বালানি পরিবহনের অন্যতম প্রধান পথ।' },
+      { id: 'int10', cat: 'international', q: 'আন্তর্জাতিক আদালতের (ICJ) সদর দপ্তর কোথায় অবস্থিত?', opts: ['দ্য হেগ, নেদারল্যান্ডস', 'জেনেভা, সুইজারল্যান্ড', 'নিউইয়র্ক, যুক্তরাষ্ট্র', 'ভিয়েনা, অস্ট্রিয়া'], ans: 0, exp: 'নেদারল্যান্ডসের দ্য হেগ শহরে আন্তর্জাতিক বিচার আদালতের সদর দপ্তর অবস্থিত।' },
 
-    /* ==========================================================================
-       2. PAGE HIGHLIGHTS (PAGES 2–34) & COMPLETE QUESTION BANK
-       ========================================================================== */
-    const PAGE_HIGHLIGHTS = {
-      2: "ত্রয়োদশ জাতীয় সংসদ নির্বাচন ও চতুর্থ গণভোট অনুষ্ঠিত হয় ১২ ফেব্রুয়ারি, ২০২৬ (২৯৯ আসনে)। চতুর্থ গণভোটে হ্যাঁ-এর পক্ষে ভোট পড়ে ৬৮.২৬%। প্রধানমন্ত্রী তারেক রহমান ১৭ ফেব্রুয়ারি, ২০২৬ শপথ নেন এবং প্রথম সরকারি সফর করেন মালয়েশিয়ায়।",
-      3: "বাংলাদেশ-চীন সফরে ১৭টি চুক্তি ও জাপান সফরে BIG-B for Shared Prosperity কাঠামো স্বাক্ষরিত হয়। UNGA ৮১তম অধিবেশনে প্রধানমন্ত্রী বাংলায় ভাষণ দেন এবং 3R (Recovery, Restoration, Reconstruction) রূপরেখা ঘোষণা করেন। ২৩তম রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর।",
-      4: "তিস্তা মহাপরিকল্পনা বাস্তবায়ন করবে Power China। ফ্যামিলি কার্ড উদ্বোধন ১০ মার্চ, ২০২৬ (মাসিক ২,৫০০ টাকা) এবং কৃষক কার্ড উদ্বোধন ১৪ এপ্রিল, ২০২৬ (বার্ষিক ২,৫০০ টাকা প্রণোদনা)।",
-      5: "ই-হেলথ কার্ড প্রাথমিকভাবে ৫ জেলায় (খুলনা, নোয়াখালী, বগুড়া, সিরাজগঞ্জ ও নরসিংদী) চালু হয়। ৫৪ জেলায় খাল খনন কর্মসূচি উদ্বোধন দিনাজপুরের সাহাপাড়া খাল খননের মাধ্যমে। রাজবাড়ীর পাংশায় ২.১ কিমি দীর্ঘ পদ্মা ব্যারেজ প্রকল্প অনুমোদিত (১০০ মেগাওয়াট জলবিদ্যুৎ)।",
-      6: "২০২৬-২৭ অর্থবছরের বাজেট দেশের ৫৫তম বাজেট; আকার ৯ লাখ ৩৮ হাজার কোটি টাকা এবং জিডিপি প্রবৃদ্ধির লক্ষ্যমাত্রা ৬.৫%। বাগেরহাটের রামপালে ৪৪২ মেগাওয়াট সৌরবিদ্যুৎ কেন্দ্র অনুমোদিত।",
-      7: "২০২৬-২৭ বাজেটে সর্বোচ্চ বরাদ্দ জনপ্রশাসনে ও দ্বিতীয় সর্বোচ্চ শিক্ষা ও প্রযুক্তিতে। সাধারণ করদাতাদের করমুক্ত আয়সীমা ৪,০০,০০০ টাকা। ২০২৫-২৬ অর্থবছরে বাংলাদেশের মাথাপিছু আয় ৩,০২০ মার্কিন ডলার।",
-      8: "BIDA, BEZA ও PPPA একীভূত হয়ে গঠিত হয় ইনভেস্ট বাংলাদেশ কর্তৃপক্ষ (IBA)। একক QR পেমেন্ট মাধ্যম Bangla QR। বাংলাদেশ আনুষ্ঠানিকভাবে LDC থেকে উত্তরণ করবে ২৪ নভেম্বর, ২০২৯।",
-      9: "দেশে ঘোষিত SDG Village ৩টি (নাফানগর, পানখালী, মিতিঙ্গাছড়ি)। স্বাদু পানির মাছ উৎপাদনে বাংলাদেশ বিশ্বে ২য় এবং ইলিশ আহরণে ১ম। আম ও গমে শীর্ষ জেলা চাঁপাইনবাবগঞ্জ; ধান ও মাছে ময়মনসিংহ।",
-      10: "দেশের ৬৬তম GI পণ্য সাতক্ষীরার মাটির টালি এবং ৬৭তম GI পণ্য চাঁপাইনবাবগঞ্জের গোপালভোগ আম। BRRI উদ্ভাবিত উচ্চফলনশীল কালো চালের জাত ব্রি ধান-১১৫।",
-      11: "NICAR অনুমোদিত সর্বশেষ ৫০৩তম উপজেলা দক্ষিণ গফরগাঁও (ময়মনসিংহ), ৩৩২তম পৌরসভা জৈন্তাপুর (সিলেট) এবং ১৩তম সিটি কর্পোরেশন সাভার। EPI কর্মসূচিতে সর্বশেষ যুক্ত টিকা টাইফয়েড (TCV)। পুনরায় তত্ত্বাবধায়ক সরকার ব্যবস্থা কার্যকর হবে চতুর্দশ সংসদ নির্বাচন থেকে।",
-      12: "ঢাকার ওসমানী উদ্যানে ৯০ ফুট উচ্চতার জুলাই স্মৃতিস্তম্ভ নির্মিত হয়েছে যা এশিয়ার প্রথম বাঁকানো (Curved) রিলিফ ভাস্কর্য। গঙ্গা পানিবণ্টন চুক্তির মেয়াদ শেষ হবে ১২ ডিসেম্বর, ২০২৬।",
-      13: "মুক্তিযুদ্ধে ১০ নম্বর সেক্টর ছিল নৌ-কমান্ডোদের সেক্টর। স্বাধীনতা পুরস্কার-২০২৬ পান ১৫ জন ব্যক্তি ও ৫টি প্রতিষ্ঠান (স্বাধীনতা ও গণতন্ত্রে বেগম খালেদা জিয়া; সমাজসেবায় ডা. জাফরুল্লাহ চৌধুরী; চিকিৎসাবিদ্যায় ঢাকা মেডিকেল কলেজ হাসপাতাল)।",
-      14: "নীল অর্থনীতি (সমুদ্র ও জলসম্পদ), সবুজ অর্থনীতি (টেকসই পরিবেশ), কমলা অর্থনীতি (মিডিয়া, ডিজাইন ও সৃজনশীল শিল্প), সাদা অর্থনীতি (স্বাস্থ্যসেবা), কালো অর্থনীতি (অবৈধ অর্থ)।",
-      15: "রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র থেকে জাতীয় গ্রিডে ৩৫০ মেগাওয়াট বিদ্যুৎ যুক্ত হয় ১৭ নভেম্বর, ২০২৬। ২০২৬ সালে বাংলাদেশের বর্ষপণ্য পেপার অ্যান্ড প্যাকেজিং প্রোডাক্টস।",
-      16: "১৯ নভেম্বর, ২০২৬ চীনের শেনজেনে ডোনাল্ড ট্রাম্প, ভ্লাদিমির পুতিন ও শি জিন পিংয়ের প্রথম ত্রিপক্ষীয় শীর্ষ বৈঠক অনুষ্ঠিত হয়। রোহিঙ্গা গণহত্যা মামলায় ICJ-তে মিয়ানমার ১২-৩ ভোটে দোষী সাব্যস্ত হয়।",
-      17: "ইরানের ওপর যুক্তরাষ্ট্রের সামরিক অভিযান অপারেশন এপিক ফিউরি এবং ইরানের পাল্টা অভিযান Operation True Promise IV। হরমুজ প্রণালী ইরান ও ওমানকে পৃথক করেছে।",
-      18: "ইরানের প্রধান তেল রপ্তানি কেন্দ্র খারগ দ্বীপ পারস্য উপসাগরে অবস্থিত। বাবেল মান্দেব প্রণালী লোহিত সাগর ও এডেন উপসাগরকে যুক্ত করেছে। রাশিয়ার নজরদারি স্যাটেলাইট লিয়ানা।",
-      19: "৩ জানুয়ারি, ২০২৬ মার্কিন বাহিনী Operation Absolute Resolve অভিযানে ভেনিজুয়েলার প্রেসিডেন্ট নিকোলাস মাদুরোকে আটক করে। নিউইয়র্কের প্রথম মুসলিম মেয়র জোহরান মামদানি এবং প্রথম মুসলিম সিনেটর আব্দুল এল সাঈদ (মিশিগান)।",
-      20: "দীর্ঘ ৫৩ বছর পর নাসার মানববাহী চন্দ্র প্রদক্ষিণ মিশন আর্টেমিস-২ পরিচালিত হয় (১–১০ এপ্রিল, ২০২৬)। জাতিসংঘে টোগোর নেতৃত্বে কারেক্ট দ্য ম্যাপ প্রস্তাব গৃহীত হয়।",
-      21: "বিশ্বে প্রথম ১৬ বছরের কম বয়সীদের সামাজিক যোগাযোগ মাধ্যম নিষিদ্ধ করে অস্ট্রেলিয়া। পোল্যান্ড ও লিথুয়ানিয়া সীমান্তের ৬৫ কিমি সুয়ালকি করিডোর কৌশলগতভাবে অত্যন্ত গুরুত্বপূর্ণ।",
-      22: "জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচিত হন বাংলাদেশের ড. খলিলুর রহমান। জাপানের প্রথম নারী প্রধানমন্ত্রী সানায়ে তাকাইচি। BRICS-এর ১১তম সদস্য ইন্দোনেশিয়া।",
-      23: "৪৯তম আসিয়ান সম্মেলন ম্যানিলায়, কপ-৩১ সম্মেলন তুরস্কের আন্তালিয়ায় এবং কপ-৩২ ইথিওপিয়ার আদ্দিস আবাবায় অনুষ্ঠিত হবে।",
-      24: "ইউরোজোনের ২১তম সদস্য বুলগেরিয়া, NDB-এর ১০ম সদস্য উজবেকিস্তান এবং IMF-এর ১৯১তম সদস্য লিচেনস্টেইন।",
-      25: "তৈরি পোশাক রপ্তানিতে বাংলাদেশ বিশ্বে ২য় এবং জাতিসংঘ শান্তিরক্ষা মিশনে শান্তিরক্ষী প্রেরণে ৪র্থ।",
-      26: "বৈশ্বিক শান্তি সূচক-২০২৬-এ বাংলাদেশ ১১৭তম (শীর্ষ আইসল্যান্ড), আইনের শাসন সূচকে ১২৩তম (শীর্ষ ডেনমার্ক) এবং মানব উন্নয়ন সূচকে ১৩০তম।",
-      27: "৭ আগস্ট, ২০২৬ সৌদি আরব, পাকিস্তান ও তুরস্ক মক্কা যৌথ প্রতিরক্ষা চুক্তি স্বাক্ষর করে (সদর দপ্তর রিয়াদ)। ২০২৬ সালে চিকিৎসাবিজ্ঞানে নোবেল দেওয়া হয় অপটোজেনেটিক্স আবিষ্কারের জন্য।",
-      28: "২০২৬ সালে সাহিত্যে নোবেল পান অ্যান কারসন (কানাডা) এবং শান্তিতে নাভানেথিম নাভি পিল্লাই (দক্ষিণ আফ্রিকা)। ৯৮তম অস্কারে সেরা চলচ্চিত্র ওয়ান ব্যাটল আফটার অ্যানাদার।",
-      29: "৬৮তম র‍্যামন ম্যাগসেসে পুরস্কার-২০২৬ লাভ করেন বাংলাদেশের রুনা খান। বিশ্বে প্রথম প্রজন্মভিত্তিক ধূমপান নিষেধাজ্ঞা কার্যকর করে মালদ্বীপ।",
-      30: "ব্রাজিল বিশ্বে প্রথম এক ডোজের ডেঙ্গু টিকা বুটানটান-ডিভি অনুমোদন দেয়। থাইল্যান্ডে মালাক্কা প্রণালীর বিকল্প কৃত্রিম জলপথ ক্রা খাল নির্মিত হচ্ছে।",
-      31: "২৩তম ফিফা বিশ্বকাপ ফুটবল-২০২৬-এ স্পেন চ্যাম্পিয়ন (২য় বার) ও আর্জেন্টিনা রানার্সআপ হয়। অফিসিয়াল বল ট্রাইওন্ডা, গোল্ডেন বল রদ্রি, গোল্ডেন বুট কিলিয়ান এমবাপ্পে এবং গোল্ডেন গ্লাভস উনাই সিমন।",
-      32: "জাপানের আইচি-নাগোয়ায় অনুষ্ঠিত ২০তম এশিয়ান গেমস-২০২৬-এ চীন সর্বোচ্চ পদক লাভ করে। সাফ চ্যাম্পিয়নশিপ-২০২৬-এ প্রথমবারের মতো VAR প্রযুক্তি ব্যবহৃত হয়।",
-      33: "ব্যালন ডি অর-২০২৬ পুরস্কার জিতেছেন ইংল্যান্ডের হ্যারি কেইন। লিওনেল মেসি রেকর্ড ৮ বার ব্যালন ডি অর জিতেছেন।",
-      34: "৩৪তম অলিম্পিক গেমস ২০২৮ যুক্তরাষ্ট্রের লস অ্যাঞ্জেলেসে এবং ১৪তম ওয়ানডে ক্রিকেট বিশ্বকাপ ২০২৭ দক্ষিণ আফ্রিকা, জিম্বাবুয়ে ও নামিবিয়ায় অনুষ্ঠিত হবে।"
-    };
-
-    const BASE_QUESTIONS = [
-      { id: "Q-001", cat: "বাংলাদেশ", topic: "জাতীয় নির্বাচন ও গণভোট", page: 2, mt: 1, q: "ত্রয়োদশ জাতীয় সংসদ নির্বাচন ও চতুর্থ গণভোট কত তারিখে অনুষ্ঠিত হয়?", opts: ["১২ জানুয়ারি, ২০২৬", "১২ ফেব্রুয়ারি, ২০২৬", "২৩ ফেব্রুয়ারি, ২০২৬", "১২ মার্চ, ২০২৬"], ans: 1, exp: "ত্রয়োদশ জাতীয় সংসদ নির্বাচন ও চতুর্থ গণভোট ১২ ফেব্রুয়ারি, ২০২৬ তারিখে ২৯৯টি আসনে অনুষ্ঠিত হয়।" },
-      { id: "Q-002", cat: "বাংলাদেশ", topic: "জাতীয় নির্বাচন ও গণভোট", page: 2, mt: 1, q: "চতুর্থ গণভোটে হ্যাঁ-এর পক্ষে ভোটের হার ছিল কত শতাংশ?", opts: ["৫৯.৪৪%", "৬০.২৬%", "৬৮.২৬%", "৫৯.৬৮%"], ans: 2, exp: "চতুর্থ গণভোটে হ্যাঁ-এর পক্ষে ৬৮.২৬% ভোট পড়ে।" },
-      { id: "Q-003", cat: "বাংলাদেশ", topic: "জাতীয় নির্বাচন ও গণভোট", page: 2, mt: 1, q: "প্রধানমন্ত্রী তারেক রহমান প্রথম সরকারি বিদেশ সফরে যান কোন দেশে?", opts: ["মালয়েশিয়া", "চীন", "জাপান", "সৌদি আরব"], ans: 0, exp: "প্রধানমন্ত্রী তারেক রহমান প্রথম সরকারি বিদেশ সফর করেন মালয়েশিয়ায়।" },
-      { id: "Q-004", cat: "বাংলাদেশ", topic: "কূটনীতি ও রাষ্ট্রপতি নির্বাচন", page: 3, mt: 1, q: "বাংলাদেশের ২৩তম রাষ্ট্রপতির নাম কী?", opts: ["হাফিজ উদ্দিন আহমদ", "মির্জা ফখরুল ইসলাম আলমগীর", "মো. সাহাবুদ্দিন", "আলী হোসেন ফকির"], ans: 1, exp: "বাংলাদেশের ২৩তম রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর।" },
-      { id: "Q-005", cat: "বাংলাদেশ", topic: "কূটনীতি ও রাষ্ট্রপতি নির্বাচন", page: 3, mt: 2, q: "নিচের কোনটি বাংলাদেশ সরকার কর্তৃক ঘোষিত 3R কৌশলের অন্তর্ভুক্ত নয়?", opts: ["Recovery", "Restoration", "Reconstruction", "Reconciliation"], ans: 3, exp: "সরকার ঘোষিত 3R কৌশল হলো Recovery, Restoration এবং Reconstruction।" },
-      { id: "Q-006", cat: "বাংলাদেশ", topic: "কূটনীতি ও রাষ্ট্রপতি নির্বাচন", page: 3, mt: 2, q: "অক্টোবর ২০২৬-এ টোকিও শীর্ষ বৈঠকে জাপানের বিগ-বি উদ্যোগটিকে কোন নামে উন্নীত করা হয়?", opts: ["BIG-B for Shared Prosperity", "BIG-B Industrial Belt", "BIG-B Green Corridor", "Bay of Bengal Peace Pact"], ans: 0, exp: "জাপান সফরে বিগ-বি উদ্যোগটিকে BIG-B for Shared Prosperity কাঠামোয় উন্নীত করা হয়।" },
-      { id: "Q-007", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 4, mt: 2, q: "ফ্যামিলি কার্ডের মাধ্যমে প্রতি পরিবারকে মাসে কত টাকা আর্থিক সহায়তা দেওয়া হয়?", opts: ["১,৫০০ টাকা", "২,০০০ টাকা", "২,৫০০ টাকা", "৩,০০০ টাকা"], ans: 2, exp: "১০ মার্চ, ২০২৬ উদ্বোধন হওয়া ফ্যামিলি কার্ডের মাধ্যমে প্রতি মাসে ২,৫০০ টাকা সহায়তা দেওয়া হয়।" },
-      { id: "Q-008", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 4, mt: 2, q: "কৃষক কার্ডের অধীনে প্রান্তিক ও ক্ষুদ্র কৃষকরা বার্ষিক কত টাকা প্রণোদনা পাবেন?", opts: ["২,৫০০ টাকা", "৫,০০০ টাকা", "১০,০০০ টাকা", "১৫,০০০ টাকা"], ans: 0, exp: "১৪ এপ্রিল, ২০২৬ উদ্বোধন হওয়া কৃষক কার্ডের মাধ্যমে কৃষকরা বার্ষিক ২,৫০০ টাকা প্রণোদনা পাবেন।" },
-      { id: "Q-009", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 4, mt: 3, q: "চীন কোন নদীর আলোকে তিস্তা মহাপরিকল্পনা বাস্তবায়ন করবে?", opts: ["হোয়াংহো নদী", "ইয়াংসি নদী", "ক্যান্টন নদী", "সাংপো নদী"], ans: 0, exp: "চীন হোয়াংহো নদীর ব্যবস্থাপনার আলোকে তিস্তা মহাপরিকল্পনা বাস্তবায়ন করবে।" },
-      { id: "Q-010", cat: "বাংলাদেশ", topic: "মেগা প্রকল্প ও অবকাঠামো", page: 5, mt: 3, q: "প্রস্তাবিত পদ্মা ব্যারেজ প্রকল্প কোথায় নির্মিত হবে?", opts: ["পাংশা পদ্মা পয়েন্ট, রাজবাড়ী", "ঈশ্বরদী পদ্মা পয়েন্ট, পাবনা", "কুষ্টিয়া পদ্মা-গড়াই পয়েন্ট", "চর ভদ্রাসন পদ্মা পয়েন্ট, ফরিদপুর"], ans: 0, exp: "২.১ কিমি দৈর্ঘ্যের পদ্মা ব্যারেজ প্রকল্পটি রাজবাড়ী জেলার পাংশা পদ্মা পয়েন্টে নির্মিত হবে।" },
-      { id: "Q-011", cat: "বাংলাদেশ", topic: "মেগা প্রকল্প ও অবকাঠামো", page: 5, mt: 3, q: "সারাদেশে ৫৪টি জেলায় নদী-নালা-খাল ও জলাধার পুনর্খনন কর্মসূচির উদ্বোধন করা হয় কোন খাল খননের মাধ্যমে?", opts: ["বেতনা খাল, যশোর", "সাহাপাড়া খাল, কাহারোল, দিনাজপুর", "তিতাস নদী, ব্রাহ্মণবাড়িয়া", "বংশী নদী, টাঙ্গাইল"], ans: 1, exp: "দিনাজপুরের কাহারোলের সাহাপাড়া খাল খননের মাধ্যমে দেশব্যাপী খাল খনন কর্মসূচি উদ্বোধন করা হয়।" },
-      { id: "Q-012", cat: "বাংলাদেশ", topic: "জাতীয় বাজেট ২০২৬-২৭", page: 6, mt: 3, q: "বাংলাদেশের ২০২৬-২৭ অর্থবছরের জাতীয় বাজেটের মোট আকার কত?", opts: ["৭ লাখ ৮৮ হাজার কোটি টাকা", "৮ লাখ ৫০ হাজার কোটি টাকা", "৯ লাখ ৩৮ হাজার কোটি টাকা", "১০ লাখ কোটি টাকা"], ans: 2, exp: "দেশের ৫৫তম বাজেট হিসেবে ২০২৬-২৭ অর্থবছরের বাজেটের আকার ৯ লাখ ৩৮ হাজার কোটি টাকা।" },
-      { id: "Q-013", cat: "বাংলাদেশ", topic: "জাতীয় বাজেট ২০২৬-২৭", page: 6, mt: 4, q: "দেশের সর্ববৃহৎ (৪৪২ মেগাওয়াট ক্ষমতাসম্পন্ন) সৌরবিদ্যুৎ কেন্দ্রটি কোথায় নির্মিত হবে?", opts: ["সুন্দরগঞ্জ, গাইবান্ধা", "রামপাল, বাগেরহাট", "কলাপাড়া, পটুয়াখালী", "হিমছড়ি, কক্সবাজার"], ans: 1, exp: "বাগেরহাটের রামপালে ৪৪২ মেগাওয়াট সৌরবিদ্যুৎ কেন্দ্র নির্মাণের অনুমোদন দেওয়া হয়েছে।" },
-      { id: "Q-014", cat: "বাংলাদেশ", topic: "জাতীয় বাজেট ২০২৬-২৭", page: 7, mt: 4, q: "২০২৬-২৭ অর্থবছরের জাতীয় বাজেটে দ্বিতীয় সর্বোচ্চ বরাদ্দ দেওয়া হয়েছে কোন খাতে?", opts: ["জনপ্রশাসন", "শিক্ষা ও প্রযুক্তি", "স্বাস্থ্য খাত", "সুদ পরিশোধ"], ans: 1, exp: "২০২৬-২৭ বাজেটে সর্বোচ্চ বরাদ্দ জনপ্রশাসনে এবং দ্বিতীয় সর্বোচ্চ বরাদ্দ শিক্ষা ও প্রযুক্তি খাতে।" },
-      { id: "Q-015", cat: "বাংলাদেশ", topic: "অর্থনীতি ও ব্যাংকিং", page: 8, mt: 4, q: "জাতিসংঘের ঘোষণা অনুযায়ী বাংলাদেশ ও নেপাল কবে আনুষ্ঠানিকভাবে স্বল্পোন্নত দেশের (LDC) তালিকা থেকে বের হবে?", opts: ["২৪ নভেম্বর, ২০২৯", "২৫ নভেম্বর, ২০২৮", "২৫ ডিসেম্বর, ২০২৯", "২৪ নভেম্বর, ২০৩০"], ans: 0, exp: "বাংলাদেশ ও নেপাল আনুষ্ঠানিকভাবে ২৪ নভেম্বর, ২০২৯ LDC তালিকা থেকে উত্তরণ করবে।" },
-      { id: "Q-016", cat: "বাংলাদেশ", topic: "অর্থনীতি ও ব্যাংকিং", page: 8, mt: 4, q: "দেশে ক্যাশলেস পেমেন্টের একক সমন্বিত মাধ্যম হিসেবে বাংলাদেশ ব্যাংক অনুমোদিত কিউআর কোডের নাম কী?", opts: ["Smart QR", "Bangladesh Pay", "Nagad QR", "Bangla QR"], ans: 3, exp: "বাংলাদেশ ব্যাংক অনুমোদিত ইউনিফায়েড QR কোডের নাম Bangla QR।" },
-      { id: "Q-017", cat: "বাংলাদেশ", topic: "কৃষি, মৎস্য ও জিআই পণ্য", page: 9, mt: 5, q: "অভ্যন্তরীণ মুক্ত জলাশয় থেকে স্বাদু পানির মাছ উৎপাদনে বিশ্বে বাংলাদেশের অবস্থান কততম?", opts: ["১ম", "২য়", "৩য়", "৫ম"], ans: 1, exp: "স্বাদু পানির মাছ উৎপাদনে বাংলাদেশ বিশ্বে ২য় এবং ইলিশ আহরণে ১ম।" },
-      { id: "Q-018", cat: "বাংলাদেশ", topic: "কৃষি, মৎস্য ও জিআই পণ্য", page: 10, mt: 5, q: "বাংলাদেশের ৬৭তম ভৌগোলিক নির্দেশক (GI) পণ্য কোনটি?", opts: ["মানিকগঞ্জের হাজারী গুড়", "রাজবাড়ীর ক্ষীর চমচম", "চাঁপাইনবাবগঞ্জের গোপালভোগ আম", "সাতক্ষীরার মাটির টালি"], ans: 2, exp: "চাঁপাইনবাবগঞ্জের গোপালভোগ আম দেশের ৬৭তম এবং সাতক্ষীরার মাটির টালি ৬৬তম জিআই পণ্য।" },
-      { id: "Q-019", cat: "বাংলাদেশ", topic: "সংবিধান ও প্রশাসন", page: 11, mt: 5, q: "প্রশাসনিক পুনর্বিন্যাস সংক্রান্ত NICAR অনুমোদিত দেশের সর্বশেষ (৫০৩তম) উপজেলা কোনটি?", opts: ["পেকুয়া", "হালদা", "দক্ষিণ গফরগাঁও", "পাংশা"], ans: 2, exp: "ময়মনসিংহের দক্ষিণ গফরগাঁও দেশের সর্বশেষ ৫০৩তম উপজেলা।" },
-      { id: "Q-020", cat: "বাংলাদেশ", topic: "সংবিধান ও প্রশাসন", page: 11, mt: 6, q: "বাংলাদেশের সর্বশেষ ও ৩৩২তম পৌরসভার নাম কী?", opts: ["জৈন্তাপুর, সিলেট", "পেকুয়া, কক্সবাজার", "শ্যামনগর, সাতক্ষীরা", "মোকামতলা, বগুড়া"], ans: 0, exp: "সিলেটের জৈন্তাপুর দেশের ৩৩২তম পৌরসভা এবং সাভার ১৩তম সিটি কর্পোরেশন।" },
-      { id: "Q-021", cat: "বাংলাদেশ", topic: "জুলাই গণ-অভ্যুত্থান ও ইতিহাস", page: 12, mt: 6, q: "৮৩৪ জন জুলাই শহীদের নাম খোদাইকৃত ৯০ ফুট উচ্চতার জুলাই স্মৃতিস্তম্ভ কোথায় উদ্বোধন করা হয়?", opts: ["জিয়া উদ্যান, ঢাকা", "ওসমানী উদ্যান, ঢাকা", "সোহরাওয়ার্দী উদ্যান, ঢাকা", "শাহবাগ, ঢাকা"], ans: 1, exp: "ঢাকার ওসমানী উদ্যানে ৯০ ফুট উচ্চতার জুলাই স্মৃতিস্তম্ভ উদ্বোধন করা হয়।" },
-      { id: "Q-022", cat: "বাংলাদেশ", topic: "মহান মুক্তিযুদ্ধ ও পদক", page: 13, mt: 7, q: "স্বাধীনতা, গণতন্ত্র ও নারী শিক্ষায় ২০২৬ সালে স্বাধীনতা পদক লাভ করেন কে?", opts: ["বেগম খালেদা জিয়া", "মেজর আব্দুল জলিল", "ডা. জাফরুল্লাহ চৌধুরী", "মাহেরিন চৌধুরী"], ans: 0, exp: "স্বাধীনতা, গণতন্ত্র ও নারী শিক্ষায় ২০২৬ সালে বেগম খালেদা জিয়া স্বাধীনতা পদক লাভ করেন।" },
-      { id: "Q-023", cat: "বাংলাদেশ", topic: "মহান মুক্তিযুদ্ধ ও পদক", page: 13, mt: 7, q: "চিকিৎসাবিদ্যায় ২০২৬ সালে স্বাধীনতা পদক লাভ করে কোন প্রতিষ্ঠান?", opts: ["ঢাকা মেডিকেল কলেজ হাসপাতাল", "খুলনা মেডিকেল কলেজ হাসপাতাল", "ফৌজদারহাট ক্যাডেট কলেজ", "গণস্বাস্থ্য কেন্দ্র"], ans: 0, exp: "চিকিৎসাবিদ্যায় ২০২৬ সালে স্বাধীনতা পদক লাভ করে ঢাকা মেডিকেল কলেজ হাসপাতাল।" },
-      { id: "Q-024", cat: "বাংলাদেশ", topic: "অর্থনীতির শ্রেণিবিভাগ ও বিবিধ", page: 14, mt: 8, q: "নীল অর্থনীতি (Blue Economy) বলতে কী বোঝায়?", opts: ["সমুদ্র ও জলসম্পদ নির্ভর অর্থনীতি", "পরিবেশবান্ধব অর্থনীতি", "আকাশ পথ নির্ভর অর্থনীতি", "খনিজ তেল নির্ভর অর্থনীতি"], ans: 0, exp: "সমুদ্র ও সামুদ্রিক জলসম্পদ নির্ভর অর্থনৈতিক কার্যক্রমকে নীল অর্থনীতি বলা হয়।" },
-      { id: "Q-025", cat: "বাংলাদেশ", topic: "অর্থনীতির শ্রেণিবিভাগ ও বিবিধ", page: 14, mt: 8, q: "মিডিয়া, ডিজাইন, সংগীত ও সৃজনশীল শিল্প কোন ধরনের অর্থনীতির অংশ?", opts: ["কমলা অর্থনীতি", "লাল অর্থনীতি", "গোলাপি অর্থনীতি", "কালো অর্থনীতি"], ans: 0, exp: "মিডিয়া, ডিজাইন, সংগীত ও সৃজনশীল শিল্পভিত্তিক অর্থনীতিকে কমলা অর্থনীতি বলা হয়।" },
-      { id: "Q-026", cat: "বাংলাদেশ", topic: "চলচ্চিত্র, পরিবেশ ও বিবিধ", page: 15, mt: 9, q: "বিশ্বের ৩৩তম দেশ হিসেবে রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র থেকে জাতীয় গ্রিডে ৩৫০ মেগাওয়াট বিদ্যুৎ যুক্ত হয় কবে?", opts: ["১৭ নভেম্বর, ২০২৬", "১৮ নভেম্বর, ২০২৬", "১৯ নভেম্বর, ২০২৬", "২৮ এপ্রিল, ২০২৬"], ans: 0, exp: "১৭ নভেম্বর, ২০২৬ রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র থেকে জাতীয় গ্রিডে ৩৫০ মেগাওয়াট বিদ্যুৎ যুক্ত হয়।" },
-      { id: "Q-027", cat: "বাংলাদেশ", topic: "চলচ্চিত্র, পরিবেশ ও বিবিধ", page: 15, mt: 10, q: "২০২৬ সালে বাংলাদেশের বর্ষপণ্য ঘোষণা করা হয়েছে কোন পণ্যটিকে?", opts: ["পেপার অ্যান্ড প্যাকেজিং প্রোডাক্টস", "পাটজাত পণ্য", "আইসিটি পণ্য ও সেবা", "হস্তশিল্পজাত পণ্য"], ans: 0, exp: "২০২৬ সালে বাংলাদেশের বর্ষপণ্য ঘোষণা করা হয়েছে পেপার অ্যান্ড প্যাকেজিং প্রোডাক্টস-কে।" },
-      { id: "Q-028", cat: "আন্তর্জাতিক", topic: "বৈশ্বিক কূটনীতি ও শীর্ষ বৈঠক", page: 16, mt: 1, q: "১৯ নভেম্বর, ২০২৬ ডোনাল্ড ট্রাম্প, ভ্লাদিমির পুতিন এবং শি জিন পিংয়ের মধ্যকার প্রথম ত্রিপক্ষীয় শীর্ষ বৈঠকটি কোথায় অনুষ্ঠিত হয়?", opts: ["মিয়ামি, যুক্তরাষ্ট্র", "শেনজেন, চীন", "মস্কো, রাশিয়া", "সাংহাই, চীন"], ans: 1, exp: "১৯ নভেম্বর, ২০২৬ চীনের শেনজেনে প্রথমবারের মতো ত্রিপক্ষীয় শীর্ষ বৈঠক অনুষ্ঠিত হয়।" },
-      { id: "Q-029", cat: "আন্তর্জাতিক", topic: "বৈশ্বিক কূটনীতি ও শীর্ষ বৈঠক", page: 16, mt: 2, q: "মিয়ানমারকে রোহিঙ্গা গণহত্যার অভিযোগে দোষী সাব্যস্ত করে ICJ-তে গাম্বিয়া কত ভোটে জয়লাভ করে?", opts: ["৯-৬ ভোটে", "১০-৫ ভোটে", "১২-৩ ভোটে", "১১-৪ ভোটে"], ans: 2, exp: "আন্তর্জাতিক বিচার আদালতে (ICJ) গাম্বিয়া মিয়ানমারের বিরুদ্ধে ১২-৩ ভোটে জয়লাভ করে।" },
-      { id: "Q-030", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 17, mt: 2, q: "হরমুজ প্রণালী কোন দুটি দেশের মধ্যে অবস্থিত?", opts: ["ওমান ও ইরান", "ইয়েমেন ও ইরান", "সংযুক্ত আরব আমিরাত ও ইরান", "ইরান ও ইসরায়েল"], ans: 0, exp: "হরমুজ প্রণালী ওমান ও ইরানের মধ্যে অবস্থিত এবং পারস্য ও ওমান উপসাগরকে যুক্ত করেছে।" },
-      { id: "Q-031", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 17, mt: 3, q: "ইরানের ওপর পরিচালিত যুক্তরাষ্ট্রের সামরিক অভিযানের নাম কী?", opts: ["অপারেশন রোরিং লায়ন", "অপারেশন এপিক ফিউরি", "অপারেশন ট্রু প্রমিজ-৪", "অপারেশন অ্যাবসলিউট রিসলভ"], ans: 1, exp: "ইরানের ওপর যুক্তরাষ্ট্রের সামরিক অভিযান অপারেশন এপিক ফিউরি।" },
-      { id: "Q-032", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 18, mt: 3, q: "ইরানের প্রধান তেল রপ্তানি কেন্দ্র খারগ দ্বীপ কোন সাগরে অবস্থিত?", opts: ["ওমান উপসাগর", "এডেন উপসাগর", "পারস্য উপসাগর", "লোহিত সাগর"], ans: 2, exp: "ইরানের প্রধান তেল রপ্তানি কেন্দ্র খারগ দ্বীপ পারস্য উপসাগরে অবস্থিত।" },
-      { id: "Q-033", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 18, mt: 4, q: "ইরান যুদ্ধে ইরানকে সহায়তাকারী রাশিয়ার নজরদারি স্যাটেলাইটের নাম কী?", opts: ["লিয়ানা", "খৈয়াম", "বাইদু", "শাহেদ"], ans: 0, exp: "রাশিয়ার তৈরি নজরদারি স্যাটেলাইটের নাম লিয়ানা।" },
-      { id: "Q-034", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, mt: 4, q: "৩ জানুয়ারি, ২০২৬ ভেনিজুয়েলার প্রেসিডেন্ট নিকোলাস মাদুরোকে গ্রেফতারের জন্য মার্কিন সেনাবাহিনীর পরিচালিত অপারেশনের নাম কী?", opts: ["অপারেশন অ্যাবসলিউট রিসলভ", "অপারেশন এপিক ফিউরি", "অপারেশন ট্রু প্রমিজ-৪", "অপারেশন শিল্ড অব জুদাহ"], ans: 0, exp: "৩ জানুয়ারি, ২০২৬ মার্কিন বাহিনী অপারেশন অ্যাবসলিউট রিসলভ পরিচালনা করে।" },
-      { id: "Q-035", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, mt: 4, q: "নিউইয়র্কের প্রথম মুসলিম ও ১১২তম মেয়র কে?", opts: ["জোহরান মামদানি", "আব্দুল এল সাঈদ", "হাকিম জেফ্রিস", "ফাতেমা জাহরা"], ans: 0, exp: "নিউইয়র্কের প্রথম মুসলিম মেয়র জোহরান মামদানি এবং প্রথম মুসলিম সিনেটর আব্দুল এল সাঈদ।" },
-      { id: "Q-036", cat: "আন্তর্জাতিক", topic: "মহাকাশ অভিযান ও জাতিসংঘ", page: 20, mt: 5, q: "দীর্ঘ ৫৩ বছর পর নাসা কর্তৃক প্রেরিত মানববাহী চন্দ্র প্রদক্ষিণ মিশনের নাম কী?", opts: ["আর্টেমিস-১", "আর্টেমিস-২", "আর্টেমিস-৩", "ওরিয়ন-২"], ans: 1, exp: "১–১০ এপ্রিল, ২০২৬ নাসার মানববাহী চন্দ্র প্রদক্ষিণ মিশন আর্টেমিস-২ পরিচালিত হয়।" },
-      { id: "Q-037", cat: "আন্তর্জাতিক", topic: "মহাকাশ অভিযান ও জাতিসংঘ", page: 20, mt: 5, q: "জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনে গৃহীত কারেক্ট দ্য ম্যাপ প্রস্তাবটি উত্থাপন করে কোন দেশ?", opts: ["রুয়ান্ডা", "টোগো", "কঙ্গো", "গাম্বিয়া"], ans: 1, exp: "জাতিসংঘে টোগোর নেতৃত্বে কারেক্ট দ্য ম্যাপ প্রস্তাব গৃহীত হয়।" },
-      { id: "Q-038", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 21, mt: 5, q: "সম্প্রতি আলোচিত সুয়ালকি করিডোর কোন দুটি দেশের মধ্যে অবস্থিত?", opts: ["পোল্যান্ড-রাশিয়া", "রাশিয়া-ফিনল্যান্ড", "পোল্যান্ড-লিথুয়ানিয়া", "বেলারুশ-রাশিয়া"], ans: 2, exp: "সুয়ালকি করিডোর পোল্যান্ড ও লিথুয়ানিয়া সীমান্তে অবস্থিত।" },
-      { id: "Q-039", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 21, mt: 6, q: "বিশ্বে প্রথম ১৬ বছরের কম বয়সীদের জন্য সামাজিক যোগাযোগ মাধ্যম নিষিদ্ধ করে কোন দেশ?", opts: ["মালয়েশিয়া", "ইন্দোনেশিয়া", "অস্ট্রেলিয়া", "যুক্তরাজ্য"], ans: 2, exp: "১৬ বছরের কম বয়সীদের জন্য সামাজিক যোগাযোগ মাধ্যম নিষিদ্ধ করে অস্ট্রেলিয়া।" },
-      { id: "Q-040", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 22, mt: 6, q: "বাংলাদেশের পররাষ্ট্রমন্ত্রী ড. খলিলুর রহমান জাতিসংঘ সাধারণ পরিষদের কততম অধিবেশনের সভাপতি নির্বাচিত হন?", opts: ["৮০তম", "৮১তম", "৮৩তম", "৮৪তম"], ans: 1, exp: "ড. খলিলুর রহমান জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচিত হন।" },
-      { id: "Q-041", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 22, mt: 7, q: "ব্রিকসের (BRICS) সর্বশেষ ১১তম সদস্য দেশ কোনটি?", opts: ["মালয়েশিয়া", "ইন্দোনেশিয়া", "সংযুক্ত আরব আমিরাত", "সৌদি আরব"], ans: 1, exp: "ব্রিকসের সর্বশেষ ১১তম পূর্ণ সদস্য দেশ ইন্দোনেশিয়া।" },
-      { id: "Q-042", cat: "আন্তর্জাতিক", topic: "আন্তর্জাতিক সম্মেলন", page: 23, mt: 7, q: "কপ-৩১ (COP31) জলবায়ু সম্মেলন কোথায় অনুষ্ঠিত হয়?", opts: ["ইস্তাম্বুল, তুরস্ক", "আন্তালিয়া, তুরস্ক", "আঙ্কারা, তুরস্ক", "আদ্দিস আবাবা, ইথিওপিয়া"], ans: 1, exp: "কপ-৩১ তুরস্কের আন্তালিয়ায় অনুষ্ঠিত হয়।" },
-      { id: "Q-043", cat: "আন্তর্জাতিক", topic: "আন্তর্জাতিক সংস্থার সদস্যপদ", page: 24, mt: 8, q: "সর্বশেষ (২১তম) দেশ হিসেবে ইউরো মুদ্রা গ্রহণ করে কোন দেশ?", opts: ["বুলগেরিয়া", "সাইপ্রাস", "আলবেনিয়া", "ক্রোয়েশিয়া"], ans: 0, exp: "ইউরোজোনের সর্বশেষ ২১তম সদস্য দেশ বুলগেরিয়া।" },
-      { id: "Q-044", cat: "আন্তর্জাতিক", topic: "বৈশ্বিক রিপোর্ট ও সূচক ২০২৬", page: 26, mt: 8, q: "বৈশ্বিক শান্তি সূচক-২০২৬-এ শীর্ষ দেশ কোনটি?", opts: ["ডেনমার্ক", "আইসল্যান্ড", "সুইজারল্যান্ড", "নরওয়ে"], ans: 1, exp: "বৈশ্বিক শান্তি সূচক-২০২৬-এ শীর্ষ দেশ আইসল্যান্ড এবং বাংলাদেশ ১১৭তম।" },
-      { id: "Q-045", cat: "আন্তর্জাতিক", topic: "নোবেল পুরস্কার ও প্রতিরক্ষা চুক্তি", page: 27, mt: 9, q: "৭ আগস্ট, ২০২৬ মক্কা যৌথ প্রতিরক্ষা চুক্তি (মক্কা প্যাক্ট) স্বাক্ষর করে কোন দেশগুলো?", opts: ["সৌদি আরব, পাকিস্তান ও তুরস্ক", "সৌদি আরব, মিশর ও তুরস্ক", "পাকিস্তান, ইরান ও তুরস্ক", "সৌদি আরব, কাতার ও পাকিস্তান"], ans: 0, exp: "সৌদি আরব, পাকিস্তান ও তুরস্ক মক্কা প্যাক্ট স্বাক্ষর করে, যার সদর দপ্তর রিয়াদে।" },
-      { id: "Q-046", cat: "আন্তর্জাতিক", topic: "নোবেল ও অস্কার ২০২৬", page: 28, mt: 9, q: "২০২৬ সালে সাহিত্যে নোবেল বিজয়ী অ্যান কারসন কোন দেশের নাগরিক?", opts: ["দক্ষিণ আফ্রিকা", "কানাডা", "জাপান", "বেলজিয়াম"], ans: 1, exp: "কানাডার কবি ও প্রাবন্ধিক অ্যান কারসন ২০২৬ সালে সাহিত্যে নোবেল পুরস্কার লাভ করেন।" },
-      { id: "Q-047", cat: "আন্তর্জাতিক", topic: "আন্তর্জাতিক পুরস্কার ও উদ্ভাবন", page: 29, mt: 10, q: "ম্যাগসাইসাই পুরস্কার ২০২৬ লাভকারী বাংলাদেশি সামাজিক উদ্যোগী কে?", opts: ["রুনা খান", "আইরিন খান", "সেঁজুতি সাহা", "তাহরুন্নেসা আবদুল্লাহ"], ans: 0, exp: "ফ্রেন্ডশিপের প্রতিষ্ঠাতা রুনা খান ২০২৬ সালে র‍্যামন ম্যাগসেসে পুরস্কার লাভ করেন।" },
-      { id: "Q-048", cat: "আন্তর্জাতিক", topic: "আন্তর্জাতিক পুরস্কার ও উদ্ভাবন", page: 30, mt: 10, q: "মালাক্কা প্রণালীর বিকল্প রোড হিসেবে কৃত্রিম জলপথ ক্রা খাল গড়ে তোলা হচ্ছে কোন দেশে?", opts: ["মিয়ানমার", "থাইল্যান্ড", "মালয়েশিয়া", "ইন্দোনেশিয়া"], ans: 1, exp: "থাইল্যান্ডে আন্দামান সাগর ও দক্ষিণ চীন সাগরকে যুক্ত করতে ক্রা খাল প্রকল্প নেওয়া হয়েছে।" },
-      { id: "Q-049", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, mt: 1, q: "২৩তম ফিফা বিশ্বকাপ ফুটবল-২০২৬-এ চ্যাম্পিয়ন দেশ কোনটি?", opts: ["আর্জেন্টিনা", "ফ্রান্স", "স্পেন", "নেদারল্যান্ডস"], ans: 2, exp: "ফাইনালে আর্জেন্টিনাকে হারিয়ে স্পেন দ্বিতীয়বারের মতো বিশ্বকাপ চ্যাম্পিয়ন হয়।" },
-      { id: "Q-050", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, mt: 3, q: "২০২৬ বিশ্বকাপ ফুটবলের অফিসিয়াল বলের নাম কী?", opts: ["আল রিহলা", "ট্রাইওন্ডা", "জাবুলানি", "টেলস্টার"], ans: 1, exp: "২০২৬ ফিফা বিশ্বকাপের অফিসিয়াল বলের নাম ট্রাইওন্ডা।" },
-      { id: "Q-051", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, mt: 5, q: "বিশ্বকাপ ফুটবল ২০২৬-এ গোল্ডেন বল (সেরা খেলোয়াড়) ও গোল্ডেন বুট জিতেছেন যথাক্রমে কারা?", opts: ["রদ্রি ও কিলিয়ান এমবাপ্পে", "লিওনেল মেসি ও হ্যারি কেইন", "পাউ কুবারসি ও এমবাপ্পে", "লামিনে ইয়ামাল ও হ্যারি কেইন"], ans: 0, exp: "স্পেনের রদ্রি গোল্ডেন বল এবং ফ্রান্সের কিলিয়ান এমবাপ্পে গোল্ডেন বুট লাভ করেন।" },
-      { id: "Q-052", cat: "খেলাধুলা", topic: "এশিয়ান গেমস ও সাফ ২০২৬", page: 32, mt: 6, q: "২০তম এশিয়ান গেমস-২০২৬-এ সর্বোচ্চ পদক লাভ করে কোন দেশ?", opts: ["জাপান", "চীন", "দক্ষিণ কোরিয়া", "ভারত"], ans: 1, exp: "জাপানের আইচি-নাগোয়ায় অনুষ্ঠিত ২০তম এশিয়ান গেমসে চীন সর্বোচ্চ পদক লাভ করে।" },
-      { id: "Q-053", cat: "খেলাধুলা", topic: "এশিয়ান গেমস ও সাফ ২০২৬", page: 32, mt: 7, q: "সাফ চ্যাম্পিয়নশিপের ইতিহাসে প্রথম কোন আসরে VAR প্রযুক্তি ব্যবহৃত হয়?", opts: ["২০২৪", "২০২৫", "২০২৬", "২০২৭"], ans: 2, exp: "সাফ চ্যাম্পিয়নশিপ ২০২৬ আসরে প্রথমবারের মতো VAR প্রযুক্তি ব্যবহৃত হয়।" },
-      { id: "Q-054", cat: "খেলাধুলা", topic: "ব্যালন ডি অর ও ফুটবল রেকর্ড", page: 33, mt: 8, q: "২০২৬ সালে পুরুষ ক্যাটাগরিতে ব্যালন ডি অর লাভ করেন কে?", opts: ["লিওনেল মেসি", "কিলিয়ান এমবাপ্পে", "হ্যারি কেইন", "লামিনে ইয়ামাল"], ans: 2, exp: "ইংল্যান্ডের স্ট্রাইকার হ্যারি কেইন ২০২৬ সালে ব্যালন ডি অর লাভ করেন।" },
-      { id: "Q-055", cat: "খেলাধুলা", topic: "ক্রিকেট ও অলিম্পিক আসর", page: 34, mt: 9, q: "২০২৭ সালের ১৪তম পুরুষ ওয়ানডে বিশ্বকাপ ক্রিকেট কয়টি দেশে আয়োজিত হবে?", opts: ["১টি", "২টি", "৩টি", "৪টি"], ans: 2, exp: "২০২৭ সালের ওয়ানডে ক্রিকেট বিশ্বকাপ ৩টি দেশে (দক্ষিণ আফ্রিকা, জিম্বাবুয়ে ও নামিবিয়া) অনুষ্ঠিত হবে।" },
-      { id: "Q-056", cat: "খেলাধুলা", topic: "ক্রিকেট ও অলিম্পিক আসর", page: 34, mt: 10, q: "৩৪তম গ্রীষ্মকালীন অলিম্পিক গেমস ২০২৮ অনুষ্ঠিত হবে কোন শহরে?", opts: ["ব্রিসবেন, অস্ট্রেলিয়া", "প্যারিস, ফ্রান্স", "টোকিও, জাপান", "লস অ্যাঞ্জেলেস, যুক্তরাষ্ট্র"], ans: 3, exp: "৩৪তম অলিম্পিক গেমস ২০২৮ যুক্তরাষ্ট্রের লস অ্যাঞ্জেলেসে অনুষ্ঠিত হবে।" }
+      // Sports & Awards
+      { id: 'sp1', cat: 'sports', q: '২০২৬ ফিফা বিশ্বকাপ ফুটবলের ফাইনাল ম্যাচ অনুষ্ঠিত হয়েছে কোন স্টেডিয়ামে?', opts: ['মেটলাইফ স্টেডিয়াম (নিউ জার্সি)', 'আজতেকা স্টেডিয়াম (মেক্সিকো সিটি)', 'সফাই স্টেডিয়াম (লস অ্যাঞ্জেলেস)', 'লুসাইল স্টেডিয়াম (কাতার)'], ans: 0, exp: 'যুক্তরাষ্ট্রের নিউ জার্সির মেটলাইফ স্টেডিয়ামে ২০২৬ ফিফা বিশ্বকাপের ফাইনাল অনুষ্ঠিত হয়।' },
+      { id: 'sp2', cat: 'sports', q: '২০২৬ ফিফা বিশ্বকাপ ফুটবলে মোট কয়টি দল অংশগ্রহণ করেছে?', opts: ['৪৮টি দল', '৩২টি দল', '৩৬টি দল', '৪০টি দল'], ans: 0, exp: 'প্রথমবারের মতো ৪৮টি দল নিয়ে ২০২৬ ফিফা বিশ্বকাপ অনুষ্ঠিত হয়।' },
+      { id: 'sp3', cat: 'sports', q: '২০তম এশিয়ান গেমস ২০২৬ কোথায় অনুষ্ঠিত হয়?', opts: ['আইচি-নাগোয়া, জাপান', 'হাংঝু, চীন', 'দোহা, কাতার', 'রিয়াদ, সৌদি আরব'], ans: 0, exp: 'জাপানের আইচি ও নাগোয়ায় ২০তম এশিয়ান গেমস ২০২৬ অনুষ্ঠিত হয়।' },
+      { id: 'sp4', cat: 'sports', q: '২০২৬ সালে শান্তিতে নোবেল পুরস্কার ও আন্তর্জাতিক পুরস্কারসমূহ কোন মাসে ঘোষণা করা হয়?', opts: ['অক্টোবর মাসে', 'ডিসেম্বর মাসে', 'জানুয়ারি মাসে', 'সেপ্টেম্বর মাসে'], ans: 0, exp: 'প্রতি বছর অক্টোবর মাসে নোবেল পুরস্কার বিজয়ীদের নাম ঘোষণা করা হয়।' },
+      { id: 'sp5', cat: 'sports', q: 'বাংলাদেশ ক্রিকেট দল কোন সালে টেস্ট স্ট্যাটাস লাভ করে?', opts: ['২০০০ সালে', '১৯৯৭ সালে', '১৯৯৯ সালে', '২০০১ সালে'], ans: 0, exp: '২৬ জুন ২০০০ সালে বাংলাদেশ আইসিসির পূর্ণ সদস্য ও টেস্ট মর্যাদা লাভ করে।' },
+      { id: 'sp6', cat: 'sports', q: '‘একুশে পদক’ প্রদান করা হয় কোন মন্ত্রণালয়ের তত্ত্বাবধানে?', opts: ['সংস্কৃতি বিষয়ক মন্ত্রণালয়', 'শিক্ষা মন্ত্রণালয়', 'তথ্য ও সম্প্রচার মন্ত্রণালয়', 'মন্ত্রিপরিষদ বিভাগ'], ans: 0, exp: 'সংস্কৃতি বিষয়ক মন্ত্রণালয় প্রতি বছর একুশে পদক প্রদান করে।' },
+      { id: 'sp7', cat: 'sports', q: 'আধুনিক অলিম্পিক গেমসের জনক বলা হয় কাকে?', opts: ['ব্যারন পিয়েরে দ্য কুবার্তিন', 'জুয়ান আন্তোনিও সামারাঞ্চ', 'থমাস বাখ', 'জুল রিমে'], ans: 0, exp: 'ফরাসি শিক্ষাবিদ ব্যারন পিয়েরে দ্য কুবার্তিনকে আধুনিক অলিম্পিকের জনক বলা হয়।' },
+      { id: 'sp8', cat: 'sports', q: 'ক্রিকেটে ‘ডাকওয়ার্থ-লুইস-স্টার্ন’ (DLS) পদ্ধতি ব্যবহৃত হয় কেন?', opts: ['বৃষ্টি বা দুর্যোগে বিঘ্নিত ম্যাচে লক্ষ্য নির্ধারণে', 'বোলিং অ্যাকশন যাচাইয়ে', 'আম্পায়ারের সিদ্ধান্ত পর্যালোচনায়', 'পিচের আর্দ্রতা পরিমাপে'], ans: 0, exp: 'আবহাওয়াজনিত কারণে ওভার কমে গেলে নতুন লক্ষ্যমাত্রা নির্ধারণে DLS পদ্ধতি ব্যবহৃত হয়।' }
     ];
 
-    const RECENT_200_MCQ = [
-      { id: "R-001", cat: "বাংলাদেশ", topic: "জাতীয় নির্বাচন ও গণভোট", page: 2, q: "ত্রয়োদশ জাতীয় সংসদে নির্বাচিত সংসদ সদস্যদের শপথ পড়ান কে?", opts: ["রাষ্ট্রপতি", "স্পিকার", "প্রধান বিচারপতি", "প্রধান নির্বাচন কমিশনার"], ans: 3, exp: "ত্রয়োদশ জাতীয় সংসদে নির্বাচিত সংসদ সদস্যদের শপথ পড়ান প্রধান নির্বাচন কমিশনার।" },
-      { id: "R-002", cat: "বাংলাদেশ", topic: "জাতীয় নির্বাচন ও গণভোট", page: 2, q: "ত্রয়োদশ জাতীয় সংসদে প্রধানমন্ত্রী, মন্ত্রী, প্রতিমন্ত্রী, স্পিকার ও ডেপুটি স্পিকারকে শপথ পড়ান কে?", opts: ["মোহাম্মদ সাহাবুদ্দিন", "হাফিজ উদ্দিন আহমেদ", "মির্জা ফখরুল ইসলাম আলমগীর", "এ এম এম নাসিরউদ্দিন"], ans: 0, exp: "ত্রয়োদশ জাতীয় সংসদে প্রধানমন্ত্রী ও মন্ত্রিসভার সদস্যদের শপথ পড়ান রাষ্ট্রপতি মোহাম্মদ সাহাবুদ্দিন।" },
-      { id: "R-003", cat: "বাংলাদেশ", topic: "জাতীয় নির্বাচন ও গণভোট", page: 2, q: "ত্রয়োদশ জাতীয় সংসদের প্রথম অধিবেশন কবে বসে?", opts: ["১২ মার্চ, ২০২৬", "২২ ফেব্রুয়ারি, ২০২৬", "২ মার্চ, ২০২৬", "২২ মার্চ, ২০২৬"], ans: 0, exp: "ত্রয়োদশ জাতীয় সংসদের প্রথম অধিবেশন বসে ১২ মার্চ, ২০২৬ তারিখে।" },
-      { id: "R-004", cat: "বাংলাদেশ", topic: "কূটনীতি ও রাষ্ট্রপতি নির্বাচন", page: 3, q: "চীন আনুষ্ঠানিকভাবে বাংলাদেশ ও মিয়ানমারের সাথে কোন ত্রিপক্ষীয় অর্থনৈতিক করিডোরের প্রস্তাব দেয়?", opts: ["BCIM", "BRI", "BIMSTEC", "BBIN"], ans: 0, exp: "চীন বাংলাদেশ ও মিয়ানমারের সাথে BCIM অর্থনৈতিক করিডোরের প্রস্তাব দেয়।" },
-      { id: "R-005", cat: "বাংলাদেশ", topic: "কূটনীতি ও রাষ্ট্রপতি নির্বাচন", page: 3, q: "জাপানের বিগ-বি উদ্যোগের স্তম্ভ নয় কোনটি?", opts: ["শিল্প ও বাণিজ্য", "জ্বালানি", "পরিবহন ব্যবস্থা", "অবকাঠামো"], ans: 3, exp: "বিগ-বি উদ্যোগের মূল স্তম্ভগুলো হলো শিল্প ও বাণিজ্য, জ্বালানি এবং পরিবহন ব্যবস্থা।" },
-      { id: "R-006", cat: "বাংলাদেশ", topic: "কূটনীতি ও রাষ্ট্রপতি নির্বাচন", page: 3, q: "৩১তম জলবায়ু সম্মেলনে প্রধানমন্ত্রী তারেক রহমান বৈশ্বিক জলবায়ু সংকট মোকাবিলায় কতটি জরুরি প্রস্তাব তুলে ধরেন?", opts: ["৫টি", "৬টি", "৪টি", "৭টি"], ans: 0, exp: "৩১তম জলবায়ু সম্মেলনে প্রধানমন্ত্রী ৫টি জরুরি প্রস্তাব তুলে ধরেন।" },
-      { id: "R-007", cat: "বাংলাদেশ", topic: "কূটনীতি ও রাষ্ট্রপতি নির্বাচন", page: 3, q: "২০২৬ সালে ৩৫ বছর পর অনুষ্ঠিত সরাসরি ভোটে রাষ্ট্রপতি নির্বাচনে মির্জা ফখরুল ইসলাম আলমগীর মোট কতটি ভোট পেয়েছেন?", opts: ["১৭২টি", "২৫৫টি", "৮৮টি", "৩৪৩টি"], ans: 1, exp: "রাষ্ট্রপতি নির্বাচনে মির্জা ফখরুল ইসলাম আলমগীর ২৫৫টি ভোট পেয়ে নির্বাচিত হন।" },
-      { id: "R-008", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 4, q: "ফ্যামিলি কার্ড পাইলটিং কর্মসূচি বাস্তবায়নে নেতৃত্বে রয়েছে কোন মন্ত্রণালয়?", opts: ["প্রধানমন্ত্রীর কার্যালয়", "অর্থ মন্ত্রণালয়", "মহিলা ও শিশুবিষয়ক মন্ত্রণালয়", "সমাজকল্যাণ মন্ত্রণালয়"], ans: 3, exp: "ফ্যামিলি কার্ড পাইলটিং কর্মসূচি বাস্তবায়নে নেতৃত্ব দিচ্ছে সমাজকল্যাণ মন্ত্রণালয়।" },
-      { id: "R-009", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 4, q: "সামাজিক সুরক্ষার আওতায় চালুকৃত ফ্যামিলি কার্ড কর্মসূচির মূল স্লোগান কোনটি?", opts: ["সবার জন্য সামাজিক সুরক্ষা", "পরিবারই আমাদের মূল শক্তি", "ব্যক্তি নয়, পরিবারই উন্নয়নের মূল একক", "নারী ক্ষমতায়নে প্রবৃদ্ধি"], ans: 2, exp: "ফ্যামিলি কার্ড কর্মসূচির মূল স্লোগান—ব্যক্তি নয়, পরিবারই উন্নয়নের মূল একক।" },
-      { id: "R-010", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 5, q: "সরকার ২০২৬ সালের ২৬ ফেব্রুয়ারি শস্য, ফসল, পশুপালন ও মৎস্য খাতে কত হাজার টাকা পর্যন্ত কৃষিঋণ মওকুফ করে?", opts: ["১০ হাজার", "২৫ হাজার", "১৫ হাজার", "২০ হাজার"], ans: 0, exp: "সরকার ২০২৬ সালের ২৬ ফেব্রুয়ারি ১০ হাজার টাকা পর্যন্ত কৃষিঋণ মওকুফ করে।" },
-      { id: "R-011", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 5, q: "প্রাথমিকভাবে কোন জেলায় ই-হেলথ কার্ড চালু হয়?", opts: ["খুলনা ও নোয়াখালী", "বগুড়া ও সিরাজগঞ্জ", "নরসিংদী", "উল্লিখিত সকল জেলায়"], ans: 3, exp: "প্রাথমিকভাবে খুলনা, নোয়াখালী, বগুড়া, সিরাজগঞ্জ ও নরসিংদী জেলায় ই-হেলথ কার্ড চালু হয়।" },
-      { id: "R-012", cat: "বাংলাদেশ", topic: "মেগা প্রকল্প ও অবকাঠামো", page: 5, q: "প্রস্তাবিত পদ্মা ব্যারেজ প্রকল্পটি বাস্তবায়ন হলে সেখান থেকে কী পরিমাণ জলবিদ্যুৎ উৎপাদন সম্ভব হবে?", opts: ["১০০ মেগাওয়াট", "১১৩ মেগাওয়াট", "২৫০ মেগাওয়াট", "৫০০ মেগাওয়াট"], ans: 0, exp: "প্রস্তাবিত পদ্মা ব্যারেজ প্রকল্প থেকে ১০০ মেগাওয়াট জলবিদ্যুৎ উৎপাদন সম্ভব হবে।" },
-      { id: "R-013", cat: "বাংলাদেশ", topic: "মেগা প্রকল্প ও অবকাঠামো", page: 5, q: "প্রস্তাবিত পদ্মা ব্যারেজের দৈর্ঘ্য কত?", opts: ["২.১ কি.মি.", "২.২ কি.মি.", "২.৩ কি.মি.", "২.৪ কি.মি."], ans: 0, exp: "প্রস্তাবিত পদ্মা ব্যারেজের দৈর্ঘ্য ২.১ কিলোমিটার।" },
-      { id: "R-014", cat: "বাংলাদেশ", topic: "মেগা প্রকল্প ও অবকাঠামো", page: 6, q: "ইসলামি উন্নয়ন ব্যাংকের সহায়তায় দেশের দ্বিতীয় তেল শোধনাগারটি নির্মাণ করা হবে কোথায়?", opts: ["চট্টগ্রামের পতেঙ্গায়", "বাগেরহাটের মোংলায়", "কক্সবাজারের মাতারবাড়ীতে", "পটুয়াখালীর পায়রায়"], ans: 0, exp: "চট্টগ্রামের পতেঙ্গায় দেশের দ্বিতীয় তেল শোধনাগারটি নির্মাণ করা হবে।" },
-      { id: "R-015", cat: "বাংলাদেশ", topic: "সামাজিক সুরক্ষা ও কার্ড প্রকল্প", page: 6, q: "বিআরটিসি পরিচালিত বিশেষ নারী-বান্ধব পিংক বাস সার্ভিস কোন রুটে চালু হয়েছে?", opts: ["ঢাকা, সিলেট ও খুলনা", "ঢাকা, চট্টগ্রাম ও বগুড়া", "ঢাকা, রাজশাহী ও রংপুর", "চট্টগ্রাম, সিলেট ও বরিশাল"], ans: 1, exp: "বিআরটিসির নারী-বান্ধব পিংক বাস সার্ভিস ঢাকা, চট্টগ্রাম ও বগুড়া রুটে চালু হয়েছে।" },
-      { id: "R-016", cat: "বাংলাদেশ", topic: "জাতীয় বাজেট ২০২৬-২৭", page: 6, q: "২০২৬-২৭ অর্থবছরের জাতীয় বাজেটের মূল প্রতিপাদ্য কী ছিল?", opts: ["স্মার্ট ও সমৃদ্ধ বাংলাদেশ গঠন", "গণতান্ত্রিক, মানবিক ও অন্তর্ভুক্তিমূলক অর্থনীতির অভিযান", "টেকসই অর্থনীতি ও পরিবেশরক্ষা", "উৎপাদনমুখী অর্থনীতির বিকাশ"], ans: 1, exp: "২০২৬-২৭ অর্থবছরের জাতীয় বাজেটের মূল প্রতিপাদ্য গণতান্ত্রিক, মানবিক ও অন্তর্ভুক্তিমূলক অর্থনীতির অভিযান।" },
-      { id: "R-017", cat: "বাংলাদেশ", topic: "জাতীয় বাজেট ২০২৬-২৭", page: 6, q: "২০২৬-২৭ অর্থবছরের বাজেটে জিডিপি প্রবৃদ্ধির লক্ষ্যমাত্রা নির্ধারণ করা হয়েছে কত শতাংশ?", opts: ["৭.৫%", "৬.৫%", "৬.৪%", "৬.৩%"], ans: 1, exp: "২০২৬-২৭ বাজেটে জিডিপি প্রবৃদ্ধির লক্ষ্যমাত্রা নির্ধারণ করা হয়েছে ৬.৫%।" },
-      { id: "R-018", cat: "বাংলাদেশ", topic: "জাতীয় বাজেট ২০২৬-২৭", page: 7, q: "২০২৫-২৬ অর্থবছরে বাংলাদেশের মাথাপিছু আয় কত?", opts: ["২,৫০০ মার্কিন ডলার", "২,৭৮০ মার্কিন ডলার", "৩,০২০ মার্কিন ডলার", "৩,২০০ মার্কিন ডলার"], ans: 2, exp: "২০২৫-২৬ অর্থবছরে বাংলাদেশের মাথাপিছু আয় ৩,০২০ মার্কিন ডলার।" },
-      { id: "R-019", cat: "বাংলাদেশ", topic: "জাতীয় বাজেট ২০২৬-২৭", page: 7, q: "২০২৫-২৬ অর্থবছরে বাংলাদেশের জিডিপির (GDP) মোট আকার কত?", opts: ["৪৫০ বিলিয়ন ডলার", "৪৮০ বিলিয়ন ডলার", "৫০১ বিলিয়ন ডলার", "৬০০ বিলিয়ন ডলার"], ans: 2, exp: "২০২৫-২৬ অর্থবছরে বাংলাদেশের জিডিপির মোট আকার ৫০১ বিলিয়ন মার্কিন ডলার।" },
-      { id: "R-020", cat: "বাংলাদেশ", topic: "কৃষি, মৎস্য ও জিআই পণ্য", page: 9, q: "আম ও গম উৎপাদনে বাংলাদেশের শীর্ষ জেলা কোনটি?", opts: ["দিনাজপুর", "চাঁপাইনবাবগঞ্জ", "রাজশাহী", "ময়মনসিংহ"], ans: 1, exp: "আম ও গম উৎপাদনে বাংলাদেশের শীর্ষ জেলা চাঁপাইনবাবগঞ্জ।" },
-      { id: "R-021", cat: "বাংলাদেশ", topic: "কৃষি, মৎস্য ও জিআই পণ্য", page: 9, q: "ভুট্টা ও লিচু উৎপাদনে বাংলাদেশের শীর্ষ জেলা কোনটি?", opts: ["দিনাজপুর", "চাঁপাইনবাবগঞ্জ", "রাজশাহী", "ময়মনসিংহ"], ans: 0, exp: "ভুট্টা ও লিচু উৎপাদনে বাংলাদেশের শীর্ষ জেলা দিনাজপুর।" },
-      { id: "R-022", cat: "বাংলাদেশ", topic: "কৃষি, মৎস্য ও জিআই পণ্য", page: 9, q: "ধান ও মাছ উৎপাদনে বাংলাদেশের শীর্ষ জেলা কোনটি?", opts: ["দিনাজপুর", "চাঁপাইনবাবগঞ্জ", "রাজশাহী", "ময়মনসিংহ"], ans: 3, exp: "ধান ও মাছ উৎপাদনে বাংলাদেশের শীর্ষ জেলা ময়মনসিংহ।" },
-      { id: "R-023", cat: "বাংলাদেশ", topic: "সংবিধান ও প্রশাসন", page: 10, q: "বাংলাদেশের ২৬তম ও বর্তমান প্রধান বিচারপতি কে?", opts: ["জুবায়ের রহমান চৌধুরী", "এ এম এম নাসিরউদ্দীন", "এ কে এম আসাদুজ্জামান", "কায়সার কামাল"], ans: 0, exp: "বাংলাদেশের ২৬তম প্রধান বিচারপতি জুবায়ের রহমান চৌধুরী।" },
-      { id: "R-024", cat: "বাংলাদেশ", topic: "সংবিধান ও প্রশাসন", page: 11, q: "নতুন জেলা, উপজেলা, থানা ও ইউনিয়ন অনুমোদন করে কোন কমিটি?", opts: ["ECNEC", "NEC", "NICAR", "BSTI"], ans: 2, exp: "প্রশাসনিক পুনর্বিন্যাস সংক্রান্ত জাতীয় বাস্তবায়ন কমিটি (NICAR) নতুন প্রশাসনিক ইউনিট অনুমোদন করে।" },
-      { id: "R-025", cat: "বাংলাদেশ", topic: "সংবিধান ও প্রশাসন", page: 11, q: "বাংলাদেশে বর্তমান বিভাগ ও উপজেলার সংখ্যা যথাক্রমে কতটি?", opts: ["৮টি ও ৫০০টি", "৮টি ও ৫০৩টি", "৭টি ও ৫০৩টি", "৯টি ও ৫০৫টি"], ans: 1, exp: "বাংলাদেশে বর্তমানে ৮টি বিভাগ এবং ৫০৩টি উপজেলা রয়েছে।" },
-      { id: "R-026", cat: "বাংলাদেশ", topic: "সংবিধান ও প্রশাসন", page: 11, q: "বাংলাদেশে বর্তমানে মোট পৌরসভার সংখ্যা কতটি?", opts: ["৩৩২টি", "৩৩৫টি", "৩৪০টি", "৩২৫টি"], ans: 0, exp: "জৈন্তাপুর পৌরসভা গঠনের পর বাংলাদেশে মোট পৌরসভার সংখ্যা ৩৩২টি।" },
-      { id: "R-027", cat: "বাংলাদেশ", topic: "সংবিধান ও প্রশাসন", page: 11, q: "ভাসানচর বর্তমানে প্রশাসনিকভাবে কোন উপজেলার অংশ?", opts: ["হাতিয়া", "সন্দ্বীপ", "সীতাকুণ্ড", "মিরসরাই"], ans: 0, exp: "ভাসানচর প্রশাসনিকভাবে নোয়াখালী জেলার হাতিয়া উপজেলার অন্তর্ভুক্ত।" },
-      { id: "R-028", cat: "বাংলাদেশ", topic: "জুলাই গণ-অভ্যুত্থান ও ইতিহাস", page: 12, q: "ঢাকা বিশ্ববিদ্যালয়ের কেন্দ্রীয় মসজিদের পাশে সমাহিত শহীদ শরীফ ওসমান বিন হাদী কোন সংগঠনের মুখপাত্র ছিলেন?", opts: ["ইনকিলাব মঞ্চ", "জুলাই পরিষদ", "বৈষম্যবিরোধী ছাত্র আন্দোলন", "গণঅধিকার পরিষদ"], ans: 0, exp: "শহীদ শরীফ ওসমান বিন হাদী ইনকিলাব মঞ্চ-এর মুখপাত্র ছিলেন।" },
-      { id: "R-029", cat: "বাংলাদেশ", topic: "অর্থনীতি ও ব্যাংকিং", page: 15, q: "দেশের প্রথম ফ্রি ট্রেড জোন (FTZ) গঠিত হচ্ছে কোথায়?", opts: ["আনোয়ারা, চট্টগ্রাম", "মীরসরাই, চট্টগ্রাম", "পতেঙ্গা, চট্টগ্রাম", "ভাটিয়ারি, চট্টগ্রাম"], ans: 0, exp: "চট্টগ্রামের আনোয়ারায় দেশের প্রথম ফ্রি ট্রেড জোন (FTZ) গঠিত হচ্ছে।" },
-      { id: "R-030", cat: "বাংলাদেশ", topic: "অর্থনীতি ও ব্যাংকিং", page: 15, q: "বাংলাদেশের প্রথম ক্যাশলেস ক্যাম্পাস কোনটি?", opts: ["ঢাকা বিশ্ববিদ্যালয়", "রাজশাহী বিশ্ববিদ্যালয়", "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়", "চট্টগ্রাম বিশ্ববিদ্যালয়"], ans: 0, exp: "ঢাকা বিশ্ববিদ্যালয় বাংলাদেশের প্রথম ক্যাশলেস ক্যাম্পাস।" },
-      { id: "R-031", cat: "আন্তর্জাতিক", topic: "বৈশ্বিক কূটনীতি ও শীর্ষ বৈঠক", page: 16, q: "আইসিজে (ICJ) মিয়ানমারকে নাগরিকত্ব ফিরিয়ে দিয়ে রোহিঙ্গাদের কত বছরের মধ্যে ফেরত নিতে নির্দেশ দেয়?", opts: ["২ বছর", "১ বছর", "৩ বছর", "৪ বছর"], ans: 2, exp: "আন্তর্জাতিক বিচার আদালত (ICJ) ৩ বছরের মধ্যে রোহিঙ্গাদের ফেরত নেওয়ার নির্দেশ দেয়।" },
-      { id: "R-032", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 17, q: "ইরানের তৈরি কৃত্রিম বুদ্ধিমত্তাভিত্তিক ক্ষেপণাস্ত্রের নাম কী?", opts: ["আবাবিল-৫", "আর্লি বার্ড-৩", "জাগ্রোস", "নর্থ ডোম"], ans: 2, exp: "ইরানের তৈরি কৃত্রিম বুদ্ধিমত্তাভিত্তিক ক্ষেপণাস্ত্রের নাম জাগ্রোস।" },
-      { id: "R-033", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 17, q: "ইরানের তৃতীয় ও বর্তমান সর্বোচ্চ ধর্মীয় নেতার নাম কী?", opts: ["আয়াতুল্লাহ আলী খামেনি", "আয়াতুল্লাহ রুহুল্লাহ খামেনি", "আয়াতুল্লাহ মোজতবা খামেনি", "ইব্রাহিম রাইসি"], ans: 2, exp: "ইরানের তৃতীয় ও বর্তমান সর্বোচ্চ ধর্মীয় নেতা আয়াতুল্লাহ মোজতবা খামেনি।" },
-      { id: "R-034", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 17, q: "ইরানের নতুন Supreme Leader নির্বাচনের ক্ষেত্রে কোন সাংবিধানিক প্রতিষ্ঠানটি দায়িত্ব পালন করে?", opts: ["Guardian Council", "Assembly of Experts", "Expediency Discernment Council", "Islamic Consultative Assembly"], ans: 1, exp: "ইরানের Assembly of Experts সর্বোচ্চ ধর্মীয় নেতা নির্বাচনের সাংবিধানিক দায়িত্ব পালন করে।" },
-      { id: "R-035", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 17, q: "ইরানের পারমাণবিক কর্মসূচি নিয়ে ২০১৫ সালের আন্তর্জাতিক চুক্তির সংক্ষিপ্ত নাম কী?", opts: ["START", "JCPOA", "NPT", "CTBT"], ans: 1, exp: "২০১৫ সালের ইরান পরমাণু চুক্তির সংক্ষিপ্ত নাম JCPOA।" },
-      { id: "R-036", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 18, q: "ইরানের ফর্দো (Fordow) পারমাণবিক সমৃদ্ধকরণ কেন্দ্রটি কোন প্রদেশে অবস্থিত?", opts: ["ইসফাহান", "কোম", "বুশেহর", "আলবোর্জ"], ans: 1, exp: "ফর্দো পারমাণবিক সমৃদ্ধকরণ কেন্দ্রটি ইরানের কোম প্রদেশে অবস্থিত।" },
-      { id: "R-037", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 18, q: "ইরানের বৃহত্তম এবং প্রধান সমুদ্র বন্দর কোনটি?", opts: ["বন্দর আব্বাস", "বন্দর আবাদান", "চাবাহার বন্দর", "জাস্ক বন্দর"], ans: 0, exp: "বন্দর আব্বাস ইরানের বৃহত্তম ও প্রধান সমুদ্র বন্দর।" },
-      { id: "R-038", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 18, q: "সম্প্রতি আলোচিত চীনের তৈরি গ্লোবাল স্যাটেলাইট নেভিগেশন সিস্টেমের নাম কী?", opts: ["GPS", "Galileo", "GLONASS", "BeiDou"], ans: 3, exp: "চীনের গ্লোবাল স্যাটেলাইট নেভিগেশন সিস্টেমের নাম BeiDou।" },
-      { id: "R-039", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 18, q: "সম্প্রতি আলোচিত E-3 কোন দেশগুলো নিয়ে গঠিত?", opts: ["যুক্তরাষ্ট্র, ফ্রান্স ও জার্মানি", "যুক্তরাজ্য, ফ্রান্স ও জার্মানি", "যুক্তরাজ্য, জার্মানি ও স্পেন", "জার্মানি, ইতালি ও যুক্তরাজ্য"], ans: 1, exp: "যুক্তরাজ্য, ফ্রান্স ও জার্মানি—এই তিনটি দেশকে একত্রে E-3 বলা হয়।" },
-      { id: "R-040", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "৩ জানুয়ারি, ২০২৬ ভেনিজুয়েলার প্রেসিডেন্ট নিকোলাস মাদুরোকে গ্রেফতারের জন্য মার্কিন সেনাবাহিনীর যে বিশেষ শাখা অভিযান পরিচালনা করে?", opts: ["আলফা ফোর্স", "বিটা ফোর্স", "ডেল্টা ফোর্স", "গামা ফোর্স"], ans: 2, exp: "মার্কিন সেনাবাহিনীর বিশেষ শাখা ডেল্টা ফোর্স এই অভিযান পরিচালনা করে।" },
-      { id: "R-041", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "ভেনিজুয়েলার বর্তমান ভারপ্রাপ্ত রাষ্ট্রপতি কে?", opts: ["ডেলসি রদ্রিগেস", "সান্তিয়াগো পেনা", "পেদ্রো আলিয়ানা", "লুলা দা সিলভা"], ans: 0, exp: "ভেনিজুয়েলার বর্তমান রাষ্ট্রপতি ডেলসি রদ্রিগেস।" },
-      { id: "R-042", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "যুক্তরাষ্ট্রের প্রতিরক্ষা মন্ত্রণালয়ের নতুন নাম কী?", opts: ["Department of Defense", "Department of War", "Department of Defense and War", "Department of Just War"], ans: 1, exp: "যুক্তরাষ্ট্রের প্রতিরক্ষা মন্ত্রণালয়ের নতুন নাম Department of War।" },
-      { id: "R-043", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "যুক্তরাষ্ট্রের ইতিহাসে প্রথম মুসলিম সিনেটর আব্দুল এল সাঈদ কোন অঙ্গরাজ্য থেকে সিনেটর নির্বাচিত হন?", opts: ["মিনিসোটা", "নিউইয়র্ক", "ওহিও", "মিশিগান"], ans: 3, exp: "আব্দুল এল সাঈদ মিশিগান অঙ্গরাজ্য থেকে যুক্তরাষ্ট্রের ইতিহাসে প্রথম মুসলিম সিনেটর নির্বাচিত হন।" },
-      { id: "R-044", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 21, q: "বিশ্বের বৃহত্তম গ্যাসক্ষেত্র সাউথ পার্স/নর্থ ডোম-এর অবস্থান কোথায়?", opts: ["ইরান", "কাতার", "ইরান ও কাতার", "ইরাক"], ans: 2, exp: "পারস্য উপসাগরে ইরান ও কাতারের যৌথ জলসীমায় বিশ্বের বৃহত্তম গ্যাসক্ষেত্রটি অবস্থিত।" },
-      { id: "R-045", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 21, q: "তুরস্কের তৈরি প্রথম হাইপারসনিক ব্যালিস্টিক ক্ষেপণাস্ত্রের নাম কী?", opts: ["বায়রাকতার-৪", "টাইফুন ব্লক-৪", "বায়রাকতার-৩", "টাইফুন ব্লক-সি"], ans: 1, exp: "তুরস্কের তৈরি প্রথম হাইপারসনিক ব্যালিস্টিক ক্ষেপণাস্ত্রের নাম টাইফুন ব্লক-৪।" },
-      { id: "R-046", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 21, q: "আকাশ থেকে আকাশে যুদ্ধের সক্ষমতা অর্জনকারী বিশ্বের প্রথম ও একমাত্র মনুষ্যবিহীন আকাশযানের নাম কী?", opts: ["বায়রাকতার কিজিলেলমা", "টাইফুন কিজিলেলমা", "আবাবিল কিজিলেলমা", "আর্লি বার্ড-৬"], ans: 0, exp: "তুরস্কের তৈরি বায়রাকতার কিজিলেলমা আকাশ থেকে আকাশে যুদ্ধের সক্ষমতাসম্পন্ন প্রথম মনুষ্যবিহীন যুদ্ধযান।" },
-      { id: "R-047", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 21, q: "বিশ্বের প্রথম দেশ হিসেবে হাইড্রোজেন ট্রেন চালু করে কোন দেশ?", opts: ["চীন", "উত্তর কোরিয়া", "জাপান", "জার্মানি"], ans: 3, exp: "জার্মানি বিশ্বে প্রথম বাণিজ্যিকভাবে হাইড্রোজেন চালিত ট্রেন চালু করে।" },
-      { id: "R-048", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 22, q: "আন্তর্জাতিক পরমাণু শক্তি সংস্থা (IAEA)-এর বর্তমান মহাপরিচালক কে?", opts: ["খালেদ আল ইনানি", "মো. মোস্তাকুর রহমান", "বারহাম সালিহ", "রাফায়েল মারিয়ানো গ্রোসি"], ans: 3, exp: "IAEA-এর বর্তমান মহাপরিচালক রাফায়েল মারিয়ানো গ্রোসি।" },
-      { id: "R-049", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 22, q: "জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচনে বাংলাদেশের প্রতিদ্বন্দ্বী ছিল কোন দেশ?", opts: ["সাইপ্রাস", "জাপান", "পাকিস্তান", "তাজিকিস্তান"], ans: 0, exp: "জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচনে বাংলাদেশের প্রতিদ্বন্দ্বী ছিল সাইপ্রাস।" },
-      { id: "R-050", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 22, q: "জাতিসংঘের বর্তমান মহাসচিব আন্তোনিও গুতেরেসের মেয়াদ শেষ হবে কবে?", opts: ["১ জানুয়ারি, ২০২৭", "৩০ ডিসেম্বর, ২০২৭", "৩১ ডিসেম্বর, ২০২৭", "৩১ ডিসেম্বর, ২০২৬"], ans: 3, exp: "জাতিসংঘ মহাসচিব আন্তোনিও গুতেরেসের মেয়াদ শেষ হবে ৩১ ডিসেম্বর, ২০২৬।" },
-      { id: "R-051", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 22, q: "পূর্ব আফ্রিকার বিতর্কিত স্বাধীন রাষ্ট্র সোমালিল্যান্ডকে স্বীকৃতি দানকারী প্রথম দেশ কোনটি?", opts: ["ইসরায়েল", "মার্কিন যুক্তরাষ্ট্র", "ভারত", "কানাডা"], ans: 0, exp: "সোমালিল্যান্ডকে আনুষ্ঠানিক স্বীকৃতি দানকারী প্রথম দেশ ইসরায়েল।" },
-      { id: "R-052", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 22, q: "যুক্তরাজ্যের বর্তমান প্রধানমন্ত্রীর নাম কী?", opts: ["কিয়ার স্টারমার", "অ্যান্ডি বার্নহ্যাম", "মার্ক কার্নি", "কমলা হ্যারিস"], ans: 0, exp: "যুক্তরাজ্যের বর্তমান প্রধানমন্ত্রী কিয়ার স্টারমার।" },
-      { id: "R-053", cat: "আন্তর্জাতিক", topic: "মহাকাশ অভিযান ও জাতিসংঘ", page: 23, q: "২০২৬ সালে চাঁদের দক্ষিণ মেরু অন্বেষণে চীনের প্রেরিত চালকবিহীন মিশনের নাম কী?", opts: ["মেংজু-৭", "চ্যাং ই-৭", "মেংজু-৪", "চ্যাং ই-৪"], ans: 1, exp: "চাঁদের দক্ষিণ মেরু অন্বেষণে চীনের প্রেরিত মিশনের নাম চ্যাং ই-৭।" },
-      { id: "R-054", cat: "আন্তর্জাতিক", topic: "বৈশ্বিক রিপোর্ট ও সূচক ২০২৬", page: 25, q: "মাতৃভাষার দিক থেকে বিশ্বে বাংলা ভাষার অবস্থান কততম?", opts: ["৭ম", "৬ষ্ঠ", "৫ম", "৪র্থ"], ans: 2, exp: "মাতৃভাষাভাষী জনসংখ্যার দিক থেকে বিশ্বে বাংলা ভাষার অবস্থান ৫ম।" },
-      { id: "R-055", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 25, q: "যে শহরকে মুসলমান, খ্রিস্টান ও ইহুদি সকলেই পবিত্র ভূমি মনে করে—", opts: ["মক্কা", "মদীনা", "রোম", "জেরুজালেম"], ans: 3, exp: "জেরুজালেম শহরটি ইসলাম, খ্রিস্টান ও ইহুদি—তিন ধর্মের অনুসারীদের কাছেই পবিত্র।" },
-      { id: "R-056", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 25, q: "গাজা পুনর্গঠনে প্রস্তাবিত অন্তর্বর্তীকালীন বোর্ডের নাম কী?", opts: ["বোর্ড অফ ট্রাস্ট", "বোর্ড অফ ট্রানজিশন", "বোর্ড অফ পিস", "বোর্ড অফ ইউনিটি"], ans: 2, exp: "গাজা পুনর্গঠনে প্রস্তাবিত অন্তর্বর্তীকালীন বোর্ডের নাম বোর্ড অফ পিস।" },
-      { id: "R-057", cat: "আন্তর্জাতিক", topic: "বিশ্ব নেতৃত্ব ও সংস্থা", page: 25, q: "নেপালের বর্তমান প্রধানমন্ত্রীর নাম কী?", opts: ["বিদ্যা দেবী ভান্ডারি", "সুশীলা কার্কি", "বালেন্দ্র শাহ", "কেপি শর্মা অলি"], ans: 2, exp: "নেপালের বর্তমান প্রধানমন্ত্রী বালেন্দ্র শাহ।" },
-      { id: "R-058", cat: "আন্তর্জাতিক", topic: "মেগা প্রকল্প ও অবকাঠামো", page: 25, q: "বিশ্বের সবচেয়ে বড় জলবিদ্যুৎ প্রকল্প থ্রি জর্জেস বাঁধ কোন দেশে অবস্থিত?", opts: ["ভারত", "যুক্তরাষ্ট্র", "চীন", "রাশিয়া"], ans: 2, exp: "থ্রি জর্জেস বাঁধ চীনের ইয়াংসি নদীর ওপর নির্মিত বিশ্বের বৃহত্তম জলবিদ্যুৎ প্রকল্প।" },
-      { id: "R-059", cat: "আন্তর্জাতিক", topic: "আন্তর্জাতিক পুরস্কার ও উদ্ভাবন", page: 30, q: "বিশ্বে প্রথম দেশ হিসেবে এক ডোজের ডেঙ্গু টিকার (বুটানটান-ডিভি) অনুমোদন করে কোন দেশ?", opts: ["ব্রাজিল", "সুইডেন", "নরওয়ে", "যুক্তরাজ্য"], ans: 0, exp: "ব্রাজিল বিশ্বে প্রথম এক ডোজের ডেঙ্গু টিকা বুটানটান-ডিভি অনুমোদন করে।" },
-      { id: "R-060", cat: "আন্তর্জাতিক", topic: "আন্তর্জাতিক পুরস্কার ও উদ্ভাবন", page: 30, q: "বিশ্বের প্রথম দেশ হিসেবে জলবায়ু ভিসা চালু করে কোন দেশ?", opts: ["ইন্দোনেশিয়া", "ডেনমার্ক", "অস্ট্রেলিয়া", "নিউজিল্যান্ড"], ans: 2, exp: "অস্ট্রেলিয়া বিশ্বে প্রথম জলবায়ু ভিসা চালু করে।" },
-      { id: "R-061", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, q: "২০২৬ বিশ্বকাপ ফুটবলে মোট কতটি ম্যাচ অনুষ্ঠিত হয়?", opts: ["১০৪টি", "১০২টি", "১০৫টি", "১০৩টি"], ans: 0, exp: "৪৮ দলের ২০২৬ ফিফা বিশ্বকাপে মোট ১০৪টি ম্যাচ অনুষ্ঠিত হয়।" },
-      { id: "R-062", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, q: "২০২৬ বিশ্বকাপ ফুটবলে প্রথমবারের মতো মোট কতটি দল অংশগ্রহণ করে?", opts: ["৩২টি", "৬৪টি", "৪০টি", "৪৮টি"], ans: 3, exp: "২০২৬ ফিফা বিশ্বকাপে প্রথমবারের মতো ৪৮টি দল অংশগ্রহণ করে।" },
-      { id: "R-063", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, q: "২০২৬ বিশ্বকাপ ফুটবলের ফাইনাল ম্যাচ কোন স্টেডিয়ামে অনুষ্ঠিত হয়?", opts: ["এস্তাদিও অ্যাজটেকা স্টেডিয়াম", "মেটলাইফ স্টেডিয়াম", "লেভিস স্টেডিয়াম", "বিসি প্লেস স্টেডিয়াম"], ans: 1, exp: "যুক্তরাষ্ট্রের নিউ জার্সির মেটলাইফ স্টেডিয়ামে ২০২৬ বিশ্বকাপের ফাইনাল অনুষ্ঠিত হয়।" },
-      { id: "R-064", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, q: "২০২৬ বিশ্বকাপ ফুটবলের মাসকটের নাম কী?", opts: ["ক্লাচ", "মুজ", "জায়ু", "উল্লিখিত সবগুলো"], ans: 3, exp: "২০২৬ বিশ্বকাপের তিনটি অফিসিয়াল মাসকট হলো ক্লাচ, মুজ এবং জায়ু।" },
-      { id: "R-065", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, q: "২০২৬ বিশ্বকাপ ফুটবলে গোল্ডেন গ্লাভস (সেরা গোলরক্ষক) কে নির্বাচিত হয়েছেন?", opts: ["এমিলিয়ানো মার্টিনেজ", "উনাই সিমন (স্পেন)", "জর্ডান পিকফোর্ড", "থিবো কুর্তোয়া"], ans: 1, exp: "স্পেনের গোলরক্ষক উনাই সিমন ২০২৬ বিশ্বকাপে গোল্ডেন গ্লাভস লাভ করেন।" },
-      { id: "R-066", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 31, q: "২০২৬ বিশ্বকাপ ফুটবলের সেরা উদীয়মান খেলোয়াড় কে নির্বাচিত হন?", opts: ["লামিনে ইয়ামাল", "পাউ কুবারসি (স্পেন)", "এনজো ফার্নান্দেজ", "ফিল ফোডেন"], ans: 1, exp: "স্পেনের ডিফেন্ডার পাউ কুবারসি ২০২৬ বিশ্বকাপের সেরা উদীয়মান খেলোয়াড় নির্বাচিত হন।" },
-      { id: "R-067", cat: "খেলাধুলা", topic: "এশিয়ান গেমস ও সাফ ২০২৬", page: 32, q: "সাফ চ্যাম্পিয়নশিপ ২০২৬ কবে অনুষ্ঠিত হয়?", opts: ["৪–১৭ নভেম্বর, ২০২৬", "১০–২৫ ডিসেম্বর, ২০২৬", "১–১৫ অক্টোবর, ২০২৬", "১৫–৩০ নভেম্বর, ২০২৬"], ans: 0, exp: "সাফ চ্যাম্পিয়নশিপ ২০২৬ অনুষ্ঠিত হয় ৪–১৭ নভেম্বর, ২০২৬।" },
-      { id: "R-068", cat: "খেলাধুলা", topic: "ফিফা বিশ্বকাপ ফুটবল ২০২৬", page: 32, q: "২০২৭ নারী বিশ্বকাপ ফুটবল কোথায় অনুষ্ঠিত হবে?", opts: ["আর্জেন্টিনা", "ব্রাজিল", "যুক্তরাষ্ট্র", "অস্ট্রেলিয়া"], ans: 1, exp: "২০২৭ ফিফা নারী বিশ্বকাপ ফুটবল ব্রাজিলে অনুষ্ঠিত হবে।" }
-    ];
-
-    const QUESTION_BANK = (function buildBank() {
-      const list = [];
-      BASE_QUESTIONS.forEach(function (q) {
-        list.push(Object.assign({}, q, { qf: PAGE_HIGHLIGHTS[q.page] || q.exp }));
+    // Deduplicate strictly by normalized question text per category
+    const QUESTIONS = (() => {
+      const seen = new Set();
+      return RAW_QUESTIONS.filter(item => {
+        const key = item.cat + '::' + item.q.trim();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
       });
-      RECENT_200_MCQ.forEach(function (q) {
-        list.push(Object.assign({}, q, { mt: null, qf: PAGE_HIGHLIGHTS[q.page] || q.exp }));
-      });
-
-      const allTemplates = list.slice();
-
-      // Build Model Tests 01 to 10 (30 distinct questions each)
-      for (let m = 1; m <= 10; m++) {
-        const existing = list.filter(function (q) { return q.mt === m; });
-        const used = new Set(existing.map(function (q) { return q.q; }));
-        let need = 30 - existing.length;
-        let idx = (m * 5) % allTemplates.length;
-
-        while (need > 0) {
-          const tpl = allTemplates[idx % allTemplates.length];
-          idx++;
-          if (!used.has(tpl.q)) {
-            used.add(tpl.q);
-            list.push({
-              id: "MT" + String(m).padStart(2, "0") + "-" + (30 - need + 1),
-              cat: tpl.cat,
-              topic: tpl.topic,
-              page: tpl.page,
-              mt: m,
-              q: tpl.q,
-              opts: tpl.opts.slice(),
-              ans: tpl.ans,
-              exp: tpl.exp,
-              qf: tpl.qf
-            });
-            need--;
-          }
-        }
-      }
-
-      // Build Model Tests 11 to 15 (30 mixed questions each from RECENT_200_MCQ)
-      for (let m = 11; m <= 15; m++) {
-        const used = new Set();
-        let need = 30;
-        let idx = ((m - 11) * 13) % RECENT_200_MCQ.length;
-
-        while (need > 0) {
-          const tpl = RECENT_200_MCQ[idx % RECENT_200_MCQ.length];
-          idx += 2;
-          if (!used.has(tpl.q)) {
-            used.add(tpl.q);
-            list.push({
-              id: "MT" + String(m).padStart(2, "0") + "-" + (30 - need + 1),
-              cat: tpl.cat,
-              topic: tpl.topic,
-              page: tpl.page,
-              mt: m,
-              q: tpl.q,
-              opts: tpl.opts.slice(),
-              ans: tpl.ans,
-              exp: tpl.exp,
-              qf: PAGE_HIGHLIGHTS[tpl.page] || tpl.exp
-            });
-            need--;
-          }
-        }
-      }
-
-      return list;
     })();
 
-    /* ==========================================================================
-       3. APP STATE, 5 THEMES & LOCALSTORAGE
-       ========================================================================== */
-    const LS_KEYS = {
-      WRONG_IDS: 'gk_plat_wrong_ids',
-      EXAM_LOGS: 'gk_plat_exam_logs',
-      MT_SCORES: 'gk_plat_mt_scores',
-      ACTIVE_EXAM: 'gk_plat_active_exam',
-      THEME: 'gk_plat_theme',
-      LANG: 'gk_plat_lang'
-    };
+    // App State
+    let currentSection = 'mix';
+    let activeQuestions = [];
+    let currentPage = 1;
+    const PER_PAGE = 10;
+    let userAnswers = {}; // { index: selectedOrigOptionIndex }
+    let shuffledOptsMap = {}; // { index: [{ text, origIdx }] }
+    let examMode = false;
+    let examSubmitted = false;
+    let timerInterval = null;
+    let timeLeft = 0;
+    let tabStrikes = 0;
 
-    const THEMES = [
-      { id: 'light', icon: '☀️', title: 'আলো থিম' },
-      { id: 'paper', icon: '📜', title: 'পেপার থিম' },
-      { id: 'mint', icon: '🌿', title: 'মিন্ট থিম' },
-      { id: 'dark', icon: '🌙', title: 'ডার্ক থিম' },
-      { id: 'amoled', icon: '🖤', title: 'মিডনাইট থিম' }
-    ];
-
-    const SECTIONS = [
-      { slug: 'mix', label: 'মিক্স সেকশন', tab: 'topics', cat: 'ALL' },
-      { slug: 'bangladesh', label: 'বাংলাদেশ', tab: 'topics', cat: 'বাংলাদেশ' },
-      { slug: 'international', label: 'আন্তর্জাতিক', tab: 'topics', cat: 'আন্তর্জাতিক' },
-      { slug: 'sports', label: 'খেলাধুলা', tab: 'topics', cat: 'খেলাধুলা' },
-      { slug: 'page-range', label: 'পেজ ভিত্তিক', tab: 'pages', cat: 'ALL' },
-      { slug: 'model-tests', label: 'মডেল টেস্ট (০১–১৫)', tab: 'models', cat: 'ALL' },
-      { slug: 'review', label: 'ভুল ও ইতিহাস', tab: 'review', cat: 'ALL' }
-    ];
-
-    const state = {
-      view: 'selection',
-      sectionSlug: 'mix',
-      activeTab: 'topics',
-      topicCat: 'ALL',
-      topicQuery: '',
-      selectedTopics: [],
-      pageFrom: 2,
-      pageTo: 5,
-      wrongFilter: 'ALL',
-      examMode: 'timed',
-      examTitle: '',
-      examKey: '',
-      activeQuestions: [],
-      answers: {},
-      bookmarks: {},
-      currentPageIdx: 0,
-      focusedQuestionIdx: 0,
-      secondsLeft: 0,
-      secondsTotal: 0,
-      timerHandle: null,
-      isPaused: false,
-      startedAt: null,
-      finishedAt: null,
-      tabWarnings: 0,
-      lastViolationTs: 0,
-      autoSubmitReason: '',
-      resultFilter: 'all',
-      themeId: 'light',
-      siteLang: 'bn',
-      wrongIds: [],
-      examLogs: [],
-      mtScores: {}
-    };
-
-    function loadPersistedData() {
-      try {
-        state.wrongIds = JSON.parse(localStorage.getItem(LS_KEYS.WRONG_IDS) || '[]');
-        state.examLogs = JSON.parse(localStorage.getItem(LS_KEYS.EXAM_LOGS) || '[]');
-        state.mtScores = JSON.parse(localStorage.getItem(LS_KEYS.MT_SCORES) || '{}');
-        const savedTheme = localStorage.getItem(LS_KEYS.THEME);
-        if (savedTheme && THEMES.some(function (t) { return t.id === savedTheme; })) {
-          state.themeId = savedTheme;
-        }
-        const savedLang = localStorage.getItem(LS_KEYS.LANG);
-        if (savedLang === 'en' || savedLang === 'bn') {
-          state.siteLang = savedLang;
-          setGoogleTranslateCookie(savedLang);
-        }
-      } catch (e) {}
-      applyTheme();
-      updateLangToggleUI();
-    }
-
-    function saveStats() {
-      try {
-        localStorage.setItem(LS_KEYS.WRONG_IDS, JSON.stringify(state.wrongIds));
-        localStorage.setItem(LS_KEYS.EXAM_LOGS, JSON.stringify(state.examLogs));
-        localStorage.setItem(LS_KEYS.MT_SCORES, JSON.stringify(state.mtScores));
-      } catch (e) {}
-    }
-
-    function saveActiveExam() {
-      if (state.view !== 'exam') return;
-      try {
-        localStorage.setItem(LS_KEYS.ACTIVE_EXAM, JSON.stringify({
-          examMode: state.examMode,
-          examTitle: state.examTitle,
-          examKey: state.examKey,
-          activeQuestions: state.activeQuestions,
-          answers: state.answers,
-          bookmarks: state.bookmarks,
-          currentPageIdx: state.currentPageIdx,
-          secondsLeft: state.secondsLeft,
-          secondsTotal: state.secondsTotal,
-          startedAt: state.startedAt,
-          tabWarnings: state.tabWarnings
-        }));
-      } catch (e) {}
-    }
-
-    function clearActiveExam() {
-      try { localStorage.removeItem(LS_KEYS.ACTIVE_EXAM); } catch (e) {}
-    }
-
-    function getSavedExam() {
-      try {
-        return JSON.parse(localStorage.getItem(LS_KEYS.ACTIVE_EXAM) || 'null');
-      } catch (e) {
-        return null;
-      }
-    }
-
-    /* ==========================================================================
-       4. THEME & ONE-CLICK EN / বাংলা AUTO-TRANSLATOR
-       ========================================================================== */
-    function applyTheme() {
-      document.body.classList.remove('theme-paper', 'theme-mint', 'theme-dark', 'theme-amoled');
-      if (state.themeId !== 'light') {
-        document.body.classList.add('theme-' + state.themeId);
-      }
-      const current = THEMES.find(function (t) { return t.id === state.themeId; }) || THEMES[0];
-      const btn = document.getElementById('theme-toggle-btn');
-      if (btn) {
-        btn.textContent = current.icon;
-        btn.title = current.title;
-        btn.setAttribute('aria-label', current.title);
-      }
-    }
-
-    function cycleTheme() {
-      const idx = THEMES.findIndex(function (t) { return t.id === state.themeId; });
-      const next = THEMES[(idx + 1) % THEMES.length];
-      state.themeId = next.id;
-      applyTheme();
-      try { localStorage.setItem(LS_KEYS.THEME, next.id); } catch (e) {}
-    }
-
-    function setGoogleTranslateCookie(lang) {
-      const pair = lang === 'en' ? '/bn/en' : '/bn/bn';
-      document.cookie = 'googtrans=' + pair + '; path=/';
-      try {
-        document.cookie = 'googtrans=' + pair + '; domain=' + window.location.hostname + '; path=/';
-      } catch (e) {}
-    }
-
-    function triggerGoogleTranslate(targetLang) {
-      const select = document.querySelector('.goog-te-combo');
-      if (select) {
-        select.value = targetLang;
-        select.dispatchEvent(new Event('change'));
-        return true;
-      }
-      return false;
-    }
-
-    function updateLangToggleUI() {
-      const lbl = document.getElementById('lang-toggle-label');
-      const btn = document.getElementById('lang-toggle-btn');
-      if (lbl) lbl.textContent = state.siteLang === 'en' ? 'বাংলা' : 'EN';
-      if (btn) {
-        btn.classList.toggle('!border-indigo-500', state.siteLang === 'en');
-        btn.classList.toggle('!bg-indigo-600/15', state.siteLang === 'en');
-      }
-    }
-
-    function toggleSiteLanguage() {
-      const next = state.siteLang === 'bn' ? 'en' : 'bn';
-      state.siteLang = next;
-      try { localStorage.setItem(LS_KEYS.LANG, next); } catch (e) {}
-      setGoogleTranslateCookie(next);
-      updateLangToggleUI();
-
-      if (next === 'bn') {
-        showToast('মূল বাংলা ভাষায় ফিরে আসা হচ্ছে...');
-        setTimeout(function () { window.location.reload(); }, 220);
-        return;
-      }
-
-      if (!triggerGoogleTranslate('en')) {
-        showToast('ইংরেজি অনুবাদ চালু হচ্ছে...');
-        setTimeout(function () {
-          if (!triggerGoogleTranslate('en')) window.location.reload();
-        }, 650);
-      } else {
-        showToast('সম্পূর্ণ সাইট ও প্রশ্নব্যাংক ইংরেজিতে রূপান্তরিত হয়েছে');
-      }
-    }
-
-    window.googleTranslateElementInit = function () {
-      if (window.google && window.google.translate) {
-        new window.google.translate.TranslateElement(
-          { pageLanguage: 'bn', includedLanguages: 'en,bn', autoDisplay: false },
-          'google_translate_element'
-        );
-        if (state.siteLang === 'en') {
-          setTimeout(function () { triggerGoogleTranslate('en'); }, 450);
-        }
-      }
-    };
-
-    function injectGoogleTranslateScript() {
-      if (document.getElementById('gt-script')) return;
-      const script = document.createElement('script');
-      script.id = 'gt-script';
-      script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-
-    /* ==========================================================================
-       5. SILENT DEEP-LINKED SECTIONS (?section=...)
-       ========================================================================== */
-    function updateUrlSection(slug) {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('section', slug);
-        window.history.replaceState({ section: slug }, '', url.toString());
-      } catch (e) {}
-    }
-
-    function switchSection(slug) {
-      const sec = SECTIONS.find(function (s) { return s.slug === slug; }) || SECTIONS[0];
-      state.sectionSlug = sec.slug;
-      state.activeTab = sec.tab;
-      state.topicCat = sec.cat;
-      updateUrlSection(sec.slug);
-      render();
-    }
-
-    function restoreSectionFromUrl() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const secParam = params.get('section');
-        if (secParam) {
-          const found = SECTIONS.find(function (s) { return s.slug === secParam; });
-          if (found) {
-            state.sectionSlug = found.slug;
-            state.activeTab = found.tab;
-            state.topicCat = found.cat;
-            return;
-          }
-        }
-        updateUrlSection(state.sectionSlug);
-      } catch (e) {}
-    }
-
-    /* ==========================================================================
-       6. SHUFFLING, EXAM LAUNCHER, FULLSCREEN & 3-STRIKE TAB PROTECTION
-       ========================================================================== */
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
+    // Shuffle helper
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = copy[i];
-        copy[i] = copy[j];
-        copy[j] = tmp;
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      return copy;
+      return a;
     }
 
-    function prepareShuffledQuestion(raw) {
-      const tagged = raw.opts.map(function (text, idx) {
-        return { text: text, ok: idx === raw.ans };
+    // Prepare question list with mandatory option shuffling
+    function loadQuestionSet(list, isExam = false, minutes = 15, title = '') {
+      clearInterval(timerInterval);
+      examMode = isExam;
+      examSubmitted = false;
+      userAnswers = {};
+      shuffledOptsMap = {};
+      currentPage = 1;
+      activeQuestions = isExam ? shuffle(list) : list.slice();
+
+      activeQuestions.forEach((q, idx) => {
+        const mapped = q.opts.map((text, origIdx) => ({ text, origIdx }));
+        shuffledOptsMap[idx] = shuffle(mapped);
       });
-      const mixed = shuffleArray(tagged);
-      return Object.assign({}, raw, {
-        opts: mixed.map(function (o) { return o.text; }),
-        ans: mixed.findIndex(function (o) { return o.ok; })
-      });
-    }
 
-    function enterFullscreen() {
-      try {
-        const el = document.documentElement;
-        if (!document.fullscreenElement && el.requestFullscreen) {
-          el.requestFullscreen().catch(function () {});
-        }
-      } catch (e) {}
-    }
+      document.getElementById('resultBox').classList.add('hidden');
+      const examBar = document.getElementById('examBar');
 
-    function exitFullscreenSafe() {
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(function () {});
-        }
-      } catch (e) {}
-    }
-
-    function toggleFullscreen() {
-      if (document.fullscreenElement) exitFullscreenSafe();
-      else enterFullscreen();
-    }
-
-    function startExamSession(rawQuestions, title, examKey) {
-      if (!rawQuestions || rawQuestions.length === 0) {
-        showToast('নির্বাচিত অংশে কোনো প্রশ্ন পাওয়া যায়নি।');
-        return;
-      }
-
-      stopTimer();
-      const prepared = shuffleArray(rawQuestions).map(prepareShuffledQuestion);
-      const totalSeconds = Math.max(60, prepared.length * 40);
-
-      state.view = 'exam';
-      state.examTitle = title;
-      state.examKey = examKey || '';
-      state.activeQuestions = prepared;
-      state.answers = {};
-      state.bookmarks = {};
-      state.currentPageIdx = 0;
-      state.focusedQuestionIdx = 0;
-      state.secondsTotal = totalSeconds;
-      state.secondsLeft = totalSeconds;
-      state.isPaused = false;
-      state.startedAt = Date.now();
-      state.finishedAt = null;
-      state.tabWarnings = 0;
-      state.lastViolationTs = 0;
-      state.autoSubmitReason = '';
-      state.resultFilter = 'all';
-
-      if (state.examMode === 'timed') {
-        enterFullscreen();
-        startTimer();
-      }
-
-      saveActiveExam();
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resumeSavedExam() {
-      const saved = getSavedExam();
-      if (!saved || !saved.activeQuestions || !saved.activeQuestions.length) return;
-
-      stopTimer();
-      state.view = 'exam';
-      state.examMode = saved.examMode || 'timed';
-      state.examTitle = saved.examTitle || 'সংরক্ষিত পরীক্ষা';
-      state.examKey = saved.examKey || '';
-      state.activeQuestions = saved.activeQuestions;
-      state.answers = saved.answers || {};
-      state.bookmarks = saved.bookmarks || {};
-      state.currentPageIdx = saved.currentPageIdx || 0;
-      state.focusedQuestionIdx = state.currentPageIdx * QUESTIONS_PER_PAGE;
-      state.secondsTotal = saved.secondsTotal || saved.activeQuestions.length * 40;
-      state.secondsLeft = saved.secondsLeft || state.secondsTotal;
-      state.isPaused = false;
-      state.startedAt = saved.startedAt || Date.now();
-      state.tabWarnings = saved.tabWarnings || 0;
-      state.autoSubmitReason = '';
-
-      if (state.examMode === 'timed') {
-        enterFullscreen();
-        startTimer();
-      }
-
-      render();
-      showToast('অসমাপ্ত পরীক্ষা এখান থেকেই পুনরায় শুরু হয়েছে');
-    }
-
-    function startTimer() {
-      stopTimer();
-      state.timerHandle = setInterval(function () {
-        if (state.view !== 'exam' || state.isPaused) return;
-        state.secondsLeft--;
-        const clockEl = document.getElementById('live-timer-clock');
-        if (clockEl) {
-          clockEl.textContent = formatClock(state.secondsLeft);
-          if (state.secondsLeft <= 30) {
-            clockEl.classList.add('!text-rose-600', '!border-rose-500');
+      if (isExam && activeQuestions.length > 0) {
+        examBar.classList.remove('hidden');
+        document.getElementById('examTitle').textContent = title || 'মডেল টেস্ট';
+        tabStrikes = 0;
+        document.getElementById('examStrikes').textContent = 'সতর্কতা: ০/৩';
+        timeLeft = minutes * 60;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          updateTimerUI();
+          if (timeLeft <= 0) submitExam(true);
+        }, 1000);
+        try {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
           }
+        } catch (e) {}
+      } else {
+        examBar.classList.add('hidden');
+      }
+
+      renderQuestions();
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, timeLeft) % 60).padStart(2, '0');
+      document.getElementById('examTimer').textContent = `সময়: ${m}:${s}`;
+    }
+
+    // 3-Strike Tab Switch Protection during Timed Exam
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && examMode && !examSubmitted) {
+        tabStrikes++;
+        document.getElementById('examStrikes').textContent = `সতর্কতা: ${tabStrikes}/৩`;
+        if (tabStrikes >= 3) {
+          submitExam(true);
+        } else {
+          alert(`সতর্কতা (${tabStrikes}/৩): পরীক্ষা চলাকালীন ট্যাব পরিবর্তন করবেন না! ৩য় বার ট্যাব বদলালে পরীক্ষা স্বয়ংক্রিয়ভাবে সাবমিট হয়ে যাবে।`);
         }
-        if (state.secondsLeft % 5 === 0) saveActiveExam();
-        if (state.secondsLeft <= 0) {
-          state.autoSubmitReason = 'নির্ধারিত সময় শেষ হয়ে যাওয়ায় উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা হয়েছে।';
-          finalizeAndGradeExam();
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (state.timerHandle) {
-        clearInterval(state.timerHandle);
-        state.timerHandle = null;
       }
-    }
-
-    function pauseExam() {
-      if (state.view !== 'exam' || state.examMode !== 'timed') return;
-      state.isPaused = true;
-      saveActiveExam();
-      const disp = document.getElementById('pause-time-display');
-      if (disp) disp.textContent = 'অবশিষ্ট সময়: ' + formatClock(state.secondsLeft);
-      openModal('pause-modal');
-    }
-
-    function resumeExamFromPause() {
-      state.isPaused = false;
-      closeModal('pause-modal');
-      enterFullscreen();
-    }
-
-    function handleTabSwitchStrike() {
-      if (state.view !== 'exam' || state.examMode !== 'timed' || state.isPaused) return;
-      const now = Date.now();
-      if (now - state.lastViolationTs < 1200) return;
-      state.lastViolationTs = now;
-
-      state.tabWarnings += 1;
-      saveActiveExam();
-
-      if (state.tabWarnings >= 3) {
-        closeModal('tab-warning-modal');
-        state.autoSubmitReason = 'পরীক্ষা চলাকালীন ৩ বার ট্যাব পরিবর্তন বা ব্রাউজার মিনিমাইজ করার কারণে উত্তরপত্র স্বয়ংক্রিয়ভাবে সাবমিট হয়েছে।';
-        finalizeAndGradeExam();
-        return;
-      }
-
-      const badge = document.getElementById('tab-warning-badge');
-      const msg = document.getElementById('tab-warning-msg');
-      if (badge) badge.textContent = 'সতর্কতা ' + toBn(state.tabWarnings) + '/৩';
-      if (msg) {
-        msg.textContent = 'পরীক্ষার সময় অন্য ট্যাবে যাওয়া বা মিনিমাইজ করা নিষেধ। আরও ' +
-          toBn(3 - state.tabWarnings) +
-          ' বার এমন করলে তোমার পরীক্ষা স্বয়ংক্রিয়ভাবে সাবমিট হয়ে যাবে!';
-      }
-      openModal('tab-warning-modal');
-    }
-
-    function acknowledgeTabWarning() {
-      closeModal('tab-warning-modal');
-      enterFullscreen();
-    }
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) handleTabSwitchStrike();
     });
 
-    /* ==========================================================================
-       7. SELECTION & EXAM INTERACTIONS
-       ========================================================================== */
-    function toggleTopic(topicName) {
-      const idx = state.selectedTopics.indexOf(topicName);
-      if (idx === -1) state.selectedTopics.push(topicName);
-      else state.selectedTopics.splice(idx, 1);
-      render();
-    }
-
-    function launchSelectedTopics() {
-      if (state.selectedTopics.length === 0) {
-        showToast('কমপক্ষে একটি টপিক নির্বাচন করো');
-        return;
+    // Bengali Option Labels & Keyboard Shortcuts
+    const BN_KEYS = ['ক', 'খ', 'গ', 'ঘ'];
+    document.addEventListener('keydown', (e) => {
+      const idx = BN_KEYS.indexOf(e.key);
+      if (idx !== -1 && activeQuestions.length > 0) {
+        const start = (currentPage - 1) * PER_PAGE;
+        const firstUnanswered = activeQuestions.findIndex((_, i) => i >= start && i < start + PER_PAGE && userAnswers[i] === undefined);
+        if (firstUnanswered !== -1 && shuffledOptsMap[firstUnanswered][idx]) {
+          selectOption(firstUnanswered, shuffledOptsMap[firstUnanswered][idx].origIdx);
+        }
       }
-      const qs = QUESTION_BANK.filter(function (q) {
-        return state.selectedTopics.includes(q.topic);
-      });
-      const title = state.selectedTopics.length === 1
-        ? state.selectedTopics[0]
-        : 'মিক্সড টপিক পরীক্ষা (' + toBn(state.selectedTopics.length) + 'টি টপিক)';
-      startExamSession(qs, title);
-    }
+    });
 
-    function setPageBound(which, raw) {
-      let val = parseInt(raw, 10);
-      if (isNaN(val)) val = 2;
-      val = Math.max(2, Math.min(34, val));
-      if (which === 'from') state.pageFrom = val;
-      else state.pageTo = val;
-      render();
-    }
+    function selectOption(qIdx, origOptIdx) {
+      if (examMode && examSubmitted) return;
+      if (!examMode && userAnswers[qIdx] !== undefined) return;
 
-    function launchPageRange() {
-      const f = Math.min(state.pageFrom, state.pageTo);
-      const t = Math.max(state.pageFrom, state.pageTo);
-      const qs = QUESTION_BANK.filter(function (q) {
-        return q.page >= f && q.page <= t;
-      });
-      startExamSession(qs, 'পৃষ্ঠা ' + toBn(f) + '–' + toBn(t) + ' অনুশীলন');
-    }
+      userAnswers[qIdx] = origOptIdx;
+      const qObj = activeQuestions[qIdx];
 
-    function launchSinglePage(pNum) {
-      const qs = QUESTION_BANK.filter(function (q) { return q.page === pNum; });
-      startExamSession(qs, 'পৃষ্ঠা ' + toBn(pNum) + ' অনুশীলন');
-    }
-
-    function launchModelTest(mtNum) {
-      const qs = QUESTION_BANK.filter(function (q) { return q.mt === mtNum; });
-      const title = 'মডেল টেস্ট ' + toBn(String(mtNum).padStart(2, '0'));
-      startExamSession(qs, title, 'MT_' + mtNum);
-    }
-
-    function chooseOption(qIdx, optIdx) {
-      if (state.view !== 'exam') return;
-      if (state.examMode === 'instant' && state.answers[qIdx] !== undefined) return;
-      state.answers[qIdx] = optIdx;
-      state.focusedQuestionIdx = qIdx;
-      saveActiveExam();
-      render();
-    }
-
-    function toggleBookmark(qIdx) {
-      if (state.bookmarks[qIdx]) delete state.bookmarks[qIdx];
-      else state.bookmarks[qIdx] = true;
-      saveActiveExam();
-      render();
-    }
-
-    function changeExamPage(newIdx) {
-      const totalPages = Math.max(1, Math.ceil(state.activeQuestions.length / QUESTIONS_PER_PAGE));
-      if (newIdx < 0 || newIdx >= totalPages) return;
-      state.currentPageIdx = newIdx;
-      state.focusedQuestionIdx = newIdx * QUESTIONS_PER_PAGE;
-      saveActiveExam();
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openJumpMap() {
-      const grid = document.getElementById('jump-grid');
-      if (!grid) return;
-      grid.innerHTML = state.activeQuestions.map(function (_, idx) {
-        const answered = state.answers[idx] !== undefined;
-        const bookmarked = !!state.bookmarks[idx];
-        let cls = 'subtle-box';
-        if (answered) cls = 'bg-emerald-600 text-white border-emerald-600';
-        else if (bookmarked) cls = 'bg-amber-500 text-white border-amber-500';
-        return '<button type="button" onclick="jumpToQuestion(' + idx + ')" class="py-2 rounded-xl text-xs font-bold border ' + cls + '">' +
-          toBn(idx + 1) +
-          '</button>';
-      }).join('');
-      openModal('jump-modal');
-    }
-
-    function jumpToQuestion(qIdx) {
-      closeModal('jump-modal');
-      state.currentPageIdx = Math.floor(qIdx / QUESTIONS_PER_PAGE);
-      state.focusedQuestionIdx = qIdx;
-      render();
-      setTimeout(function () {
-        const box = document.getElementById('q-box-' + qIdx);
-        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 60);
-    }
-
-    /* ==========================================================================
-       8. GRADING, ERROR BANK & HISTORY
-       ========================================================================== */
-    function promptSubmitExam() {
-      const total = state.activeQuestions.length;
-      const answered = Object.keys(state.answers).length;
-      const unanswered = total - answered;
-      const msgEl = document.getElementById('submit-modal-msg');
-      if (msgEl) {
-        msgEl.textContent = unanswered > 0
-          ? 'তুমি ' + toBn(total) + 'টি প্রশ্নের মধ্যে ' + toBn(answered) + 'টির উত্তর দিয়েছ এবং ' + toBn(unanswered) + 'টি বাকি আছে। এখনই উত্তরপত্র জমা দিতে চাও?'
-          : 'তুমি সবগুলো (' + toBn(total) + 'টি) প্রশ্নের উত্তর দিয়েছ। এখনই ফলাফল দেখতে উত্তরপত্র জমা দাও।';
-      }
-      openModal('submit-modal');
-    }
-
-    function computeMetrics() {
-      let correct = 0;
-      let wrong = 0;
-      let unanswered = 0;
-
-      const items = state.activeQuestions.map(function (q, idx) {
-        const chosen = state.answers[idx];
-        let status = 'unanswered';
-        if (chosen !== undefined) {
-          if (chosen === q.ans) {
-            status = 'correct';
-            correct++;
-          } else {
-            status = 'wrong';
-            wrong++;
+      if (!examMode) {
+        if (origOptIdx !== qObj.ans) {
+          if (!userState.wrongIds.includes(qObj.id)) {
+            userState.wrongIds.push(qObj.id);
+            saveState();
           }
         } else {
-          unanswered++;
+          userState.wrongIds = userState.wrongIds.filter(id => id !== qObj.id);
+          saveState();
         }
-        return { q: q, idx: idx, chosen: chosen, status: status };
-      });
-
-      const total = state.activeQuestions.length;
-      const net = Math.max(0, correct - wrong * 0.25);
-      const scoreFormatted = toBn(Number.isInteger(net) ? net : net.toFixed(2));
-      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const elapsed = state.startedAt
-        ? Math.max(1, Math.round(((state.finishedAt || Date.now()) - state.startedAt) / 1000))
-        : 0;
-
-      return {
-        items: items,
-        total: total,
-        correct: correct,
-        wrong: wrong,
-        unanswered: unanswered,
-        scoreFormatted: scoreFormatted,
-        accuracy: accuracy,
-        timeTaken: formatClock(elapsed)
-      };
-    }
-
-    function finalizeAndGradeExam() {
-      closeModal('submit-modal');
-      closeModal('pause-modal');
-      closeModal('tab-warning-modal');
-      stopTimer();
-      exitFullscreenSafe();
-
-      state.finishedAt = Date.now();
-      const res = computeMetrics();
-
-      const wrongSet = new Set(state.wrongIds);
-      res.items.forEach(function (item) {
-        if (item.status === 'wrong') wrongSet.add(item.q.id);
-        else if (item.status === 'correct') wrongSet.delete(item.q.id);
-      });
-      state.wrongIds = Array.from(wrongSet);
-
-      if (state.examKey) {
-        state.mtScores[state.examKey] = {
-          score: res.scoreFormatted,
-          total: res.total,
-          accuracy: res.accuracy
-        };
       }
-
-      const dateStr = new Date().toLocaleDateString('bn-BD', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-
-      state.examLogs.unshift({
-        title: state.examTitle,
-        date: dateStr,
-        mode: state.examMode === 'timed' ? 'টাইমড পরীক্ষা' : 'প্র্যাকটিস মোড',
-        duration: res.timeTaken,
-        correct: res.correct,
-        wrong: res.wrong,
-        score: res.scoreFormatted,
-        total: res.total,
-        accuracy: res.accuracy
-      });
-      if (state.examLogs.length > 40) state.examLogs.length = 40;
-
-      saveStats();
-      clearActiveExam();
-      state.view = 'result';
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderQuestions();
     }
 
-    function getFilteredWrongList() {
-      const allWrong = QUESTION_BANK.filter(function (q) {
-        return state.wrongIds.includes(q.id);
+    function submitExam(auto = false) {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById('examBar').classList.add('hidden');
+      try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+
+      let correct = 0, wrong = 0, skipped = 0;
+      activeQuestions.forEach((q, idx) => {
+        const picked = userAnswers[idx];
+        if (picked === undefined) {
+          skipped++;
+        } else if (picked === q.ans) {
+          correct++;
+          userState.wrongIds = userState.wrongIds.filter(id => id !== q.id);
+        } else {
+          wrong++;
+          if (!userState.wrongIds.includes(q.id)) userState.wrongIds.push(q.id);
+        }
       });
-      if (state.wrongFilter === 'ALL') return allWrong;
-      if (state.wrongFilter === 'MODEL_TEST') return allWrong.filter(function (q) { return q.mt !== null; });
-      return allWrong.filter(function (q) { return q.cat === state.wrongFilter; });
+
+      const score = (correct - wrong * 0.25).toFixed(2);
+      userState.history.unshift({
+        date: new Date().toLocaleDateString('bn-BD'),
+        title: document.getElementById('examTitle').textContent,
+        total: activeQuestions.length,
+        correct,
+        wrong,
+        score
+      });
+      if (userState.history.length > 20) userState.history.pop();
+      saveState();
+
+      const resBox = document.getElementById('resultBox');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <h3>${auto ? 'সময় শেষ / অটো-সাবমিট ফলাফল' : 'পরীক্ষার ফলাফল'}</h3>
+        <div class="stat-row">
+          <div class="stat-item"><strong>${score}</strong><span>প্রাপ্ত নম্বর</span></div>
+          <div class="stat-item"><strong style="color:var(--success)">${correct}</strong><span>সঠিক</span></div>
+          <div class="stat-item"><strong style="color:var(--danger)">${wrong}</strong><span>ভুল (-০.২৫)</span></div>
+          <div class="stat-item"><strong>${skipped}</strong><span>উত্তর দেননি</span></div>
+        </div>
+      `;
+      resBox.scrollIntoView({ behavior: 'smooth' });
+      renderQuestions();
     }
 
-    function copyWrongNotes() {
-      const allWrong = QUESTION_BANK.filter(function (q) {
-        return state.wrongIds.includes(q.id);
-      });
-      if (allWrong.length === 0) {
-        showToast('কপি করার মতো কোনো ভুল প্রশ্ন নেই');
+    // Render Questions & Pagination
+    function renderQuestions() {
+      const container = document.getElementById('questionList');
+      const pag = document.getElementById('pagination');
+
+      if (!activeQuestions.length) {
+        container.innerHTML = '<div class="panel" style="text-align:center;color:var(--text-muted);">এই সেকশনে এখন কোনো প্রশ্ন নেই।</div>';
+        pag.innerHTML = '';
         return;
       }
-      const text = 'GK Practice — ভুল প্রশ্নের রিভিশন নোট:\n\n' + allWrong.map(function (q, i) {
-        return (i + 1) + '. ' + q.q + '\nসঠিক উত্তর: ' + q.opts[q.ans] + '\nব্যাখ্যা: ' + q.exp;
-      }).join('\n\n');
 
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('স্টাডি নোট ক্লিপবোর্ডে কপি হয়েছে ✓');
-      } catch (e) {
-        showToast('কপি করা সম্ভব হয়নি');
-      }
-      document.body.removeChild(ta);
-    }
+      const totalPages = Math.ceil(activeQuestions.length / PER_PAGE);
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PER_PAGE;
+      const slice = activeQuestions.slice(start, start + PER_PAGE);
 
-    function resetAllHistory() {
-      state.wrongIds = [];
-      state.examLogs = [];
-      state.mtScores = {};
-      saveStats();
-      clearActiveExam();
-      render();
-      showToast('সব ইতিহাস ও ভুল প্রশ্নের তালিকা রিসেট করা হয়েছে');
-    }
+      const catNames = { bangladesh: 'বাংলাদেশ', international: 'আন্তর্জাতিক', sports: 'খেলাধুলা ও পুরস্কার' };
 
-    function goHome(targetSlug) {
-      stopTimer();
-      exitFullscreenSafe();
-      state.view = 'selection';
-      if (targetSlug) {
-        switchSection(targetSlug);
-        return;
-      }
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      container.innerHTML = slice.map((q, localIdx) => {
+        const idx = start + localIdx;
+        const picked = userAnswers[idx];
+        const showAnswer = (!examMode && picked !== undefined) || (examMode && examSubmitted);
+        const opts = shuffledOptsMap[idx];
 
-    /* ==========================================================================
-       9. MODALS, CLOCK & TOAST
-       ========================================================================== */
-    function formatClock(sec) {
-      const s = Math.max(0, sec);
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return toBn(String(m).padStart(2, '0')) + ':' + toBn(String(r).padStart(2, '0'));
-    }
+        const optsHtml = opts.map((o, oIdx) => {
+          let cls = 'opt-btn';
+          if (showAnswer) {
+            if (o.origIdx === q.ans) cls += ' correct';
+            else if (picked === o.origIdx) cls += ' wrong';
+          } else if (picked === o.origIdx) {
+            cls += ' selected';
+          }
+          return `
+            <button class="${cls}" onclick="selectOption(${idx}, ${o.origIdx})" ${showAnswer ? 'disabled' : ''}>
+              <span class="opt-key notranslate">${BN_KEYS[oIdx]}</span>
+              <span>${o.text}</span>
+            </button>
+          `;
+        }).join('');
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-      }
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      }
-    }
-
-    function showQuickFact(pageNum, topicTitle) {
-      const tag = document.getElementById('qf-source-tag');
-      const title = document.getElementById('qf-title');
-      const content = document.getElementById('qf-content');
-      if (tag) tag.textContent = 'মূল আলোচনার সারসংক্ষেপ • পৃষ্ঠা ' + toBn(pageNum);
-      if (title) title.textContent = topicTitle || ('পৃষ্ঠা ' + toBn(pageNum));
-      if (content) content.textContent = PAGE_HIGHLIGHTS[pageNum] || 'এই পৃষ্ঠার গুরুত্বপূর্ণ তথ্যসমূহ নিয়মিত অনুশীলন করো।';
-      openModal('quickfact-modal');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast-banner');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        el.classList.add('hidden');
-      }, 2600);
-    }
-
-    /* ==========================================================================
-       10. UI RENDERING
-       ========================================================================== */
-    function render() {
-      const root = document.getElementById('app-root');
-      if (!root) return;
-      try {
-        if (state.view === 'exam') root.innerHTML = renderExamView();
-        else if (state.view === 'result') root.innerHTML = renderResultView();
-        else root.innerHTML = renderSelectionView();
-      } catch (err) {
-        console.error(err);
-        root.innerHTML =
-          '<div class="surface-card rounded-2xl p-6 text-center space-y-3">' +
-            '<h2 class="font-heading text-lg font-bold text-rose-600">পেজ লোড করতে সাময়িক সমস্যা হয়েছে</h2>' +
-            '<button type="button" onclick="location.reload()" class="btn-pill-primary px-5 py-2 text-xs font-bold">রিলোড করুন</button>' +
-          '</div>';
-      }
-    }
-
-    function renderSelectionView() {
-      const saved = getSavedExam();
-      const wrongCount = state.wrongIds.length;
-
-      return `
-        <div class="space-y-4">
-          ${saved && saved.activeQuestions && saved.activeQuestions.length ? `
-            <div class="surface-card rounded-2xl p-3.5 sm:p-4 border-amber-400/70 bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div>
-                <span class="text-[11px] font-bold text-amber-600 uppercase">অসমাপ্ত পরীক্ষা সংরক্ষিত</span>
-                <p class="font-heading font-bold text-sm mt-0.5">অসম্পূর্ণ পরীক্ষাটি এখান থেকে আবার শুরু করুন — ${escapeHtml(saved.examTitle)}</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="clearActiveExam(); render();" class="px-3.5 py-1.5 rounded-full subtle-box text-xs font-bold">বাদ দাও</button>
-                <button type="button" onclick="resumeSavedExam()" class="btn-pill-primary px-4 py-1.5 text-xs font-bold">আবার শুরু করুন →</button>
-              </div>
+        return `
+          <article class="q-card">
+            <div class="q-meta">
+              <span>প্রশ্ন ${idx + 1} / ${activeQuestions.length}</span>
+              <span class="q-badge">${catNames[q.cat] || 'সাধারণ জ্ঞান'}</span>
             </div>
-          ` : ''}
+            <div class="q-text">${q.q}</div>
+            <div class="opt-grid">${optsHtml}</div>
+            ${showAnswer && q.exp ? `<div class="q-exp"><strong>ব্যাখ্যা:</strong> ${q.exp}</div>` : ''}
+          </article>
+        `;
+      }).join('');
 
-          <!-- Top Control Panel & Silent Deep-Linked Section Tabs -->
-          <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div>
-                <h1 class="font-heading text-lg sm:text-xl font-bold">সাধারণ জ্ঞান পরীক্ষা ও অনুশীলন</h1>
-                <p class="text-xs opacity-80">প্রতি পেজে ডিফল্ট ১০টি প্রশ্ন • প্রশ্ন ও অপশন (ক, খ, গ, ঘ) অটো-শাফল</p>
-              </div>
+      if (totalPages > 1) {
+        pag.innerHTML = `
+          <button class="btn-outline" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>← পূর্ববর্তী</button>
+          <span style="font-size:13px;font-weight:600;">পৃষ্ঠা ${currentPage} / ${totalPages}</span>
+          <button class="btn-outline" onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>পরবর্তী →</button>
+        `;
+      } else {
+        pag.innerHTML = '';
+      }
+    }
 
-              <div class="inline-flex subtle-box p-1 rounded-full self-start">
-                <button type="button" onclick="state.examMode='timed'; render();" class="px-3 py-1 rounded-full text-xs font-bold transition ${state.examMode === 'timed' ? 'bg-indigo-600 text-white shadow-xs' : 'opacity-75 hover:opacity-100'}">
-                  ⏱️ টাইমড পরীক্ষা
-                </button>
-                <button type="button" onclick="state.examMode='instant'; render();" class="px-3 py-1 rounded-full text-xs font-bold transition ${state.examMode === 'instant' ? 'bg-teal-600 text-white shadow-xs' : 'opacity-75 hover:opacity-100'}">
-                  ⚡ প্র্যাকটিস মোড
-                </button>
-              </div>
-            </div>
+    function goPage(p) {
+      currentPage = p;
+      renderQuestions();
+      document.getElementById('questionList').scrollIntoView({ behavior: 'smooth' });
+    }
 
-            <!-- Section Tabs (Silently updates ?section=... on click) -->
-            <div class="flex flex-wrap gap-1.5 subtle-box p-1.5 rounded-xl">
-              ${SECTIONS.map(function (sec) {
-                const active = state.sectionSlug === sec.slug;
-                let lbl = sec.label;
-                if (sec.slug === 'mix' && state.selectedTopics.length > 0) {
-                  lbl = 'মিক্স সেকশন (' + toBn(state.selectedTopics.length) + ')';
-                } else if (sec.slug === 'review' && wrongCount > 0) {
-                  lbl = 'ভুল ও ইতিহাস (' + toBn(wrongCount) + ')';
-                }
-                return '<button type="button" onclick="switchSection(\'' + sec.slug + '\')" class="py-1.5 px-3 rounded-lg text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'opacity-80 hover:opacity-100') + '">' + lbl + '</button>';
-              }).join('')}
-            </div>
+    // Section Switching + Silent Deep Linking (?section=...)
+    function switchSection(sec, updateUrl = true) {
+      currentSection = sec;
+      clearInterval(timerInterval);
+      examMode = false;
+      document.getElementById('examBar').classList.add('hidden');
+      document.getElementById('resultBox').classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.sec === sec);
+      });
+
+      if (updateUrl) {
+        try {
+          const url = new URL(window.location);
+          url.searchParams.set('section', sec);
+          window.history.replaceState({}, '', url);
+        } catch (e) {}
+      }
+
+      const panel = document.getElementById('sectionPanel');
+
+      if (sec === 'mix') {
+        panel.innerHTML = `
+          <div class="panel-title">
+            <span>মিক্স প্রশ্ন অনুশীলন (সব বিষয় মিলিয়ে)</span>
+            <button class="btn-outline" onclick="loadQuestionSet(shuffle(QUESTIONS), false)">🔀 প্রশ্ন এলোমেলো করুন</button>
           </div>
-
-          ${state.activeTab === 'topics' ? renderTopicsSection() : ''}
-          ${state.activeTab === 'pages' ? renderPagesSection() : ''}
-          ${state.activeTab === 'models' ? renderModelsSection() : ''}
-          ${state.activeTab === 'review' ? renderReviewSection() : ''}
-
-          <!-- Recommended Book Card with Real Cover Image -->
-          <div class="surface-card rounded-2xl p-4 sm:p-5 border-amber-500/35 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent">
-            <a href="https://www.panaceapubs.com/product_details/nextchoice-qbank" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-14 h-20 rounded-xl overflow-hidden border border-amber-500/30 bg-amber-500/10 shadow-xs shrink-0 flex items-center justify-center">
-                  <img
-                    src="https://panaceapubs.com/storage/product_cover_page/zajZmFnGgtjDFmPNcYZdSmr2yfpfBodYQUmD9LOO.jpg"
-                    alt="Next Choice প্রশ্নব্যাংক"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span style="display: none;" class="w-full h-full items-center justify-center text-2xl">📚</span>
-                </div>
-                <div class="min-w-0 space-y-1">
-                  <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
-                    প্রস্তাবিত সহায়িকা
-                  </span>
-                  <h3 class="font-heading text-base sm:text-lg font-bold leading-snug group-hover:text-amber-600 transition">
-                    সংগ্রহ করো 'Next Choice প্রশ্নব্যাংক'
-                  </h3>
-                  <p class="text-xs sm:text-sm opacity-80 leading-relaxed">
-                    এক বইয়ে সব বিশ্ববিদ্যালয়ের প্রশ্ন, বিশ্লেষণ ও নির্ভুল সমাধান।
-                  </p>
-                </div>
-              </div>
-
-              <span class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-xs transition shrink-0 self-start sm:self-center">
-                <span>বইটি দেখো</span>
-                <span>↗</span>
-              </span>
-            </a>
+          <p style="font-size:13px;color:var(--text-muted);">বাংলাদেশ, আন্তর্জাতিক ও সাম্প্রতিক বিষয়াবলির বাছাইকৃত ও তথ্য-সংশোধিত প্রশ্ন।</p>
+        `;
+        loadQuestionSet(shuffle(QUESTIONS), false);
+      } else if (sec === 'bangladesh' || sec === 'international' || sec === 'sports') {
+        const titles = { bangladesh: 'বাংলাদেশ বিষয়াবলি', international: 'আন্তর্জাতিক বিষয়াবলি', sports: 'খেলাধুলা ও পুরস্কার' };
+        const filtered = QUESTIONS.filter(q => q.cat === sec);
+        panel.innerHTML = `
+          <div class="panel-title">
+            <span>${titles[sec]} (${filtered.length}টি ইউনিক প্রশ্ন)</span>
+            <button class="btn-primary" onclick="startQuickCategoryExam('${sec}', '${titles[sec]}')">⏱️ এই বিষয়ে পরীক্ষা দিন</button>
           </div>
-
-          <!-- Platform Feature Description Grid (3 Columns, Above Footer) -->
-          <section class="surface-card rounded-2xl p-4 sm:p-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-3 mb-4 border-b border-slate-300/30">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Platform Features</span>
-                <h2 class="font-heading text-base sm:text-lg font-bold mt-0.5">GK Practice প্ল্যাটফর্মের প্রধান সুবিধাসমূহ</h2>
-              </div>
-              <span class="text-xs opacity-75">লগইন ছাড়াই ব্রাউজারে স্বয়ংক্রিয় সংরক্ষণ</span>
+        `;
+        loadQuestionSet(filtered, false);
+      } else if (sec === 'model-test') {
+        let cards = '';
+        for (let i = 1; i <= 15; i++) {
+          const num = String(i).padStart(2, '0');
+          cards += `
+            <div class="mt-card" onclick="startModelTest(${i})">
+              <strong>মডেল টেস্ট ${num}</strong>
+              <span>৩০টি প্রশ্ন • ২০ মিনিট</span>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
-              ${[
-                { icon: '🧩', title: 'মাল্টি-টপিক মিক্স পরীক্ষা', desc: 'একসাথে একাধিক টপিক বাছাই করে সম্মিলিত মিক্সড পরীক্ষা দেওয়ার সুবিধা।' },
-                { icon: '📖', title: 'কাস্টম পেজ রেঞ্জ (পৃষ্ঠা ২–৩৪)', desc: 'শুরুর পৃষ্ঠা ও শেষের পৃষ্ঠা নির্ধারণ করে নির্দিষ্ট অংশের অনুশীলন।' },
-                { icon: '📝', title: '১৫টি পূর্ণাঙ্গ মডেল টেস্ট (০১–১৫)', desc: 'মডেল টেস্ট ০১ থেকে ১৫ পর্যন্ত প্রতিটি সেটে ৩০টি করে মোট ৪৫০টি প্রশ্ন।' },
-                { icon: '🔀', title: 'প্রশ্ন ও অপশন অটো-শাফল', desc: 'প্রতিবার পরীক্ষা শুরু হলে প্রশ্নের ক্রম এবং অপশনের (ক, খ, গ, ঘ) অবস্থান এলোমেলো হয়।' },
-                { icon: '📌', title: 'সঞ্চিত ভুল প্রশ্ন ও স্টাডি নোট', desc: 'সব পরীক্ষার ভুল প্রশ্ন স্বয়ংক্রিয়ভাবে জমা থাকে এবং এক ক্লিকে স্টাডি নোট কপি করা যায়।' },
-                { icon: '🌐', title: 'এক ক্লিকে EN / বাংলা অনুবাদ', desc: 'বিইউপি (BUP) ও ইংরেজি ভার্সনের পরীক্ষার্থীদের জন্য এক ক্লিকে পুরো সাইট ইংরেজি করার সুবিধা।' }
-              ].map(function (f) {
-                return `
-                  <div class="subtle-box rounded-xl p-3.5 flex items-start gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-teal-600/15 text-sm flex items-center justify-center shrink-0">${f.icon}</span>
-                    <div>
-                      <h3 class="font-heading font-bold text-xs sm:text-sm">${f.title}</h3>
-                      <p class="text-[11px] opacity-80 mt-0.5 leading-relaxed">${f.desc}</p>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
-        </div>
-      `;
-    }
-
-    function renderTopicsSection() {
-      const topicMap = new Map();
-      QUESTION_BANK.forEach(function (q) {
-        if (!topicMap.has(q.topic)) {
-          topicMap.set(q.topic, { topic: q.topic, cat: q.cat, pages: new Set(), count: 0 });
+          `;
         }
-        const entry = topicMap.get(q.topic);
-        entry.pages.add(q.page);
-        entry.count++;
-      });
-
-      const query = state.topicQuery.trim().toLowerCase();
-      const topics = Array.from(topicMap.values()).filter(function (item) {
-        const catMatch = state.topicCat === 'ALL' || item.cat === state.topicCat;
-        const queryMatch = !query || item.topic.toLowerCase().includes(query) || item.cat.toLowerCase().includes(query);
-        return catMatch && queryMatch;
-      });
-
-      const selectedTotalQ = QUESTION_BANK.filter(function (q) {
-        return state.selectedTopics.includes(q.topic);
-      }).length;
-
-      return `
-        <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-          <div class="subtle-box rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-teal-500/40">
-            <div>
-              <div class="text-xs sm:text-sm font-bold">
-                নির্বাচিত টপিক: <span class="text-teal-600">${toBn(state.selectedTopics.length)}টি</span> •
-                মোট প্রশ্ন: <span class="text-indigo-600">${toBn(selectedTotalQ)}টি</span>
-              </div>
-              <p class="text-[11px] opacity-75 mt-0.5">একাধিক টপিকে টিক চিহ্ন দিয়ে একসাথে সম্মিলিত পরীক্ষা শুরু করো</p>
+        panel.innerHTML = `
+          <div class="panel-title"><span>পূর্ণাঙ্গ মডেল টেস্ট (০১–১৫)</span></div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">যেকোনো মডেল টেস্টে ক্লিক করলে ফুলস্ক্রিন ও টাইমড পরীক্ষা শুরু হবে (নেগেটিভ মার্কিং: ০.২৫)।</p>
+          <div class="mt-grid">${cards}</div>
+        `;
+        activeQuestions = [];
+        renderQuestions();
+      } else if (sec === 'custom-exam') {
+        panel.innerHTML = `
+          <div class="panel-title"><span>নিজের মতো কাস্টম মডেল টেস্ট তৈরি করুন</span></div>
+          <div class="grid-controls">
+            <div class="field">
+              <label>বিষয় নির্বাচন করুন</label>
+              <select id="customCat">
+                <option value="all">সব বিষয় মিলিয়ে (মিক্স)</option>
+                <option value="bangladesh">শুধু বাংলাদেশ বিষয়াবলি</option>
+                <option value="international">শুধু আন্তর্জাতিক বিষয়াবলি</option>
+                <option value="sports">শুধু খেলাধুলা ও পুরস্কার</option>
+              </select>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              ${state.selectedTopics.length > 0 ? `
-                <button type="button" onclick="state.selectedTopics=[]; render();" class="px-3 py-1.5 rounded-full subtle-box text-xs font-bold">সব বাতিল</button>
-              ` : ''}
-              <button type="button" onclick="launchSelectedTopics()" ${state.selectedTopics.length === 0 ? 'disabled' : ''} class="btn-pill-primary px-4 py-2 text-xs font-bold disabled:opacity-45">
-                নির্বাচিত টপিক নিয়ে পরীক্ষা শুরু করুন →
-              </button>
+            <div class="field">
+              <label>প্রশ্নের সংখ্যা</label>
+              <input type="number" id="customCount" min="5" max="100" value="15" />
+            </div>
+            <div class="field">
+              <label>পরীক্ষার সময় (মিনিট)</label>
+              <input type="number" id="customTime" min="2" max="120" value="10" />
             </div>
           </div>
+          <button class="btn-primary" onclick="startCustomExam()">🚀 কাস্টম পরীক্ষা শুরু করুন</button>
+        `;
+        activeQuestions = [];
+        renderQuestions();
+      } else if (sec === 'history') {
+        const wrongList = QUESTIONS.filter(q => userState.wrongIds.includes(q.id));
+        const histHtml = userState.history.length
+          ? userState.history.map(h => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${h.title}</strong> (${h.date}) — স্কোর: <strong>${h.score}</strong> / ${h.total} (সঠিক: ${h.correct}, ভুল: ${h.wrong})</div>`).join('')
+          : '<p style="font-size:13px;color:var(--text-muted);">এখনো কোনো পরীক্ষার রেকর্ড নেই।</p>';
 
-          <div class="flex flex-col md:flex-row gap-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${[
-                { id: 'ALL', label: 'সব', slug: 'mix' },
-                { id: 'বাংলাদেশ', label: 'বাংলাদেশ', slug: 'bangladesh' },
-                { id: 'আন্তর্জাতিক', label: 'আন্তর্জাতিক', slug: 'international' },
-                { id: 'খেলাধুলা', label: 'খেলাধুলা', slug: 'sports' }
-              ].map(function (c) {
-                return '<button type="button" onclick="switchSection(\'' + c.slug + '\')" class="px-3 py-1 rounded-full text-xs font-bold transition ' + (state.topicCat === c.id ? 'bg-indigo-700 text-white' : 'subtle-box opacity-80 hover:opacity-100') + '">' + c.label + '</button>';
-              }).join('')}
-            </div>
-
-            <div class="relative flex-1">
-              <input
-                type="text"
-                value="${escapeHtml(state.topicQuery)}"
-                oninput="state.topicQuery = this.value; render();"
-                placeholder="টপিক খুঁজুন... (যেমন: নির্বাচন, বাজেট, হরমুজ, বিশ্বকাপ)"
-                class="w-full pl-3.5 pr-8 py-1.5 rounded-full subtle-box text-xs sm:text-sm focus:outline-none focus:border-teal-600"
-              />
-              ${state.topicQuery ? `
-                <button type="button" onclick="state.topicQuery=''; render();" class="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-400/25 flex items-center justify-center text-xs font-bold" aria-label="মুছুন">
-                  ×
-                </button>
-              ` : ''}
-            </div>
+        panel.innerHTML = `
+          <div class="panel-title">
+            <span>ভুল হওয়া প্রশ্ন (${wrongList.length}টি) ও পরীক্ষার ইতিহাস</span>
+            <button class="btn-outline" onclick="clearWrongBank()">🗑️ ভুল তালিকা মুছুন</button>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
-            ${topics.length === 0 ? `
-              <div class="col-span-full py-6 text-center text-sm opacity-70">কোনো টপিক পাওয়া যায়নি।</div>
-            ` : topics.map(function (t) {
-              const checked = state.selectedTopics.includes(t.topic);
-              const pagesText = Array.from(t.pages).sort(function (a, b) { return a - b; }).map(toBn).join(', ');
-              return `
-                <div onclick="toggleTopic('${escapeJsAttr(t.topic)}')" class="cursor-pointer p-3 rounded-xl border transition flex flex-col justify-between gap-1.5 select-none ${checked ? 'border-teal-600 bg-teal-600/10' : 'subtle-box hover:border-teal-500/50'}">
-                  <div class="flex items-start justify-between gap-2">
-                    <span class="text-[11px] font-bold text-teal-600">${escapeHtml(t.cat)}</span>
-                    <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px] font-bold ${checked ? 'bg-teal-600 border-teal-600 text-white' : 'border-slate-400 text-transparent'}">✓</span>
-                  </div>
-                  <h3 class="font-heading font-bold text-sm leading-snug">${escapeHtml(t.topic)}</h3>
-                  <div class="flex items-center justify-between text-[11px] opacity-75 pt-1.5 border-t border-slate-300/30">
-                    <span>প্রশ্ন: <strong>${toBn(t.count)}টি</strong></span>
-                    <span>পৃষ্ঠা: ${pagesText}</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPagesSection() {
-      const f = Math.min(state.pageFrom, state.pageTo);
-      const t = Math.max(state.pageFrom, state.pageTo);
-      const matchedCount = QUESTION_BANK.filter(function (q) { return q.page >= f && q.page <= t; }).length;
-      const pages = Array.from({ length: 33 }, function (_, i) { return i + 2; });
-
-      return `
-        <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
-          <div>
-            <h2 class="font-heading text-base sm:text-lg font-bold">কাস্টম পেজ রেঞ্জ (পৃষ্ঠা ২ থেকে ৩৪)</h2>
-            <p class="text-xs opacity-80 mt-0.5">শুরুর পৃষ্ঠা ও শেষের পৃষ্ঠা নির্ধারণ করে অথবা একক পৃষ্ঠায় ক্লিক করে পরীক্ষা দাও</p>
-          </div>
-
-          <div class="subtle-box rounded-xl p-4 space-y-3.5">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-              <div>
-                <label class="block text-xs font-bold mb-1">শুরুর পৃষ্ঠা (From: ২–৩৪)</label>
-                <input type="number" min="2" max="34" value="${state.pageFrom}" onchange="setPageBound('from', this.value)" class="w-full px-3.5 py-2 rounded-xl surface-card font-bold text-sm focus:outline-none focus:border-teal-600" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">শেষের পৃষ্ঠা (To: ২–৩৪)</label>
-                <input type="number" min="2" max="34" value="${state.pageTo}" onchange="setPageBound('to', this.value)" class="w-full px-3.5 py-2 rounded-xl surface-card font-bold text-sm focus:outline-none focus:border-teal-600" />
-              </div>
-              <button type="button" onclick="launchPageRange()" class="btn-pill-primary w-full py-2.5 px-4 font-bold text-xs">
-                পৃষ্ঠা ${toBn(f)}–${toBn(t)} পরীক্ষা (${toBn(matchedCount)}টি) →
-              </button>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5">
-              ${[
-                { f: 2, t: 5, label: 'পৃষ্ঠা ২–৫' },
-                { f: 2, t: 10, label: 'পৃষ্ঠা ২–১০' },
-                { f: 4, t: 6, label: 'পৃষ্ঠা ৪–৬' },
-                { f: 11, t: 15, label: 'পৃষ্ঠা ১১–১৫' },
-                { f: 16, t: 22, label: 'পৃষ্ঠা ১৬–২২' },
-                { f: 23, t: 30, label: 'পৃষ্ঠা ২৩–৩০' },
-                { f: 31, t: 34, label: 'পৃষ্ঠা ৩১–৩৪ (খেলাধুলা)' }
-              ].map(function (p) {
-                return '<button type="button" onclick="state.pageFrom=' + p.f + '; state.pageTo=' + p.t + '; render();" class="px-3 py-1 rounded-full text-xs font-bold transition ' + (f === p.f && t === p.t ? 'bg-indigo-700 text-white' : 'surface-card hover:border-teal-600') + '">' + p.label + '</button>';
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 gap-2">
-            ${pages.map(function (pNum) {
-              const cnt = QUESTION_BANK.filter(function (q) { return q.page === pNum; }).length;
-              const inRange = pNum >= f && pNum <= t;
-              return `
-                <button type="button" onclick="launchSinglePage(${pNum})" class="p-2 rounded-xl border text-center transition ${inRange ? 'border-teal-600 bg-teal-600/10' : 'subtle-box hover:border-teal-600'}">
-                  <div class="font-heading font-bold text-xs">পৃষ্ঠা ${toBn(pNum)}</div>
-                  <div class="text-[10px] opacity-75">${toBn(cnt)}টি প্রশ্ন</div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderModelsSection() {
-      return `
-        <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 class="font-heading text-base sm:text-lg font-bold">পূর্ণাঙ্গ মডেল টেস্ট (০১ থেকে ১৫)</h2>
-              <p class="text-xs opacity-80 mt-0.5">মডেল টেস্ট ০১–১০ এবং ১১–১৫ (সাম্প্রতিক ২০০ MCQ মিক্স) • প্রতি সেটে ৩০টি প্রশ্ন</p>
-            </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-teal-600/15 text-teal-600 self-start">মোট ১৫টি সেট (৪৫০ প্রশ্ন)</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            ${Array.from({ length: 15 }, function (_, i) { return i + 1; }).map(function (mt) {
-              const saved = state.mtScores['MT_' + mt];
-              const label = 'মডেল টেস্ট ' + toBn(String(mt).padStart(2, '0'));
-              const isNew = mt >= 11;
-              return `
-                <div class="subtle-box rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <div class="flex items-center justify-between text-[11px] mb-0.5 gap-1">
-                      <span class="font-bold text-indigo-600">MODEL TEST ${toBn(String(mt).padStart(2, '0'))}</span>
-                      <div class="flex items-center gap-1">
-                        ${isNew ? '<span class="bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">নতুন ২০০ MCQ</span>' : ''}
-                        ${saved ? '<span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">✓ ' + saved.score + '/' + toBn(saved.total) + '</span>' : ''}
-                      </div>
-                    </div>
-                    <h3 class="font-heading font-bold text-sm sm:text-base">${label}</h3>
-                    <p class="text-[11px] opacity-75">মোট প্রশ্ন: ৩০টি MCQ</p>
-                  </div>
-                  <button type="button" onclick="launchModelTest(${mt})" class="btn-pill-primary w-full py-2 px-3.5 text-xs font-bold">
-                    ${saved ? 'পুনরায় পরীক্ষা দিন →' : 'পরীক্ষা শুরু করুন →'}
-                  </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderReviewSection() {
-      const allWrong = QUESTION_BANK.filter(function (q) { return state.wrongIds.includes(q.id); });
-      const filteredWrong = getFilteredWrongList();
-
-      const topicCounts = {};
-      allWrong.forEach(function (q) {
-        topicCounts[q.topic] = (topicCounts[q.topic] || 0) + 1;
-      });
-      const weakTopics = Object.entries(topicCounts).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
-
-      return `
-        <div class="space-y-4">
-          <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-300/30">
-              <div>
-                <h2 class="font-heading text-base sm:text-lg font-bold text-rose-600">সঞ্চিত ভুল প্রশ্নের ব্যাংক (${toBn(allWrong.length)}টি)</h2>
-                <p class="text-xs opacity-80 mt-0.5">রিভিশন পরীক্ষায় সঠিক হলে প্রশ্নটি স্বয়ংক্রিয়ভাবে ভুল তালিকা থেকে মুছে যাবে</p>
-              </div>
-              <button type="button" onclick="copyWrongNotes()" class="px-3.5 py-1.5 rounded-full subtle-box hover:border-teal-600 text-xs font-bold shrink-0">
-                📋 স্টাডি নোট কপি করুন
-              </button>
-            </div>
-
-            ${allWrong.length === 0 ? `
-              <div class="subtle-box rounded-xl p-5 text-center text-xs sm:text-sm opacity-80">
-                বর্তমানে কোনো সঞ্চিত ভুল প্রশ্ন নেই। যেকোনো পরীক্ষা দিলে ভুল উত্তরগুলো এখানে জমা হবে।
-              </div>
-            ` : `
-              <div class="flex flex-wrap gap-1.5">
-                ${[
-                  { id: 'ALL', label: 'সব ভুল প্রশ্ন (' + toBn(allWrong.length) + ')' },
-                  { id: 'বাংলাদেশ', label: 'বাংলাদেশ' },
-                  { id: 'আন্তর্জাতিক', label: 'আন্তর্জাতিক' },
-                  { id: 'খেলাধুলা', label: 'খেলাধুলা' },
-                  { id: 'MODEL_TEST', label: 'মডেল টেস্ট' }
-                ].map(function (f) {
-                  return '<button type="button" onclick="state.wrongFilter=\'' + f.id + '\'; render();" class="px-3 py-1 rounded-full text-xs font-bold transition ' + (state.wrongFilter === f.id ? 'bg-rose-600 text-white' : 'subtle-box opacity-80') + '">' + f.label + '</button>';
-                }).join('')}
-              </div>
-
-              <button type="button" onclick="startExamSession(getFilteredWrongList(), 'ভুল প্রশ্নের রিভিশন পরীক্ষা')" ${filteredWrong.length === 0 ? 'disabled' : ''} class="btn-pill-primary px-5 py-2.5 text-xs font-bold disabled:opacity-45">
-                ভুল প্রশ্ন অনুশীলন শুরু করুন (${toBn(filteredWrong.length)}টি) →
-              </button>
-
-              ${weakTopics.length > 0 ? `
-                <div class="subtle-box rounded-xl p-3.5 space-y-2">
-                  <div class="text-xs font-bold text-amber-600">দুর্বল টপিক র‍্যাডার</div>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${weakTopics.map(function (pair) {
-                      return '<span class="surface-card px-3 py-1 rounded-full text-xs font-semibold">' + escapeHtml(pair[0]) + ' <strong class="text-rose-600">(' + toBn(pair[1]) + 'টি)</strong></span>';
-                    }).join('')}
-                  </div>
-                </div>
-              ` : ''}
-            `}
-          </div>
-
-          <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-3.5">
-            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-300/30">
-              <h2 class="font-heading text-base sm:text-lg font-bold">আমার পরীক্ষার ইতিহাস (${toBn(state.examLogs.length)})</h2>
-              ${state.examLogs.length > 0 || allWrong.length > 0 ? `
-                <button type="button" onclick="resetAllHistory()" class="px-3 py-1 rounded-full subtle-box hover:text-rose-600 text-xs font-bold">সব রিসেট</button>
-              ` : ''}
-            </div>
-
-            ${state.examLogs.length === 0 ? `
-              <p class="text-xs opacity-75 text-center py-4">এখনো কোনো পরীক্ষা সম্পন্ন হয়নি।</p>
-            ` : `
-              <div class="space-y-2">
-                ${state.examLogs.map(function (log) {
-                  return `
-                    <div class="subtle-box rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div>
-                        <div class="font-heading font-bold text-sm">${escapeHtml(log.title)}</div>
-                        <div class="text-[11px] opacity-75">${escapeHtml(log.date)} • ${escapeHtml(log.mode)} • সময়: ${escapeHtml(log.duration)}</div>
-                      </div>
-                      <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-600">সঠিক: ${toBn(log.correct)}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-rose-600/15 text-rose-600">ভুল: ${toBn(log.wrong)}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-600/15 text-indigo-600">স্কোর: ${log.score}/${toBn(log.total)} (${toBn(log.accuracy)}%)</span>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderExamView() {
-      const total = state.activeQuestions.length;
-      const answeredCount = Object.keys(state.answers).length;
-      const progressPct = Math.round((answeredCount / total) * 100);
-      const totalPages = Math.max(1, Math.ceil(total / QUESTIONS_PER_PAGE));
-      const pageIdx = Math.min(state.currentPageIdx, totalPages - 1);
-      state.currentPageIdx = pageIdx;
-
-      const startIdx = pageIdx * QUESTIONS_PER_PAGE;
-      const endIdx = Math.min(total, startIdx + QUESTIONS_PER_PAGE);
-      const slice = state.activeQuestions.slice(startIdx, endIdx);
-      const isInstant = state.examMode === 'instant';
-
-      return `
-        <div class="pb-20 sm:pb-6 space-y-2.5">
-          <!-- Top Progress & Controls -->
-          <div class="surface-card rounded-2xl px-3.5 py-2.5 sticky top-14 z-30 backdrop-blur-md">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-heading font-bold text-xs sm:text-sm truncate max-w-[170px] sm:max-w-md">${escapeHtml(state.examTitle)}</span>
-                  ${totalPages > 1 ? `
-                    <span class="text-[10px] font-bold bg-indigo-600/15 text-indigo-600 px-2 py-0.5 rounded-full">
-                      পেজ ${toBn(pageIdx + 1)}/${toBn(totalPages)}
-                    </span>
-                  ` : ''}
-                </div>
-                <div class="text-[11px] opacity-80">
-                  উত্তর: <strong>${toBn(answeredCount)}/${toBn(total)}</strong> • বাকি: <strong>${toBn(total - answeredCount)}</strong>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1.5">
-                ${!isInstant ? `
-                  <button type="button" onclick="pauseExam()" class="px-2.5 py-1 rounded-full subtle-box text-[11px] font-bold hover:border-amber-500">
-                    ⏸ Pause
-                  </button>
-                  <span id="live-timer-clock" class="font-mono font-bold text-xs px-2.5 py-1 rounded-full subtle-box">
-                    ${formatClock(state.secondsLeft)}
-                  </span>
-                ` : `
-                  <span class="text-[11px] font-bold bg-indigo-600/15 text-indigo-600 px-2.5 py-1 rounded-full">⚡ প্র্যাকটিস</span>
-                `}
-
-                <button type="button" onclick="openJumpMap()" class="px-2.5 py-1 rounded-full subtle-box text-[11px] font-bold hover:border-teal-600">
-                  ম্যাপ
-                </button>
-
-                <button type="button" onclick="toggleFullscreen()" class="px-2.5 py-1 rounded-full subtle-box text-[11px] font-bold hover:border-teal-600" title="ফুলস্ক্রিন টগল">
-                  ⛶
-                </button>
-
-                <button type="button" onclick="promptSubmitExam()" class="btn-pill-primary px-3.5 py-1 text-xs font-bold">
-                  জমা দিন ✓
-                </button>
-              </div>
-            </div>
-
-            <div class="w-full h-1 rounded-full subtle-box overflow-hidden mt-2">
-              <div class="h-full bg-teal-600 transition-all duration-300" style="width: ${progressPct}%"></div>
-            </div>
-          </div>
-
-          <!-- Compact Questions List -->
-          <div class="space-y-2.5">
-            ${slice.map(function (q, offset) {
-              const qIdx = startIdx + offset;
-              const chosen = state.answers[qIdx];
-              const bookmarked = !!state.bookmarks[qIdx];
-              const revealed = isInstant && chosen !== undefined;
-
-              return `
-                <article id="q-box-${qIdx}" onclick="state.focusedQuestionIdx=${qIdx}" class="q-card-compact">
-                  <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="text-[11px] font-bold bg-teal-700 text-white px-2.5 py-0.5 rounded-full">
-                        প্রশ্ন ${toBn(qIdx + 1)}/${toBn(total)}
-                      </span>
-                      <span class="text-[10px] font-semibold subtle-box px-2 py-0.5 rounded-full">
-                        ${escapeHtml(q.cat)} • পৃষ্ঠা ${toBn(q.page)}${q.mt ? ' • MT-' + toBn(String(q.mt).padStart(2, '0')) : ''}
-                      </span>
-                    </div>
-
-                    <button type="button" onclick="event.stopPropagation(); toggleBookmark(${qIdx});" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border transition ${bookmarked ? 'bg-amber-500 text-white border-amber-500' : 'subtle-box opacity-80 hover:opacity-100'}">
-                      ${bookmarked ? '★ বুকমার্ক' : '☆ বুকমার্ক'}
-                    </button>
-                  </div>
-
-                  <h2 class="q-text font-heading font-bold mb-2.5">${escapeHtml(q.q)}</h2>
-
-                  <!-- 4 Options with Bengali Badges (ক, খ, গ, ঘ) -->
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
-                    ${q.opts.map(function (optText, oIdx) {
-                      const isChosen = chosen === oIdx;
-                      const isRight = oIdx === q.ans;
-                      let optStyle = '';
-                      let badgeStyle = 'surface-card';
-                      let tagHtml = '';
-
-                      if (revealed) {
-                        if (isRight) {
-                          optStyle = '!border-emerald-600 !bg-emerald-600/15 font-semibold';
-                          badgeStyle = 'bg-emerald-600 text-white';
-                          tagHtml = '<span class="text-[10px] font-bold text-emerald-600 ml-auto shrink-0">✓ সঠিক</span>';
-                        } else if (isChosen) {
-                          optStyle = '!border-rose-600 !bg-rose-600/15 font-semibold';
-                          badgeStyle = 'bg-rose-600 text-white';
-                          tagHtml = '<span class="text-[10px] font-bold text-rose-600 ml-auto shrink-0">✕ ভুল</span>';
-                        }
-                      } else if (isChosen) {
-                        optStyle = '!border-teal-600 !bg-teal-600/15 font-semibold';
-                        badgeStyle = 'bg-teal-700 text-white';
-                      }
-
-                      return `
-                        <button
-                          type="button"
-                          onclick="event.stopPropagation(); chooseOption(${qIdx}, ${oIdx});"
-                          class="mcq-option w-full text-left flex items-center gap-2.5 ${optStyle}"
-                        >
-                          <span class="notranslate w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 border border-slate-300/40 ${badgeStyle}">
-                            ${BN_OPTIONS[oIdx]}
-                          </span>
-                          <span class="opt-text">${escapeHtml(optText)}</span>
-                          ${tagHtml}
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-
-                  ${revealed ? `
-                    <div class="mt-2.5 subtle-box rounded-xl px-3 py-2 border-indigo-500/30 animate-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div>
-                        <span class="text-[11px] font-bold text-indigo-600">ব্যাখ্যা (পৃষ্ঠা ${toBn(q.page)}): </span>
-                        <span class="exp-text">${escapeHtml(q.exp)}</span>
-                      </div>
-                      <button type="button" onclick="event.stopPropagation(); showQuickFact(${q.page}, '${escapeJsAttr(q.topic)}');" class="px-3 py-1 rounded-full surface-card hover:border-indigo-600 text-[11px] font-bold shrink-0 self-start sm:self-center">
-                        📖 মূল তথ্য
-                      </button>
-                    </div>
-                  ` : ''}
-                </article>
-              `;
-            }).join('')}
-          </div>
-
-          <!-- Bottom Pagination Bar -->
-          <div class="fixed bottom-0 inset-x-0 z-30 surface-card border-x-0 border-b-0 sm:static sm:rounded-2xl sm:border px-3 py-2.5">
-            <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onclick="changeExamPage(${pageIdx - 1})"
-                ${pageIdx === 0 ? 'disabled' : ''}
-                class="px-3.5 py-2 rounded-full subtle-box font-bold text-xs disabled:opacity-40"
-              >
-                ← আগের পেজ
-              </button>
-
-              <button type="button" onclick="openJumpMap()" class="px-3 py-1.5 rounded-full subtle-box text-xs font-bold">
-                পেজ ${toBn(pageIdx + 1)}/${toBn(totalPages)}
-              </button>
-
-              ${pageIdx < totalPages - 1 ? `
-                <button type="button" onclick="changeExamPage(${pageIdx + 1})" class="btn-pill-primary px-4 py-2 font-bold text-xs">
-                  পরের পেজ →
-                </button>
-              ` : `
-                <button type="button" onclick="promptSubmitExam()" class="btn-pill-primary px-5 py-2 font-bold text-xs">
-                  উত্তরপত্র জমা দিন ✓
-                </button>
-              `}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderResultView() {
-      const r = computeMetrics();
-      const filteredItems = r.items.filter(function (item) {
-        if (state.resultFilter === 'all') return true;
-        return item.status === state.resultFilter;
-      });
-
-      return `
-        <div class="space-y-4">
-          ${state.autoSubmitReason ? `
-            <div class="surface-card rounded-2xl p-4 border-2 border-rose-500 bg-rose-500/10 flex items-center gap-3">
-              <span class="text-xl shrink-0">⚠️</span>
-              <p class="text-xs sm:text-sm font-bold text-rose-600">${escapeHtml(state.autoSubmitReason)}</p>
-            </div>
-          ` : ''}
-
-          <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-300/30">
-              <div>
-                <span class="text-xs font-bold text-teal-600 uppercase">ফলাফল ও বিশ্লেষণ</span>
-                <h1 class="font-heading text-lg sm:text-xl font-bold mt-0.5">${escapeHtml(state.examTitle)}</h1>
-                <p class="text-xs opacity-75 mt-0.5">ব্যবহৃত সময়: ${r.timeTaken} • সঠিকতার হার: ${toBn(r.accuracy)}%</p>
-              </div>
-              <button type="button" onclick="goHome('mix')" class="btn-pill-primary px-5 py-2 text-xs font-bold self-start sm:self-auto">
-                নতুন পরীক্ষা দিন →
-              </button>
-            </div>
-
-            <!-- 4 Metric Summary Cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="subtle-box rounded-xl p-3.5 text-center border-indigo-500/30">
-                <div class="text-xs font-semibold opacity-75">মোট স্কোর</div>
-                <div class="font-heading text-xl font-bold text-indigo-600 mt-0.5">${r.scoreFormatted} / ${toBn(r.total)}</div>
-              </div>
-              <div class="subtle-box rounded-xl p-3.5 text-center border-emerald-500/30">
-                <div class="text-xs font-semibold opacity-75">সঠিক উত্তর</div>
-                <div class="font-heading text-xl font-bold text-emerald-600 mt-0.5">${toBn(r.correct)}টি</div>
-              </div>
-              <div class="subtle-box rounded-xl p-3.5 text-center border-rose-500/30">
-                <div class="text-xs font-semibold opacity-75">ভুল উত্তর</div>
-                <div class="font-heading text-xl font-bold text-rose-600 mt-0.5">${toBn(r.wrong)}টি</div>
-              </div>
-              <div class="subtle-box rounded-xl p-3.5 text-center border-amber-500/30">
-                <div class="text-xs font-semibold opacity-75">অনুত্তরিত</div>
-                <div class="font-heading text-xl font-bold text-amber-600 mt-0.5">${toBn(r.unanswered)}টি</div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              ${r.wrong > 0 ? `
-                <button type="button" onclick="startExamSession(computeMetrics().items.filter(function(i){return i.status==='wrong';}).map(function(i){return i.q;}), 'ভুল প্রশ্ন অনুশীলন')" class="px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold shadow-xs">
-                  ✕ শুধু ভুল প্রশ্ন নিয়ে আবার পরীক্ষা দিন (${toBn(r.wrong)}টি)
-                </button>
-              ` : ''}
-              ${r.unanswered > 0 ? `
-                <button type="button" onclick="startExamSession(computeMetrics().items.filter(function(i){return i.status==='unanswered';}).map(function(i){return i.q;}), 'অনুত্তরিত প্রশ্ন অনুশীলন')" class="px-4 py-1.5 rounded-full bg-amber-500 text-white text-xs font-bold shadow-xs">
-                  • শুধু অনুত্তরিত প্রশ্ন নিয়ে পরীক্ষা দিন (${toBn(r.unanswered)}টি)
-                </button>
-              ` : ''}
-              <button type="button" onclick="goHome('review')" class="px-4 py-1.5 rounded-full subtle-box text-xs font-bold hover:border-teal-600">
-                ভুল প্রশ্ন ব্যাংক (${toBn(state.wrongIds.length)})
-              </button>
-            </div>
-          </div>
-
-          <!-- Filter Tabs -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <h2 class="font-heading text-base sm:text-lg font-bold">ব্যাখ্যাসহ উত্তরপত্র পর্যালোচনা</h2>
-            <div class="flex flex-wrap gap-1 subtle-box p-1 rounded-full">
-              ${[
-                { id: 'all', label: 'সব (' + toBn(r.total) + ')' },
-                { id: 'wrong', label: 'ভুল (' + toBn(r.wrong) + ')' },
-                { id: 'correct', label: 'সঠিক (' + toBn(r.correct) + ')' },
-                { id: 'unanswered', label: 'অনুত্তরিত (' + toBn(r.unanswered) + ')' }
-              ].map(function (f) {
-                return '<button type="button" onclick="state.resultFilter=\'' + f.id + '\'; render();" class="px-3 py-1 rounded-full text-xs font-bold transition ' + (state.resultFilter === f.id ? 'bg-teal-700 text-white' : 'opacity-80 hover:opacity-100') + '">' + f.label + '</button>';
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="space-y-2.5">
-            ${filteredItems.map(function (item) {
-              const q = item.q;
-              const idx = item.idx;
-              const chosen = item.chosen;
-              const status = item.status;
-
-              const badgeMap = {
-                correct: { label: '✓ সঠিক', cls: 'bg-emerald-600/15 text-emerald-600' },
-                wrong: { label: '✕ ভুল', cls: 'bg-rose-600/15 text-rose-600' },
-                unanswered: { label: '• অনুত্তরিত', cls: 'bg-amber-500/15 text-amber-600' }
-              };
-              const bInfo = badgeMap[status];
-
-              return `
-                <article class="q-card-compact space-y-2.5">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-[11px] font-bold subtle-box px-2.5 py-0.5 rounded-full">প্রশ্ন ${toBn(idx + 1)}</span>
-                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${bInfo.cls}">${bInfo.label}</span>
-                    </div>
-                    <button type="button" onclick="showQuickFact(${q.page}, '${escapeJsAttr(q.topic)}');" class="text-[11px] font-bold text-indigo-600 hover:underline">
-                      📖 পৃষ্ঠা ${toBn(q.page)} (Quick Fact)
-                    </button>
-                  </div>
-
-                  <h3 class="q-text font-heading font-bold">${escapeHtml(q.q)}</h3>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    ${q.opts.map(function (optText, oIdx) {
-                      const isRight = oIdx === q.ans;
-                      const isUserWrong = status === 'wrong' && oIdx === chosen;
-                      let boxCls = 'subtle-box';
-                      let badgeCls = 'surface-card';
-                      let note = '';
-
-                      if (isRight) {
-                        boxCls = 'border border-emerald-600 bg-emerald-600/15 font-semibold';
-                        badgeCls = 'bg-emerald-600 text-white';
-                        note = '<span class="text-[10px] font-bold text-emerald-600 ml-auto shrink-0">সঠিক উত্তর</span>';
-                      } else if (isUserWrong) {
-                        boxCls = 'border border-rose-600 bg-rose-600/15 font-semibold';
-                        badgeCls = 'bg-rose-600 text-white';
-                        note = '<span class="text-[10px] font-bold text-rose-600 ml-auto shrink-0">তোমার উত্তর</span>';
-                      }
-
-                      return `
-                        <div class="px-2.5 py-2 rounded-xl flex items-center gap-2.5 ${boxCls}">
-                          <span class="notranslate w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${badgeCls}">
-                            ${BN_OPTIONS[oIdx]}
-                          </span>
-                          <span class="opt-text">${escapeHtml(optText)}</span>
-                          ${note}
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-
-                  <div class="subtle-box rounded-xl px-3 py-2 border-indigo-500/30">
-                    <span class="text-[11px] font-bold text-indigo-600">ব্যাখ্যা: </span>
-                    <span class="exp-text">${escapeHtml(q.exp)}</span>
-                  </div>
-                </article>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    /* ==========================================================================
-       11. BENGALI KEYBOARD SHORTCUTS (ক, খ, গ, ঘ) & BOOTSTRAP
-       ========================================================================== */
-    document.addEventListener('keydown', function (e) {
-      if (state.view !== 'exam' || state.isPaused) return;
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-
-      const idx = BN_OPTIONS.indexOf(e.key);
-      if (idx !== -1) {
-        chooseOption(state.focusedQuestionIdx, idx);
-      } else if (e.key === 'ArrowRight') {
-        changeExamPage(state.currentPageIdx + 1);
-      } else if (e.key === 'ArrowLeft') {
-        changeExamPage(state.currentPageIdx - 1);
+          <div style="margin-bottom:12px;">${histHtml}</div>
+        `;
+        loadQuestionSet(wrongList, false);
       }
-    });
-
-    function bootstrapApp() {
-      loadPersistedData();
-      restoreSectionFromUrl();
-      render();
-      injectGoogleTranslateScript();
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootstrapApp);
-    } else {
-      bootstrapApp();
+    function startQuickCategoryExam(cat, title) {
+      const pool = QUESTIONS.filter(q => q.cat === cat);
+      loadQuestionSet(pool, true, Math.max(5, Math.ceil(pool.length * 0.7)), `${title} মডেল টেস্ট`);
     }
+
+    function startModelTest(num) {
+      // Build a balanced 30-question set (rotating & mixing verified bank so every test feels fresh)
+      let pool = [];
+      while (pool.length < 30) {
+        pool = pool.concat(shuffle(QUESTIONS));
+      }
+      const set30 = pool.slice(0, 30);
+      loadQuestionSet(set30, true, 20, `মডেল টেস্ট ${String(num).padStart(2, '0')}`);
+    }
+
+    function startCustomExam() {
+      const cat = document.getElementById('customCat').value;
+      const count = Math.max(1, parseInt(document.getElementById('customCount').value, 10) || 15);
+      const mins = Math.max(1, parseInt(document.getElementById('customTime').value, 10) || 10);
+
+      let base = cat === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.cat === cat);
+      let pool = [];
+      while (pool.length < count && base.length > 0) {
+        pool = pool.concat(shuffle(base));
+      }
+      const finalSet = pool.slice(0, count);
+      const label = cat === 'all' ? 'কাস্টম মিক্স টেস্ট' : `কাস্টম টেস্ট (${cat})`;
+      loadQuestionSet(finalSet, true, mins, label);
+    }
+
+    function clearWrongBank() {
+      userState.wrongIds = [];
+      saveState();
+      switchSection('history', false);
+    }
+
+    // One-Click EN / বাংলা Auto-Translate
+    let isEnglish = false;
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'bn',
+        includedLanguages: 'en,bn',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    function toggleLanguage() {
+      isEnglish = !isEnglish;
+      const btn = document.getElementById('langToggle');
+      btn.textContent = isEnglish ? 'বাংলা' : 'EN';
+      btn.classList.toggle('active', isEnglish);
+
+      const targetLang = isEnglish ? 'en' : 'bn';
+      document.cookie = `googtrans=/bn/${targetLang}; path=/`;
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = targetLang;
+        combo.dispatchEvent(new Event('change'));
+      } else if (!isEnglish) {
+        location.reload();
+      }
+    }
+
+    // Initialize App on Load
+    (function init() {
+      const savedTheme = localStorage.getItem('gk_theme_v1');
+      const foundIdx = THEMES.findIndex(t => t.id === savedTheme);
+      applyTheme(foundIdx >= 0 ? foundIdx : 0);
+
+      const params = new URLSearchParams(window.location.search);
+      const initialSec = params.get('section') || 'mix';
+      const validSecs = ['mix', 'bangladesh', 'international', 'sports', 'model-test', 'custom-exam', 'history'];
+      switchSection(validSecs.includes(initialSec) ? initialSec : 'mix', false);
+    })();
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
-</html>
+  </html>
