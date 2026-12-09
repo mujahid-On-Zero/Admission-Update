@@ -159,6 +159,10 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .h-nav-link:hover { background: #ffffff; color: #1e3a8a; }
     .h-nav-link.gk-highlight {
@@ -317,7 +321,6 @@
     .badge-closed { background: var(--danger-bg); color: var(--danger-text); }
     .badge-2nd { background: var(--card-sub); color: var(--muted); border: 1px solid var(--border); }
 
-    /* Live Pulse Animation */
     .live-pulse {
       width: 8px;
       height: 8px;
@@ -550,12 +553,8 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .promo-fancy-btn:hover {
-      transform: translateY(-1px);
-    }
-    .promo-fancy-btn:active {
-      transform: scale(0.99);
-    }
+    .promo-fancy-btn:hover { transform: translateY(-1px); }
+    .promo-fancy-btn:active { transform: scale(0.99); }
 
     .promo-fancy-btn::after {
       content: "";
@@ -638,34 +637,15 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
       transition: transform 0.15s ease;
     }
-    .promo-fancy-btn:hover .promo-btn-cta {
-      transform: scale(1.03);
-    }
+    .promo-fancy-btn:hover .promo-btn-cta { transform: scale(1.03); }
 
     @media (max-width: 600px) {
-      .promo-showcase-block {
-        padding: 7px;
-        gap: 6px;
-      }
-      .promo-fancy-btn {
-        padding: 7px 10px;
-        gap: 8px;
-      }
-      .promo-btn-icon {
-        width: 28px;
-        height: 28px;
-        font-size: 0.92rem;
-      }
-      .promo-btn-sub {
-        font-size: 0.69rem;
-      }
-      .promo-btn-title {
-        font-size: 0.81rem;
-      }
-      .promo-btn-cta {
-        font-size: 0.7rem;
-        padding: 4px 9px;
-      }
+      .promo-showcase-block { padding: 7px; gap: 6px; }
+      .promo-fancy-btn { padding: 7px 10px; gap: 8px; }
+      .promo-btn-icon { width: 28px; height: 28px; font-size: 0.92rem; }
+      .promo-btn-sub { font-size: 0.69rem; }
+      .promo-btn-title { font-size: 0.81rem; }
+      .promo-btn-cta { font-size: 0.7rem; padding: 4px 9px; }
     }
 
     /* Roadmap 3 Tabs */
@@ -686,7 +666,6 @@
 
     .roadmap-list { display: flex; flex-direction: column; gap: 8px; }
 
-    /* Vertical Stepper Timeline for Application Timeline */
     .v-timeline {
       position: relative;
       padding-left: 22px;
@@ -712,10 +691,7 @@
       padding: 11px 14px;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .v-timeline-item:hover {
-      border-color: var(--primary);
-      transform: translateX(2px);
-    }
+    .v-timeline-item:hover { border-color: var(--primary); transform: translateX(2px); }
     .v-timeline-dot {
       position: absolute;
       left: -20px;
@@ -761,9 +737,7 @@
       align-items: center;
       gap: 4px;
     }
-    .v-tl-uni-link:hover {
-      text-decoration: underline;
-    }
+    .v-tl-uni-link:hover { text-decoration: underline; }
     .v-tl-bottom {
       display: flex;
       justify-content: space-between;
@@ -789,11 +763,8 @@
       padding: 3px 9px;
       border-radius: 7px;
     }
-    .v-tl-portal-link:hover {
-      opacity: 0.88;
-    }
+    .v-tl-portal-link:hover { opacity: 0.88; }
 
-    /* Exam Timeline Cards */
     .exam-row-compact {
       background: var(--card-sub);
       border: 1px solid var(--border);
@@ -806,19 +777,9 @@
       gap: 10px;
     }
     .exam-row-left { min-width: 0; }
-    .exam-uni-unit {
-      font-size: 0.89rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-    }
+    .exam-uni-unit { font-size: 0.89rem; font-weight: 700; color: var(--text); line-height: 1.35; }
     .exam-uni-tag { color: var(--primary); }
-    .exam-center-sub {
-      font-size: 0.77rem;
-      color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.35;
-    }
+    .exam-center-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
     .exam-date-pill {
       background: var(--primary-soft);
       color: var(--primary);
@@ -831,20 +792,10 @@
     }
 
     @media (max-width: 600px) {
-      .exam-row-compact {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        padding: 10px 11px;
-      }
-      .exam-date-pill {
-        white-space: normal;
-        font-size: 0.76rem;
-        padding: 3px 9px;
-      }
+      .exam-row-compact { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 11px; }
+      .exam-date-pill { white-space: normal; font-size: 0.76rem; padding: 3px 9px; }
     }
 
-    /* Enhanced Same-Day Clash Cards */
     .clash-card {
       background: var(--card-sub);
       border: 1px solid rgba(220, 38, 38, 0.35);
@@ -868,22 +819,9 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
-    .clash-date-text {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--danger-text);
-    }
-    .clash-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .clash-desc {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .clash-date-text { font-size: 0.8rem; font-weight: 700; color: var(--danger-text); }
+    .clash-title { font-size: 0.96rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .clash-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
 
     /* Calculator */
     .group-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -958,6 +896,102 @@
     .inline-feedback.error { display: block; background: var(--danger-bg); color: var(--danger-text); }
     .inline-feedback.success { display: block; background: var(--success-bg); color: var(--success-text); }
 
+    /* Embedded GK Practice Styles */
+    .gk-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .gk-mode-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .gk-mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .gk-mode-btn.active { color: #0f172a; }
+
+    .gk-exam-sticky {
+      position: sticky;
+      top: 112px;
+      z-index: 85;
+      background: var(--card);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .gk-q-card {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .gk-opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    @media (min-width: 600px) { .gk-opt-grid { grid-template-columns: 1fr 1fr; } }
+    .gk-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .gk-opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .gk-opt-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .gk-opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .gk-opt-btn.selected .gk-opt-badge { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .gk-opt-btn.correct { border-color: #16a34a; background: var(--success-bg); color: var(--success-text); }
+    .gk-opt-btn.correct .gk-opt-badge { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+    .gk-opt-btn.wrong { border-color: #dc2626; background: var(--danger-bg); color: var(--danger-text); }
+    .gk-opt-btn.wrong .gk-opt-badge { background: #dc2626; color: #ffffff; border-color: #dc2626; }
+
     /* Details Page View & Update Log View */
     .hidden { display: none !important; }
     .top-nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -976,7 +1010,6 @@
       cursor: pointer;
     }
 
-    /* Pinned (Sticky) Side Horizontal Scrolling Unit Tabs on Details Page */
     .unit-tabs-sticky {
       position: sticky;
       top: 114px;
@@ -1012,7 +1045,6 @@
     .unit-tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     [data-theme="dark"] .unit-tab-btn.active { color: #0f172a; }
 
-    /* Horizontal Scrolling Filter Bar on Updates Page */
     .update-filter-scroll {
       display: flex;
       flex-wrap: nowrap;
@@ -1063,7 +1095,6 @@
     .detail-header h2 { font-size: 1.32rem; font-weight: 700; color: var(--primary); }
     .detail-header > div > span { display: block; font-size: 0.92rem; color: var(--muted); }
 
-    /* Exam Status Banner Strip in Details Page */
     .exam-status-strip {
       background: var(--primary-soft);
       border: 1px solid rgba(30, 64, 175, 0.2);
@@ -1077,10 +1108,7 @@
       gap: 8px;
       font-size: 0.85rem;
     }
-    .exam-status-date {
-      font-weight: 700;
-      color: var(--primary);
-    }
+    .exam-status-date { font-weight: 700; color: var(--primary); }
     .exam-status-badge {
       background: var(--card);
       color: var(--accent);
@@ -1091,14 +1119,12 @@
       border-radius: 999px;
     }
 
-    /* Quick Stats + Exam Center */
     .quick-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 560px) { .quick-stats { grid-template-columns: repeat(4, 1fr); } }
     .stat-pill { background: var(--primary-soft); border-radius: 10px; padding: 10px 8px; text-align: center; }
     .stat-pill .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; display: block; }
     .stat-pill .stat-value { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-top: 2px; display: block; line-height: 1.3; }
 
-    /* Application Fee & Mandatory Subject Strip */
     .fee-subject-strip {
       display: grid;
       grid-template-columns: 1fr;
@@ -1123,12 +1149,7 @@
     .info-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .info-box h3 { font-size: 0.98rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 
-    /* Seat Cards with Ratio Progress Bar */
-    .data-item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .data-item-list { display: flex; flex-direction: column; gap: 8px; }
     .seat-progress-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1142,18 +1163,8 @@
       gap: 10px;
       font-size: 0.88rem;
     }
-    .seat-card-top .item-label {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.84rem;
-      flex-shrink: 0;
-    }
-    .seat-card-top .item-val {
-      text-align: right;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-    }
+    .seat-card-top .item-label { color: var(--muted); font-weight: 700; font-size: 0.84rem; flex-shrink: 0; }
+    .seat-card-top .item-val { text-align: right; font-weight: 600; color: var(--text); line-height: 1.35; }
     .seat-bar-track {
       width: 100%;
       height: 5px;
@@ -1162,21 +1173,12 @@
       margin-top: 6px;
       overflow: hidden;
     }
-    .seat-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
+    .seat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
     .seat-bar-hum { background: var(--primary); }
     .seat-bar-sci { background: var(--accent); }
     .seat-bar-com { background: #d97706; }
 
-    /* 3 Colored GPA Dashboard Mini-Cards */
-    .gpa-mini-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
+    .gpa-mini-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 480px) { .gpa-mini-grid { grid-template-columns: repeat(3, 1fr); } }
     .gpa-mini-card {
       border-radius: 10px;
@@ -1186,43 +1188,16 @@
       flex-direction: column;
       gap: 3px;
     }
-    .gpa-mini-card.gpa-hum {
-      background: var(--primary-soft);
-      border-color: rgba(30, 64, 175, 0.25);
-    }
-    .gpa-mini-card.gpa-sci {
-      background: var(--accent-soft);
-      border-color: rgba(15, 118, 110, 0.25);
-    }
-    .gpa-mini-card.gpa-com {
-      background: var(--warn-bg);
-      border-color: rgba(217, 119, 6, 0.25);
-    }
-    .gpa-mini-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
+    .gpa-mini-card.gpa-hum { background: var(--primary-soft); border-color: rgba(30, 64, 175, 0.25); }
+    .gpa-mini-card.gpa-sci { background: var(--accent-soft); border-color: rgba(15, 118, 110, 0.25); }
+    .gpa-mini-card.gpa-com { background: var(--warn-bg); border-color: rgba(217, 119, 6, 0.25); }
+    .gpa-mini-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); }
     .gpa-mini-card.gpa-sci .gpa-mini-title { color: var(--accent); }
     .gpa-mini-card.gpa-com .gpa-mini-title { color: var(--warn-text); }
-    .gpa-mini-total {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-    }
-    .gpa-mini-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .gpa-mini-total { font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .gpa-mini-sub { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
 
-    /* Quota Grid inside Info Box */
-    .quota-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .quota-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 560px) { .quota-grid { grid-template-columns: repeat(3, 1fr); } }
     .quota-pill {
       background: var(--card);
@@ -1233,18 +1208,9 @@
       flex-direction: column;
       gap: 2px;
     }
-    .quota-pill .q-name {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .quota-pill .q-val {
-      font-size: 0.92rem;
-      color: var(--primary);
-      font-weight: 700;
-    }
+    .quota-pill .q-name { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .quota-pill .q-val { font-size: 0.92rem; color: var(--primary); font-weight: 700; }
 
-    /* Collapsible Subject Syllabus Accordion Box */
     .syllabus-toggle-btn {
       width: 100%;
       background: var(--card);
@@ -1262,23 +1228,10 @@
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .syllabus-toggle-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-    .syllabus-chevron {
-      font-size: 0.85rem;
-      transition: transform 0.2s ease;
-    }
-    .syllabus-toggle-btn.open .syllabus-chevron {
-      transform: rotate(180deg);
-    }
-    .syllabus-body {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .syllabus-toggle-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .syllabus-chevron { font-size: 0.85rem; transition: transform 0.2s ease; }
+    .syllabus-toggle-btn.open .syllabus-chevron { transform: rotate(180deg); }
+    .syllabus-body { margin-top: 10px; display: flex; flex-direction: column; gap: 9px; }
     .syllabus-sub-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1286,25 +1239,10 @@
       border-radius: 9px;
       padding: 10px 12px;
     }
-    .syllabus-sub-card h4 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .syllabus-sub-card p {
-      font-size: 0.85rem;
-      color: var(--text);
-      line-height: 1.55;
-    }
+    .syllabus-sub-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .syllabus-sub-card p { font-size: 0.85rem; color: var(--text); line-height: 1.55; }
 
-    /* User-Friendly Marks Distribution Section */
-    .marks-highlights {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .marks-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 560px) { .marks-highlights { grid-template-columns: repeat(4, 1fr); } }
     .mark-metric {
       background: var(--card);
@@ -1343,18 +1281,9 @@
     .marks-seg-mcq { background: var(--primary); height: 100%; }
     .marks-seg-sec { background: var(--accent); height: 100%; }
 
-    .marks-sub-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .marks-sub-grid.two-cols {
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 600px) {
-      .marks-sub-grid.two-cols { grid-template-columns: 1fr 1fr; }
-    }
+    .marks-sub-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+    .marks-sub-grid.two-cols { grid-template-columns: 1fr; }
+    @media (min-width: 600px) { .marks-sub-grid.two-cols { grid-template-columns: 1fr 1fr; } }
     .marks-sub-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1371,14 +1300,8 @@
       margin-bottom: 8px;
       border-bottom: 1px dashed var(--border);
     }
-    .marks-sub-header h4 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .marks-sub-card.written-card .marks-sub-header h4 {
-      color: var(--accent);
-    }
+    .marks-sub-header h4 { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+    .marks-sub-card.written-card .marks-sub-header h4 { color: var(--accent); }
     .marks-sub-badge {
       background: var(--primary-soft);
       color: var(--primary);
@@ -1387,10 +1310,7 @@
       padding: 2px 8px;
       border-radius: 999px;
     }
-    .marks-sub-card.written-card .marks-sub-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .marks-sub-card.written-card .marks-sub-badge { background: var(--accent-soft); color: var(--accent); }
 
     .subject-cards { display: flex; flex-direction: column; gap: 6px; }
     .subject-pill-row {
@@ -1429,37 +1349,15 @@
     @media (max-width: 600px) {
       .detail-card { padding: 14px 12px; }
       .info-box { padding: 12px 10px; }
-
-      .seat-card-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-      }
-      .seat-card-top .item-label {
-        font-size: 0.8rem;
-        color: var(--primary);
-      }
-      .seat-card-top .item-val {
-        text-align: left;
-        font-size: 0.88rem;
-      }
-
-      .subject-pill-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        padding: 8px 10px;
-      }
-      .subject-pill-row .sub-mark {
-        white-space: normal;
-        font-size: 0.78rem;
-      }
-
+      .seat-card-top { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .seat-card-top .item-label { font-size: 0.8rem; color: var(--primary); }
+      .seat-card-top .item-val { text-align: left; font-size: 0.88rem; }
+      .subject-pill-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 10px; }
+      .subject-pill-row .sub-mark { white-space: normal; font-size: 0.78rem; }
       .mark-metric { padding: 8px 6px; }
       .mark-metric b { font-size: 0.85rem; }
     }
 
-    /* Special Circular Condition Box */
     .special-condition-box {
       background: var(--warn-bg);
       border: 1px solid rgba(217, 119, 6, 0.35);
@@ -1477,7 +1375,6 @@
     }
     .special-condition-box p { font-size: 0.89rem; line-height: 1.5; }
 
-    /* Outdated / Pending Circular Disclaimer Box */
     .unit-disclaimer-box {
       background: var(--danger-bg);
       border: 1px solid rgba(220, 38, 38, 0.32);
@@ -1491,7 +1388,6 @@
       gap: 8px;
     }
 
-    /* Organized Single Official Verification Box at Bottom */
     .verify-box {
       margin-top: 16px;
       background: var(--card-sub);
@@ -1531,12 +1427,7 @@
     }
     .verify-btn:hover { border-color: var(--primary); }
 
-    /* Two-Tier Helpline Cards inside Verification Box */
-    .helpline-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
+    .helpline-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 600px) { .helpline-grid { grid-template-columns: 1fr 1fr; } }
     .helpline-card {
       background: var(--card);
@@ -1562,12 +1453,7 @@
       color: var(--text);
       font-weight: 600;
     }
-    .hl-meta {
-      font-size: 0.79rem;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
+    .hl-meta { font-size: 0.79rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
     .btn-copy-mini {
       background: var(--accent);
       color: #ffffff;
@@ -1596,17 +1482,9 @@
       text-align: center;
       transition: opacity 0.15s ease;
     }
-    .helpdesk-action-link:hover {
-      opacity: 0.88;
-    }
+    .helpdesk-action-link:hover { opacity: 0.88; }
 
-    /* Prev/Next University Navigation Buttons */
-    .uni-pager-bar {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .uni-pager-bar { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-uni-pager {
       background: var(--card-sub);
       border: 1.5px solid var(--border);
@@ -1623,12 +1501,8 @@
       gap: 5px;
       transition: all 0.15s ease;
     }
-    .btn-uni-pager:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .btn-uni-pager:hover { border-color: var(--primary); background: var(--primary-soft); }
 
-    /* Bottom Share Section inside Details */
     .share-bottom-bar {
       margin-top: 14px;
       padding-top: 12px;
@@ -1639,12 +1513,7 @@
       align-items: center;
       gap: 10px;
     }
-    .share-buttons-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
+    .share-buttons-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .btn-share-main {
       background: var(--primary);
       color: #ffffff;
@@ -1677,12 +1546,8 @@
     .btn-tg { background: #e0f2fe; color: #0369a1; }
     .btn-msg { background: #dbeafe; color: #1d4ed8; }
     .btn-ig { background: #fce7f3; color: #be185d; }
-    .update-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .update-meta { font-size: 0.78rem; color: var(--muted); }
 
-    /* Update Log / Changelog Cards */
     .changelog-card {
       background: var(--card-sub);
       border: 1px solid var(--border);
@@ -1724,19 +1589,8 @@
       padding-bottom: 6px;
       border-bottom: 1px dashed var(--border);
     }
-    .changelog-list {
-      list-style: none;
-      padding-left: 0;
-      font-size: 0.9rem;
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .changelog-list li {
-      padding: 4px 0;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .changelog-list { list-style: none; padding-left: 0; font-size: 0.9rem; color: var(--text); line-height: 1.6; }
+    .changelog-list li { padding: 4px 0; display: flex; align-items: flex-start; gap: 8px; }
     .changelog-uni-tag {
       background: var(--primary-soft);
       color: var(--primary);
@@ -1748,13 +1602,7 @@
       margin-top: 2px;
     }
 
-    /* Pre-Footer Update Banner Link & Install App Card */
-    .pre-footer-update {
-      max-width: 860px;
-      margin: 12px auto 0;
-      padding: 0 16px;
-      text-align: center;
-    }
+    .pre-footer-update { max-width: 860px; margin: 12px auto 0; padding: 0 16px; text-align: center; }
     .update-link-pill {
       display: inline-flex;
       align-items: center;
@@ -1773,16 +1621,9 @@
       cursor: pointer;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .update-link-pill:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
+    .update-link-pill:hover { border-color: var(--primary); transform: translateY(-1px); }
 
-    .install-app-wrapper {
-      max-width: 860px;
-      margin: 12px auto 0;
-      padding: 0 16px;
-    }
+    .install-app-wrapper { max-width: 860px; margin: 12px auto 0; padding: 0 16px; }
     .install-app-card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -1796,16 +1637,8 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .install-app-text h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 2px;
-    }
-    .install-app-text p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .install-app-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+    .install-app-text p { font-size: 0.82rem; color: var(--muted); }
     .btn-install-app {
       background: var(--accent);
       color: #ffffff;
@@ -1831,9 +1664,16 @@
       margin-top: 2px;
     }
 
-    .empty-state { grid-column: 1 / -1; text-align: center; padding: 24px 16px; background: var(--card); border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
 
-    /* Floating Scroll to Top Button */
     .scroll-top-btn {
       position: fixed;
       bottom: 20px;
@@ -1857,14 +1697,9 @@
       transform: translateY(10px);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .scroll-top-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
+    .scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
     [data-theme="dark"] .scroll-top-btn { color: #0f172a; }
 
-    /* Footer */
     footer {
       margin-top: 16px;
       padding: 18px 16px;
@@ -1899,7 +1734,7 @@
     <nav class="horizontal-nav" id="horizontalNavBar" aria-label="সেকশন নেভিগেশন">
       <div class="horizontal-nav-inner">
         <a href="#universitiesSec" class="h-nav-link" onclick="goHome(false)">🏛️ বিশ্ববিদ্যালয়সমূহ</a>
-        <a href="gk-practice.html" class="h-nav-link gk-highlight">📝 GK প্র্যাকটিস</a>
+        <a href="?page=gk" class="h-nav-link gk-highlight" onclick="event.preventDefault(); openGkPracticePage(true);">📝 GK প্র্যাকটিস</a>
         <a href="#prepSec" class="h-nav-link" onclick="goHome(false)">🎓 ভর্তি প্রস্তুতি</a>
         <a href="#roadmapSec" class="h-nav-link" onclick="goHome(false)">📅 ভর্তি রোডম্যাপ</a>
         <a href="#calculatorSec" class="h-nav-link" onclick="goHome(false)">🧮 যোগ্যতা ক্যালকুলেটর</a>
@@ -1938,9 +1773,9 @@
         <div class="prep-home-copy">
           <span class="prep-home-badge">📝 সাম্প্রতিক সাধারণ জ্ঞান হাইলাইটস-২০২৬ • DU Standard</span>
           <h2>FOCUS GK Practice — অনলাইন মডেল টেস্ট</h2>
-          <p>বাংলাদেশ, আন্তর্জাতিক, খেলাধুলা, টপিক সার্চ, পৃষ্ঠাভিত্তিক (২–৩৪) এবং ১–১০ নং মডেল টেস্টের মাধ্যমে নিজের প্রস্তুতি যাচাই করো।</p>
+          <p>বাংলাদেশ, আন্তর্জাতিক, খেলাধুলা, টপিক নির্বাচন, পৃষ্ঠাভিত্তিক/পেজ রেঞ্জ (২–৩৪) এবং ০১–১৫ নং মডেল টেস্টের মাধ্যমে নিজের প্রস্তুতি যাচাই করো।</p>
         </div>
-        <a href="gk-practice.html" class="btn-prep-open btn-gk-start">পরীক্ষা শুরু করো →</a>
+        <button type="button" class="btn-prep-open btn-gk-start" onclick="openGkPracticePage(true)">পরীক্ষা শুরু করো →</button>
       </section>
 
       <!-- হোমপেইজে নতুন সেকশন (বিভিন্ন বিশ্ববিদ্যালয়ের প্রস্তুতি নিন) -->
@@ -2038,6 +1873,36 @@
 
     </div>
 
+    <!-- এমবেডেড GK প্র্যাকটিস ভিউ -->
+    <div id="gkPracticeView" class="hidden">
+      <div class="top-nav-bar">
+        <button type="button" class="btn-back" onclick="goHome(true)">← মূল পাতায় ফিরে যান</button>
+      </div>
+
+      <article class="detail-card">
+        <div class="detail-header">
+          <div>
+            <h2>GK প্র্যাকটিস ও মডেল টেস্ট</h2>
+            <span>টপিক নির্বাচন, পেজ রেঞ্জ (২–৩৪) ও মডেল টেস্ট (০১–১৫) • রিপিট-মুক্ত প্রশ্নব্যাংক</span>
+          </div>
+          <span class="badge badge-open"><span class="live-pulse"></span> লাইভ প্র্যাকটিস</span>
+        </div>
+
+        <div class="gk-mode-bar" id="gkModeTabs">
+          <button type="button" class="gk-mode-btn active" data-gkmode="topics" onclick="switchGkMode('topics')">টপিক নির্বাচন</button>
+          <button type="button" class="gk-mode-btn" data-gkmode="pages" onclick="switchGkMode('pages')">পেজ রেঞ্জ (২–৩৪)</button>
+          <button type="button" class="gk-mode-btn" data-gkmode="models" onclick="switchGkMode('models')">মডেল টেস্ট (০১–১৫)</button>
+          <button type="button" class="gk-mode-btn" data-gkmode="wrong" onclick="switchGkMode('wrong')">ভুল প্রশ্ন</button>
+        </div>
+
+        <div id="gkConfigPanel"></div>
+
+        <div id="gkActiveExamPanel" class="hidden"></div>
+
+        <div id="gkResultPanel" class="hidden"></div>
+      </article>
+    </div>
+
     <!-- দ্বিতীয় ধাপ: বিশ্ববিদ্যালয় নির্বাচনের ডিটেইলস পেইজ (ভর্তি প্রস্তুতি) -->
     <div id="prepUnisView" class="hidden">
       <div class="top-nav-bar">
@@ -2092,7 +1957,6 @@
         <button class="btn-back" id="backBtn">← মূল পাতায় ফিরে যান</button>
       </div>
 
-      <!-- Pinned Sticky Side Horizontal Scrolling Unit Tabs -->
       <div class="unit-tabs-sticky">
         <div class="unit-tabs" id="unitTabsContainer"></div>
       </div>
@@ -2166,8 +2030,9 @@
     </p>
   </footer>
 
-  <!-- External Data File -->
+  <!-- External Data Files -->
   <script src="data.js"></script>
+  <script src="questions.js"></script>
 
   <script>
     /* Inline PWA Manifest for Add to Home Screen */
@@ -2261,7 +2126,6 @@
       return String(str).replace(/\d/g, d => bn[d]);
     }
 
-    /* Helper: Generate Clean Named Unit Slug (e.g., ka, kha, Fsss) */
     function getUnitSlug(unit, idx) {
       if (unit && unit.slug) return String(unit.slug).trim();
       const raw = (unit && (unit.tabLabel || unit.unitName)) ? String(unit.tabLabel || unit.unitName).trim() : "";
@@ -2269,37 +2133,21 @@
       const engAcronym = raw.match(/\b([A-Za-z][A-Za-z0-9]{0,7})\b/);
       if (engAcronym) {
         const word = engAcronym[1];
-        if (word.length > 1) {
-          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-        }
+        if (word.length > 1) return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
         return word.toLowerCase();
       }
 
       const cleanBn = raw.replace(/ইউনিট|বিভাগ|\(.*?\)/g, "").trim();
       const bnToken = cleanBn.split(/[\s\-–—]+/)[0];
       const bnToSlugMap = {
-        "ক": "ka",
-        "খ": "kha",
-        "গ": "ga",
-        "ঘ": "gha",
-        "ঙ": "umo",
-        "চ": "cha",
-        "ছ": "chha",
-        "জ": "ja",
-        "বিজ্ঞান": "science",
-        "মানবিক": "arts",
-        "কলা": "arts",
-        "বাণিজ্য": "business",
-        "ব্যবসায়": "business",
-        "চারুকলা": "fine-arts",
-        "আইবিএ": "iba"
+        "ক": "ka", "খ": "kha", "গ": "ga", "ঘ": "gha", "ঙ": "umo",
+        "চ": "cha", "ছ": "chha", "জ": "ja", "বিজ্ঞান": "science",
+        "মানবিক": "arts", "কলা": "arts", "বাণিজ্য": "business",
+        "ব্যবসায়": "business", "চারুকলা": "fine-arts", "আইবিএ": "iba"
       };
-
-      if (bnToSlugMap[bnToken]) return bnToSlugMap[bnToken];
-      return `unit-${idx + 1}`;
+      return bnToSlugMap[bnToken] || `unit-${idx + 1}`;
     }
 
-    /* Query Parameter URL Builder: ?uni=du&unit=ka or ?uni=bup&unit=Fsss */
     function buildUnitQueryString(uni, uIdx, includeUnit = true) {
       const params = new URLSearchParams();
       params.set("uni", uni.id);
@@ -2315,11 +2163,8 @@
       return `${window.location.origin}${window.location.pathname}${buildUnitQueryString(uni, uIdx, true)}`;
     }
 
-    /* Automatic Application Status Detection based on ISO Dates */
     function getDynamicAppStatus(uni) {
-      if (!uni.applyStartISO || !uni.applyEndISO) {
-        return uni.appStatus || "upcoming";
-      }
+      if (!uni.applyStartISO || !uni.applyEndISO) return uni.appStatus || "upcoming";
       const now = new Date();
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const startParts = uni.applyStartISO.split("-").map(Number);
@@ -2332,7 +2177,6 @@
       return "closed";
     }
 
-    /* Live Countdown Helper for Application & Exam Dates */
     function getAutoApplyNote(uni) {
       if (!uni.applyStartISO || !uni.applyEndISO) return uni.applyNote || "";
       const now = new Date();
@@ -2374,15 +2218,10 @@
       const diffDays = Math.floor(diffHours / 24);
 
       let relativeText = "";
-      if (diffMins < 1) {
-        relativeText = "সর্বশেষ এইমাত্র আপডেট করা হয়েছে";
-      } else if (diffMins < 60) {
-        relativeText = `সর্বশেষ ${toBnDigits(diffMins)} মিনিট আগে আপডেট করা হয়েছে`;
-      } else if (diffHours < 24) {
-        relativeText = `সর্বশেষ ${toBnDigits(diffHours)} ঘণ্টা আগে আপডেট করা হয়েছে`;
-      } else {
-        relativeText = `সর্বশেষ ${toBnDigits(diffDays)} দিন আগে আপডেট করা হয়েছে`;
-      }
+      if (diffMins < 1) relativeText = "সর্বশেষ এইমাত্র আপডেট করা হয়েছে";
+      else if (diffMins < 60) relativeText = `সর্বশেষ ${toBnDigits(diffMins)} মিনিট আগে আপডেট করা হয়েছে`;
+      else if (diffHours < 24) relativeText = `সর্বশেষ ${toBnDigits(diffHours)} ঘণ্টা আগে আপডেট করা হয়েছে`;
+      else relativeText = `সর্বশেষ ${toBnDigits(diffDays)} দিন আগে আপডেট করা হয়েছে`;
 
       const daysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
       const dayName = daysBn[dateObj.getDay()];
@@ -2400,7 +2239,6 @@
 
       const hour12 = hours % 12 === 0 ? 12 : hours % 12;
       const exactText = `আপডেটের সময়: ${period} ${toBnDigits(hour12)}:${mins}, ${dd}/${mm}/${yy} (${dayName})`;
-
       return { relativeText, exactText };
     }
 
@@ -2410,9 +2248,7 @@
       if (!latest) return;
       const meta = formatUpdateMeta(latest.timestamp);
       const linkEl = document.getElementById("footerUpdateLink");
-      if (linkEl) {
-        linkEl.innerHTML = `🔄 আপডেট লগ (${latest.version}) • ${meta.relativeText} →`;
-      }
+      if (linkEl) linkEl.innerHTML = `🔄 আপডেট লগ (${latest.version}) • ${meta.relativeText} →`;
     }
 
     let currentGroup = "humanities";
@@ -2431,11 +2267,8 @@
 
     function toggleBookmark(e, uniId) {
       e.stopPropagation();
-      if (bookmarkedUnis.includes(uniId)) {
-        bookmarkedUnis = bookmarkedUnis.filter(id => id !== uniId);
-      } else {
-        bookmarkedUnis.push(uniId);
-      }
+      if (bookmarkedUnis.includes(uniId)) bookmarkedUnis = bookmarkedUnis.filter(id => id !== uniId);
+      else bookmarkedUnis.push(uniId);
       try { localStorage.setItem("admission_saved_unis", JSON.stringify(bookmarkedUnis)); } catch (err) {}
       renderHome();
     }
@@ -2451,9 +2284,380 @@
     const updatesView = document.getElementById("updatesView");
     const prepUnisView = document.getElementById("prepUnisView");
     const prepClassesView = document.getElementById("prepClassesView");
+    const gkPracticeView = document.getElementById("gkPracticeView");
     const uniGrid = document.getElementById("uniGrid");
     const detailContent = document.getElementById("detailContent");
     const unitTabsContainer = document.getElementById("unitTabsContainer");
+
+    /* ==========================================================================
+       EMBEDDED GK PRACTICE ENGINE (USES GK_QUESTION_BANK FROM questions.js)
+       ========================================================================== */
+    const gkState = {
+      mode: "topics",
+      selectedTopics: [],
+      topicQuestionLimit: 15,
+      pageStart: 2,
+      pageEnd: 5,
+      questions: [],
+      answers: {},
+      submitted: false,
+      title: "",
+      secondsLeft: 0,
+      timerId: null,
+      tabStrikes: 0,
+      wrongIds: []
+    };
+
+    try {
+      const savedWrong = JSON.parse(localStorage.getItem("gk_embedded_wrong_ids") || "[]");
+      if (Array.isArray(savedWrong)) gkState.wrongIds = savedWrong;
+    } catch (e) {}
+
+    function saveGkWrongIds() {
+      try { localStorage.setItem("gk_embedded_wrong_ids", JSON.stringify(gkState.wrongIds)); } catch (e) {}
+    }
+
+    function stopGkTimer() {
+      if (gkState.timerId) {
+        clearInterval(gkState.timerId);
+        gkState.timerId = null;
+      }
+    }
+
+    function shuffleGkList(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function openGkPracticePage(pushHistory = true) {
+      selectedUniId = null;
+      homeView.classList.add("hidden");
+      detailView.classList.add("hidden");
+      updatesView.classList.add("hidden");
+      prepUnisView.classList.add("hidden");
+      prepClassesView.classList.add("hidden");
+      gkPracticeView.classList.remove("hidden");
+
+      document.title = "GK প্র্যাকটিস ও মডেল টেস্ট | Admission Update";
+      renderGkModePanel();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (pushHistory) {
+        history.pushState({ page: "gk" }, "", "?page=gk");
+      }
+    }
+
+    function switchGkMode(modeName) {
+      gkState.mode = modeName;
+      document.querySelectorAll("#gkModeTabs .gk-mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.gkmode === modeName);
+      });
+      renderGkModePanel();
+    }
+
+    function getUniqueGkBank() {
+      return typeof GK_QUESTION_BANK !== "undefined" ? deduplicateGkQuestions(GK_QUESTION_BANK) : [];
+    }
+
+    function renderGkModePanel() {
+      const panel = document.getElementById("gkConfigPanel");
+      const bank = getUniqueGkBank();
+
+      if (bank.length === 0) {
+        panel.innerHTML = `<div class="empty-state">questions.js লোড হয়নি। অনুগ্রহ করে questions.js ফাইলটি যুক্ত করুন।</div>`;
+        return;
+      }
+
+      if (gkState.mode === "topics") {
+        const topicMap = new Map();
+        bank.forEach(q => {
+          if (!topicMap.has(q.topic)) {
+            topicMap.set(q.topic, { topic: q.topic, cat: q.cat, seen: new Set(), count: 0 });
+          }
+          const entry = topicMap.get(q.topic);
+          const key = normalizeGkQuestionKey(q.q);
+          if (!entry.seen.has(key)) {
+            entry.seen.add(key);
+            entry.count++;
+          }
+        });
+
+        const selectedPool = deduplicateGkQuestions(bank.filter(q => gkState.selectedTopics.includes(q.topic)));
+        const maxAvailable = selectedPool.length;
+        const clampedLimit = maxAvailable > 0 ? Math.min(Math.max(1, gkState.topicQuestionLimit || maxAvailable), maxAvailable) : 0;
+
+        panel.innerHTML = `
+          <div class="info-box" style="margin-bottom:12px;">
+            <h3>১. টপিক নির্বাচন করুন (নির্বাচিত ইউনিক প্রশ্ন: ${toBnDigits(maxAvailable)}টি)</h3>
+            <div class="uni-grid" style="margin-bottom:12px;">
+              ${Array.from(topicMap.values()).map(item => {
+                const isSel = gkState.selectedTopics.includes(item.topic);
+                return `
+                  <button type="button" class="uni-card ${isSel ? 'border-indigo-500' : ''}" style="${isSel ? 'border-color:var(--primary);background:var(--primary-soft);' : ''}" onclick="toggleGkTopic('${item.topic.replace(/'/g, "\\'")}')">
+                    <div class="uni-card-top-row">
+                      <div class="uni-card-title">
+                        <h3>${item.topic}</h3>
+                        <p>বিভাগ: ${item.cat} • ${toBnDigits(item.count)}টি ইউনিক প্রশ্ন</p>
+                      </div>
+                      <span class="badge ${isSel ? 'badge-open' : 'badge-2nd'}">${isSel ? '✓ নির্বাচিত' : 'বাছাই'}</span>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="calc-row">
+              <div class="calc-field">
+                <label>প্রশ্নের সংখ্যা (সর্বোচ্চ ${toBnDigits(maxAvailable)}টি — রিপিট হবে না)</label>
+                <input type="number" id="gkTopicLimitInput" min="1" max="${Math.max(1, maxAvailable)}" value="${clampedLimit}" ${maxAvailable === 0 ? 'disabled' : ''} onchange="updateGkTopicLimit(this.value)" />
+              </div>
+              <div class="calc-field" style="justify-content:flex-end;">
+                <button type="button" class="btn-calc" ${maxAvailable === 0 ? 'disabled' : ''} onclick="startGkExam(selectedGkTopicPool(), 'টপিকভিত্তিক পরীক্ষা (' + toBnDigits(clampedLimit) + 'টি প্রশ্ন)')">
+                  পরীক্ষা শুরু করুন (${toBnDigits(clampedLimit)}টি) →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (gkState.mode === "pages") {
+        const fromP = Math.max(2, Math.min(34, gkState.pageStart));
+        const toP = Math.max(2, Math.min(34, gkState.pageEnd));
+        const minP = Math.min(fromP, toP);
+        const maxP = Math.max(fromP, toP);
+        const rangeQuestions = deduplicateGkQuestions(bank.filter(q => q.page >= minP && q.page <= maxP));
+
+        panel.innerHTML = `
+          <div class="info-box" style="margin-bottom:12px;">
+            <h3>২. পেজ রেঞ্জ নির্বাচন করুন (পৃষ্ঠা ২ থেকে ৩৪)</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">নির্বাচিত রেঞ্জে মোট <strong>${toBnDigits(rangeQuestions.length)}টি</strong> ইউনিক প্রশ্ন রয়েছে (কোনো প্রশ্ন একাধিকবার আসবে না)।</p>
+            <div class="calc-row">
+              <div class="calc-field">
+                <label>শুরুর পৃষ্ঠা</label>
+                <input type="number" min="2" max="34" value="${gkState.pageStart}" onchange="gkState.pageStart=parseInt(this.value,10)||2; renderGkModePanel();" />
+              </div>
+              <div class="calc-field">
+                <label>শেষের পৃষ্ঠা</label>
+                <input type="number" min="2" max="34" value="${gkState.pageEnd}" onchange="gkState.pageEnd=parseInt(this.value,10)||5; renderGkModePanel();" />
+              </div>
+            </div>
+            <button type="button" class="btn-calc" ${rangeQuestions.length === 0 ? 'disabled' : ''} onclick="startGkExam(rangeQuestions, 'পৃষ্ঠা ' + toBnDigits(minP) + '–' + toBnDigits(maxP) + ' পরীক্ষা')">
+              পেজ রেঞ্জ পরীক্ষা শুরু করুন (${toBnDigits(rangeQuestions.length)}টি প্রশ্ন) →
+            </button>
+          </div>
+        `;
+      } else if (gkState.mode === "models") {
+        panel.innerHTML = `
+          <div class="info-box" style="margin-bottom:12px;">
+            <h3>৩. মডেল টেস্ট (০১–১৫)</h3>
+            <div class="uni-grid" style="margin-bottom:0;">
+              ${Array.from({ length: 15 }, (_, i) => i + 1).map(num => {
+                const mtQs = deduplicateGkQuestions(bank.filter(q => q.mt === num));
+                return `
+                  <button type="button" class="uni-card" onclick="startGkExam(mtQs, 'মডেল টেস্ট ' + toBnDigits(String(num).padStart(2, '0')))">
+                    <div class="uni-card-top-row">
+                      <div class="uni-card-title">
+                        <h3>মডেল টেস্ট ${toBnDigits(String(num).padStart(2, '0'))}</h3>
+                        <p>${toBnDigits(mtQs.length)}টি ইউনিক প্রশ্ন • রিপিট-মুক্ত</p>
+                      </div>
+                      <span class="badge badge-open">শুরু →</span>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (gkState.mode === "wrong") {
+        const wrongList = deduplicateGkQuestions(bank.filter(q => gkState.wrongIds.includes(q.id)));
+        panel.innerHTML = `
+          <div class="info-box" style="margin-bottom:12px;">
+            <h3>৪. ভুল হওয়া প্রশ্ন (${toBnDigits(wrongList.length)}টি)</h3>
+            ${wrongList.length === 0
+              ? `<p style="font-size:0.86rem;color:var(--muted);">এখনো কোনো ভুল প্রশ্ন সংরক্ষিত নেই।</p>`
+              : `<button type="button" class="btn-calc" onclick="startGkExam(wrongList, 'ভুল প্রশ্ন রিভিশন টেস্ট')">ভুল প্রশ্ন দিয়ে পরীক্ষা দিন (${toBnDigits(wrongList.length)}টি) →</button>`
+            }
+          </div>
+        `;
+      }
+    }
+
+    function selectedGkTopicPool() {
+      const bank = getUniqueGkBank();
+      return deduplicateGkQuestions(bank.filter(q => gkState.selectedTopics.includes(q.topic)));
+    }
+
+    function toggleGkTopic(topicName) {
+      if (gkState.selectedTopics.includes(topicName)) {
+        gkState.selectedTopics = gkState.selectedTopics.filter(t => t !== topicName);
+      } else {
+        gkState.selectedTopics.push(topicName);
+      }
+      const avail = selectedGkTopicPool().length;
+      if (avail > 0 && gkState.topicQuestionLimit > avail) {
+        gkState.topicQuestionLimit = avail;
+      }
+      renderGkModePanel();
+    }
+
+    function updateGkTopicLimit(val) {
+      const avail = selectedGkTopicPool().length;
+      if (avail <= 0) return;
+      const parsed = parseInt(val, 10);
+      gkState.topicQuestionLimit = Math.max(1, Math.min(isNaN(parsed) ? 1 : parsed, avail));
+      renderGkModePanel();
+    }
+
+    function startGkExam(rawList, title) {
+      const uniqueList = deduplicateGkQuestions(rawList);
+      if (uniqueList.length === 0) return;
+
+      const limit = title.indexOf("টপিকভিত্তিক পরীক্ষা") === 0
+        ? Math.min(Math.max(1, gkState.topicQuestionLimit || uniqueList.length), uniqueList.length)
+        : uniqueList.length;
+
+      stopGkTimer();
+      gkState.questions = shuffleGkList(uniqueList).slice(0, limit).map(q => {
+        const tagged = q.opts.map((txt, idx) => ({ txt, isCorrect: idx === q.ans }));
+        const mixed = shuffleGkList(tagged);
+        return Object.assign({}, q, {
+          opts: mixed.map(o => o.txt),
+          ans: mixed.findIndex(o => o.isCorrect)
+        });
+      });
+      gkState.answers = {};
+      gkState.submitted = false;
+      gkState.title = title;
+      gkState.secondsLeft = Math.max(60, gkState.questions.length * 40);
+      gkState.tabStrikes = 0;
+
+      document.getElementById("gkResultPanel").classList.add("hidden");
+      const examPanel = document.getElementById("gkActiveExamPanel");
+      examPanel.classList.remove("hidden");
+      renderGkExamQuestions();
+
+      gkState.timerId = setInterval(() => {
+        if (gkState.submitted) return;
+        gkState.secondsLeft--;
+        const timerEl = document.getElementById("gkTimerBadge");
+        if (timerEl) timerEl.textContent = "⏱️ " + formatGkClock(gkState.secondsLeft);
+        if (gkState.secondsLeft <= 0) submitGkExam(true);
+      }, 1000);
+    }
+
+    function formatGkClock(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return toBnDigits(String(m).padStart(2, "0")) + ":" + toBnDigits(String(r).padStart(2, "0"));
+    }
+
+    function chooseGkOption(qIdx, optIdx) {
+      if (gkState.submitted) return;
+      gkState.answers[qIdx] = optIdx;
+      renderGkExamQuestions();
+    }
+
+    function submitGkExam(isAuto = false) {
+      if (gkState.submitted) return;
+      gkState.submitted = true;
+      stopGkTimer();
+
+      let correct = 0;
+      let wrong = 0;
+      const wrongSet = new Set(gkState.wrongIds);
+
+      gkState.questions.forEach((q, idx) => {
+        const picked = gkState.answers[idx];
+        if (picked === undefined) return;
+        if (picked === q.ans) {
+          correct++;
+          wrongSet.delete(q.id);
+        } else {
+          wrong++;
+          wrongSet.add(q.id);
+        }
+      });
+
+      gkState.wrongIds = Array.from(wrongSet);
+      saveGkWrongIds();
+
+      const total = gkState.questions.length;
+      const net = Math.max(0, correct - wrong * 0.25);
+      const scoreText = toBnDigits(Number.isInteger(net) ? net : net.toFixed(2));
+
+      renderGkExamQuestions();
+
+      const resPanel = document.getElementById("gkResultPanel");
+      resPanel.classList.remove("hidden");
+      resPanel.innerHTML = `
+        <div class="info-box" style="margin-top:12px;">
+          <h3>${isAuto ? "সময় শেষ — ফলাফল" : "পরীক্ষার ফলাফল"}: ${gkState.title}</h3>
+          <p style="font-size:0.9rem;margin-top:6px;">
+            প্রাপ্ত নম্বর: <strong>${scoreText} / ${toBnDigits(total)}</strong> •
+            সঠিক: <strong style="color:var(--success-text);">${toBnDigits(correct)}টি</strong> •
+            ভুল: <strong style="color:var(--danger-text);">${toBnDigits(wrong)}টি</strong>
+          </p>
+        </div>
+      `;
+    }
+
+    function renderGkExamQuestions() {
+      const panel = document.getElementById("gkActiveExamPanel");
+      const bnOpts = ["ক", "খ", "গ", "ঘ"];
+      const answeredCount = Object.keys(gkState.answers).length;
+
+      panel.innerHTML = `
+        <div class="gk-exam-sticky">
+          <div>
+            <strong>${gkState.title}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">উত্তর: ${toBnDigits(answeredCount)} / ${toBnDigits(gkState.questions.length)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="gkTimerBadge" class="badge badge-2nd">⏱️ ${formatGkClock(gkState.secondsLeft)}</span>
+            ${!gkState.submitted ? `<button type="button" class="btn-calc" style="padding:6px 13px;font-size:0.82rem;" onclick="submitGkExam(false)">জমা দিন ✓</button>` : ""}
+          </div>
+        </div>
+        ${gkState.questions.map((q, idx) => {
+          const picked = gkState.answers[idx];
+          return `
+            <div class="gk-q-card">
+              <div style="font-size:0.76rem;color:var(--muted);margin-bottom:4px;">প্রশ্ন ${toBnDigits(idx + 1)} • ${q.topic} (পৃষ্ঠা ${toBnDigits(q.page)})</div>
+              <div style="font-size:0.95rem;font-weight:700;">${q.q}</div>
+              <div class="gk-opt-grid">
+                ${q.opts.map((optTxt, oIdx) => {
+                  let cls = "gk-opt-btn";
+                  if (gkState.submitted) {
+                    if (oIdx === q.ans) cls += " correct";
+                    else if (picked === oIdx) cls += " wrong";
+                  } else if (picked === oIdx) {
+                    cls += " selected";
+                  }
+                  return `
+                    <button type="button" class="${cls}" ${gkState.submitted ? "disabled" : ""} onclick="chooseGkOption(${idx}, ${oIdx})">
+                      <span class="gk-opt-badge">${bnOpts[oIdx]}</span>
+                      <span>${optTxt}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              ${gkState.submitted ? `<div style="margin-top:8px;font-size:0.82rem;color:var(--muted);"><strong>ব্যাখ্যা:</strong> ${q.exp}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !gkPracticeView.classList.contains("hidden") && !gkState.questions.length === false && !gkState.submitted) {
+        gkState.tabStrikes++;
+        if (gkState.tabStrikes >= 3) {
+          submitGkExam(true);
+        }
+      }
+    });
 
     /* Extract YouTube Video ID from full URL or direct ID */
     function extractYouTubeId(input) {
@@ -2471,6 +2675,7 @@
       detailView.classList.add("hidden");
       updatesView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
+      gkPracticeView.classList.add("hidden");
       prepUnisView.classList.remove("hidden");
 
       document.title = "বিভিন্ন বিশ্ববিদ্যালয়ের ভর্তি প্রস্তুতি | Admission Update";
@@ -2500,9 +2705,7 @@
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (pushHistory) {
-        history.pushState({ page: "prep" }, "", "?page=prep");
-      }
+      if (pushHistory) history.pushState({ page: "prep" }, "", "?page=prep");
     }
 
     function playPrepVideo(rawLinkOrId, titleText, rowEl) {
@@ -2531,6 +2734,7 @@
       detailView.classList.add("hidden");
       updatesView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
+      gkPracticeView.classList.add("hidden");
       prepClassesView.classList.remove("hidden");
 
       document.title = `${course.fullName} — ভর্তি প্রস্তুতি ক্লাস`;
@@ -2584,12 +2788,9 @@
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (pushHistory) {
-        history.pushState({ page: "prep", prepUniId: course.id }, "", `?page=prep&uni=${course.id}`);
-      }
+      if (pushHistory) history.pushState({ page: "prep", prepUniId: course.id }, "", `?page=prep&uni=${course.id}`);
     }
 
-    /* Theme Switcher (Round Color Dots) */
     function setTheme(themeName) {
       document.documentElement.setAttribute("data-theme", themeName);
       document.querySelectorAll(".theme-dot").forEach(btn => {
@@ -2607,7 +2808,6 @@
       if (savedTheme) setTheme(savedTheme);
     } catch (e) {}
 
-    /* Render Home University Cards (Auto Status + Bookmark Star) */
     function renderHome() {
       uniGrid.innerHTML = "";
       const q = searchQuery.trim().toLowerCase();
@@ -2680,7 +2880,6 @@
       });
     }
 
-    /* Filter Buttons */
     document.querySelectorAll(".status-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         statusFilter = btn.dataset.sfilter;
@@ -2696,7 +2895,6 @@
       renderHome();
     });
 
-    /* Roadmap 3 Tabs */
     function renderRoadmap() {
       const container = document.getElementById("roadmapContent");
       if (currentRoadmapTab === "apply") {
@@ -2782,7 +2980,6 @@
       });
     });
 
-    /* Eligibility Calculator */
     document.querySelectorAll(".group-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentGroup = btn.dataset.group;
@@ -2811,12 +3008,10 @@
 
       admissionData.forEach(uni => {
         if (isSecondTime && !uni.secondTime) return;
-
         const matchedUnits = uni.units.filter(u => {
           const req = u.gpa[currentGroup];
           return ssc >= req.ssc && hsc >= req.hsc && total >= req.total;
         });
-
         if (matchedUnits.length > 0) {
           eligibleList.push(`<strong>${uni.shortName}:</strong> ${matchedUnits.map(m => m.tabLabel).join(", ")}`);
         }
@@ -2845,7 +3040,6 @@
       fb.innerHTML = "";
     });
 
-    /* GPA Marks Calculator */
     document.getElementById("calcMarksBtn").addEventListener("click", () => {
       const ssc = parseFloat(document.getElementById("marksSscInput").value);
       const hsc = parseFloat(document.getElementById("marksHscInput").value);
@@ -2873,7 +3067,6 @@
       `;
     });
 
-    /* Query Parameter Navigation: ?uni=du and ?uni=du&unit=ka */
     function openDetailPage(uniId, pushHistory = true, unitIdx = 0, includeUnitInUrl = true) {
       const uni = admissionData.find(u => u.id === uniId);
       if (!uni) return;
@@ -2886,6 +3079,7 @@
       updatesView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
+      gkPracticeView.classList.add("hidden");
       detailView.classList.remove("hidden");
       renderDetail();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2901,12 +3095,11 @@
       detailView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
+      gkPracticeView.classList.add("hidden");
       updatesView.classList.remove("hidden");
       renderUpdatesPage();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (pushHistory) {
-        history.pushState({ page: "updates" }, "", "?page=updates");
-      }
+      if (pushHistory) history.pushState({ page: "updates" }, "", "?page=updates");
     }
 
     document.querySelectorAll("#updateFilterBar .update-uni-pill-btn").forEach(btn => {
@@ -2957,15 +3150,18 @@
       const wasSubView = !detailView.classList.contains("hidden")
         || !updatesView.classList.contains("hidden")
         || !prepUnisView.classList.contains("hidden")
-        || !prepClassesView.classList.contains("hidden");
+        || !prepClassesView.classList.contains("hidden")
+        || !gkPracticeView.classList.contains("hidden");
       const prepPlayer = document.getElementById("prepMainPlayer");
       if (prepPlayer) prepPlayer.src = "";
+      stopGkTimer();
 
       selectedUniId = null;
       detailView.classList.add("hidden");
       updatesView.classList.add("hidden");
       prepUnisView.classList.add("hidden");
       prepClassesView.classList.add("hidden");
+      gkPracticeView.classList.add("hidden");
       homeView.classList.remove("hidden");
       document.title = "Admission Update ২০২৬-২৭ | বিশ্ববিদ্যালয় ভর্তি তথ্য ও সহায়িকা";
       renderHome();
@@ -3041,7 +3237,6 @@
 
       const examLiveStatus = getAutoExamCountdown(activeUnit.examStartISO);
 
-      /* Dynamic Seat Cards with Ratio Progress Bar */
       const seatGroupConfig = [
         { key: "humanities", label: "মানবিক বিভাগ", barClass: "seat-bar-hum" },
         { key: "science", label: "বিজ্ঞান বিভাগ", barClass: "seat-bar-sci" },
@@ -3066,7 +3261,6 @@
           `;
         }).join("");
 
-      /* 3 Colored GPA Dashboard Mini-Cards */
       const gpaMiniCardsHtml = `
         <div class="gpa-mini-grid">
           <div class="gpa-mini-card gpa-hum">
@@ -3087,7 +3281,6 @@
         </div>
       `;
 
-      /* Dynamic Marks Distribution Sub-Sections */
       const secType = activeUnit.marks.secType || "none";
       const hasSecondSection = secType === "written" || secType === "practical";
       const thirdMetricLabel = secType === "practical" ? "ব্যবহারিক অংশ" : "লিখিত অংশ";
@@ -3445,7 +3638,6 @@
       }
     }
 
-    /* PC Keyboard Shortcuts: 'Esc' to go home, '/' to focus search */
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
       const isTyping = tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable;
@@ -3454,15 +3646,14 @@
         if (!detailView.classList.contains("hidden")
           || !updatesView.classList.contains("hidden")
           || !prepUnisView.classList.contains("hidden")
-          || !prepClassesView.classList.contains("hidden")) {
+          || !prepClassesView.classList.contains("hidden")
+          || !gkPracticeView.classList.contains("hidden")) {
           e.preventDefault();
           goHome(true);
         }
       } else if (e.key === "/" && !isTyping) {
         e.preventDefault();
-        if (homeView.classList.contains("hidden")) {
-          goHome(true);
-        }
+        if (homeView.classList.contains("hidden")) goHome(true);
         const searchEl = document.getElementById("searchInput");
         if (searchEl) {
           searchEl.focus();
@@ -3471,14 +3662,10 @@
       }
     });
 
-    /* Scroll to Top Button Logic */
     const scrollTopBtn = document.getElementById("scrollTopBtn");
     window.addEventListener("scroll", () => {
-      if (window.scrollY > 320) {
-        scrollTopBtn.classList.add("visible");
-      } else {
-        scrollTopBtn.classList.remove("visible");
-      }
+      if (window.scrollY > 320) scrollTopBtn.classList.add("visible");
+      else scrollTopBtn.classList.remove("visible");
     });
     scrollTopBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3491,7 +3678,6 @@
       openUpdatesPage(true);
     });
 
-    /* Handle Query Parameters (?uni=du&unit=ka, ?page=updates, ?page=prep) + Backward Compatible Hash */
     function handleRouteFromUrl(pushHistory = false) {
       const params = new URLSearchParams(window.location.search);
       const pageParam = (params.get("page") || "").toLowerCase();
@@ -3501,6 +3687,11 @@
 
       if (pageParam === "updates") {
         openUpdatesPage(pushHistory);
+        return;
+      }
+
+      if (pageParam === "gk") {
+        openGkPracticePage(pushHistory);
         return;
       }
 
@@ -3522,18 +3713,14 @@
           if (unitParam) {
             hasExplicitUnit = true;
             const slugMatchIdx = matchedUni.units.findIndex((u, idx) => getUnitSlug(u, idx).toLowerCase() === unitParam);
-            if (slugMatchIdx !== -1) {
-              foundIdx = slugMatchIdx;
-            } else if (!isNaN(parseInt(unitParam, 10))) {
-              foundIdx = parseInt(unitParam, 10);
-            }
+            if (slugMatchIdx !== -1) foundIdx = slugMatchIdx;
+            else if (!isNaN(parseInt(unitParam, 10))) foundIdx = parseInt(unitParam, 10);
           }
           openDetailPage(matchedUni.id, pushHistory, foundIdx, hasExplicitUnit);
           return;
         }
       }
 
-      /* Backward compatibility if someone opens an old #du link */
       const legacyHash = decodeURIComponent(window.location.hash.replace("#", "")).toLowerCase();
       if (legacyHash) {
         const legacyUni = admissionData.find(u => u.id.toLowerCase() === legacyHash);
