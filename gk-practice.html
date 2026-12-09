@@ -108,11 +108,13 @@
       top: 0 !important;
     }
 
+    /* Hide Google Translate Top Banner */
     .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt { display: none !important; }
     .goog-tooltip, .goog-tooltip:hover { display: none !important; }
     .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
     #google_translate_element { display: none; }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -181,6 +183,7 @@
       cursor: pointer;
     }
 
+    /* Container & Nav Tabs */
     .container {
       max-width: 860px;
       margin: 0 auto;
@@ -214,6 +217,7 @@
       border-color: var(--primary);
     }
 
+    /* Control Panels */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -283,6 +287,7 @@
       cursor: pointer;
     }
 
+    /* Model Test Grid */
     .mt-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
@@ -304,6 +309,7 @@
     .mt-card strong { display: block; font-size: 15px; color: var(--primary); }
     .mt-card span { font-size: 12px; color: var(--text-muted); }
 
+    /* Exam Sticky Bar */
     .exam-bar {
       position: sticky;
       top: 55px;
@@ -332,6 +338,7 @@
       cursor: pointer;
     }
 
+    /* Compact Question Cards */
     .q-list {
       display: flex;
       flex-direction: column;
@@ -443,6 +450,7 @@
       color: var(--text-muted);
     }
 
+    /* Pagination */
     .pagination {
       display: flex;
       align-items: center;
@@ -452,6 +460,7 @@
       flex-wrap: wrap;
     }
 
+    /* Result Summary */
     .result-box {
       background: var(--surface);
       border: 2px solid var(--primary);
@@ -474,6 +483,7 @@
     .stat-item strong { display: block; font-size: 17px; }
     .stat-item span { font-size: 12px; color: var(--text-muted); }
 
+    /* Promo Card & Footer */
     .promo-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -534,6 +544,7 @@
   </header>
 
   <main class="container">
+    <!-- Section Navigation -->
     <nav class="nav-tabs" id="navTabs">
       <button class="tab-btn active" data-sec="mix" onclick="switchSection('mix')">মিক্স অনুশীলন</button>
       <button class="tab-btn" data-sec="bangladesh" onclick="switchSection('bangladesh')">বাংলাদেশ বিষয়াবলি</button>
@@ -544,6 +555,7 @@
       <button class="tab-btn" data-sec="history" onclick="switchSection('history')">ভুল প্রশ্ন ও ইতিহাস</button>
     </nav>
 
+    <!-- Active Exam Sticky Header -->
     <div id="examBar" class="exam-bar hidden">
       <span id="examTitle">মডেল টেস্ট চলছে</span>
       <span id="examTimer">সময়: ২০:০০</span>
@@ -551,11 +563,19 @@
       <button class="btn-submit" onclick="submitExam(false)">সাবমিট করুন</button>
     </div>
 
+    <!-- Exam Result Box -->
     <div id="resultBox" class="result-box hidden"></div>
+
+    <!-- Dynamic Section Controls -->
     <section id="sectionPanel" class="panel"></section>
+
+    <!-- Questions Container -->
     <section id="questionList" class="q-list"></section>
+
+    <!-- Pagination -->
     <div id="pagination" class="pagination"></div>
 
+    <!-- Promo Card -->
     <div class="promo-card">
       <div class="promo-cover notranslate">NEXT CHOICE<br/>প্রশ্নব্যাংক</div>
       <div class="promo-info">
@@ -605,9 +625,33 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userState)); } catch (e) {}
     }
 
-    // 3. Curated, Factual & Zero-Duplicate Question Bank
+    // Normalize text so punctuation/spacing variations don't slip through as duplicates
+    function normalizeQText(str) {
+      return String(str || '')
+        .replace(/[‘’'"“”।?!,;:\-\(\)\s]+/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    // Strictly remove duplicate IDs and duplicate question texts within a list
+    function deduplicateQuestions(list) {
+      const seenIds = new Set();
+      const seenTexts = new Set();
+      return (list || []).filter(item => {
+        if (!item || !item.q) return false;
+        const norm = normalizeQText(item.q);
+        if ((item.id && seenIds.has(item.id)) || seenTexts.has(norm)) {
+          return false;
+        }
+        if (item.id) seenIds.add(item.id);
+        seenTexts.add(norm);
+        return true;
+      });
+    }
+
+    // 3. Curated, Factual & Deduplicated Question Bank
     const RAW_QUESTIONS = [
-      // Bangladesh Affairs (15 unique)
+      // Bangladesh Affairs
       { id: 'bd1', cat: 'bangladesh', q: 'বাংলাদেশের ২০২৬–২৭ অর্থবছরের প্রস্তাবিত জাতীয় বাজেটের মোট আকার কত?', opts: ['৯ লাখ ৩৮ হাজার কোটি টাকা', '৭ লাখ ৯৭ হাজার কোটি টাকা', '৮ লাখ ৫০ হাজার কোটি টাকা', '১০ লাখ ১২ হাজার কোটি টাকা'], ans: 0, exp: '২০২৬–২৭ অর্থবছরের বাজেটের আকার ৯ লাখ ৩৮ হাজার কোটি টাকা।' },
       { id: 'bd2', cat: 'bangladesh', q: '২০২৬–২৭ অর্থবছরের বাজেটে সুদ পরিশোধ এবং শিক্ষা খাতে বরাদ্দের হার যথাক্রমে কত?', opts: ['১৩.৬% ও ১৩.১%', '১২.৫% ও ১১.৮%', '১৪.২% ও ১২.০%', '১০.৮% ও ১৫.০%'], ans: 0, exp: 'মোট বাজেটের ১৩.৬% সুদ পরিশোধে এবং ১৩.১% শিক্ষা খাতে বরাদ্দ রাখা হয়েছে।' },
       { id: 'bd3', cat: 'bangladesh', q: 'বাংলাদেশে সরকারি ‘ফ্যামিলি কার্ড’ পাইলট প্রকল্প উদ্বোধন করা হয় কবে এবং এর মাসিক ভাতা কত?', opts: ['১০ মার্চ ২০২৬; ২,৫০০ টাকা', '২৬ মার্চ ২০২৬; ২,০০০ টাকা', '১৪ এপ্রিল ২০২৬; ৩,০০০ টাকা', '১ জানুয়ারি ২০২৬; ১,৫০০ টাকা'], ans: 0, exp: '১০ মার্চ ২০২৬ ফ্যামিলি কার্ড উদ্বোধন করা হয়; এর আওতায় মাসিক ২,৫০০ টাকা সহায়তা দেওয়া হয়।' },
@@ -620,11 +664,8 @@
       { id: 'bd10', cat: 'bangladesh', q: 'বাংলাদেশের সংবিধানের কত নম্বর অনুচ্ছেদে ‘ন্যায়পাল’ নিয়োগের বিধান রয়েছে?', opts: ['৭৭ নম্বর অনুচ্ছেদ', '৭০ নম্বর অনুচ্ছেদ', '১১৮ নম্বর অনুচ্ছেদ', '১৪২ নম্বর অনুচ্ছেদ'], ans: 0, exp: 'সংবিধানের ৭৭ নম্বর অনুচ্ছেদে ন্যায়পাল প্রতিষ্ঠার বিধান আছে।' },
       { id: 'bd11', cat: 'bangladesh', q: 'ঐতিহাসিক ছয় দফা দাবি আনুষ্ঠানিকভাবে কোথায় ঘোষণা করা হয়েছিল?', opts: ['লাহোরে', 'ঢাকায়', 'করাচিতে', 'আগরতলায়'], ans: 0, exp: '১৯৬৬ সালের ৫–৬ ফেব্রুয়ারি লাহোরে ছয় দফা দাবি উত্থাপন করা হয়।' },
       { id: 'bd12', cat: 'bangladesh', q: 'বাংলাদেশের একমাত্র প্রবাল দ্বীপ সেন্টমার্টিনের স্থানীয় নাম কী?', opts: ['নারিকেল জিঞ্জিরা', 'সোনাদিয়া', 'নিঝুম দ্বীপ', 'ছেঁড়াদ্বীপ'], ans: 0, exp: 'সেন্টমার্টিন দ্বীপের স্থানীয় নাম নারিকেল জিঞ্জিরা।' },
-      { id: 'bd13', cat: 'bangladesh', q: '‘মুজিবনগর সরকার’ শপথ গ্রহণ করেছিল কবে?', opts: ['১৭ এপ্রিল ১৯৭১', '১০ এপ্রিল ১৯৭১', '২৬ মার্চ ১৯৭১', '১৬ ডিসেম্বর ১৯৭১'], ans: 0, exp: '১৯৭১ সালের ১০ এপ্রিল সরকার গঠিত হয় এবং ১৭ এপ্রিল মেহেরপুরের বৈদ্যনাথতলায় শপথ গ্রহণ করে।' },
-      { id: 'bd14', cat: 'bangladesh', q: 'বাংলাদেশের জাতীয় সংসদের মোট আসন সংখ্যা (সংরক্ষিত মহিলা আসনসহ) কতটি?', opts: ['৩৫০টি', '৩০০টি', '৩৩০টি', '৩৪৫টি'], ans: 0, exp: 'সরাসরি নির্বাচিত ৩০০টি ও সংরক্ষিত মহিলা আসন ৫০টিসহ মোট ৩৫০টি আসন।' },
-      { id: 'bd15', cat: 'bangladesh', q: 'বাংলাদেশের বৃহত্তম স্থলবন্দর কোনটি?', opts: ['বেনাপোল', 'হিলি', 'ভোমরা', 'সোনামসজিদ'], ans: 0, exp: 'যশোর জেলার শার্শা উপজেলায় অবস্থিত বেনাপোল দেশের বৃহত্তম স্থলবন্দর।' },
 
-      // International Affairs (15 unique)
+      // International Affairs
       { id: 'int1', cat: 'international', q: 'আন্তর্জাতিক বিচার আদালতে (ICJ) গাম্বিয়া বনাম মিয়ানমার মামলার চূড়ান্ত রায়ে কত ভোটে মিয়ানমার রোহিঙ্গা গণহত্যার জন্য দোষী সাব্যস্ত হয়?', opts: ['৯–৬ ভোটে', '১৫–০ ভোটে', '১০–৫ ভোটে', '৮–৭ ভোটে'], ans: 0, exp: '১৯ নভেম্বর ২০২৬ তারিখে ICJ ৯–৬ ভোটে মিয়ানমারকে রোহিঙ্গা গণহত্যার জন্য দায়ী সাব্যস্ত করে।' },
       { id: 'int2', cat: 'international', q: 'জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচিত হয়েছেন কোন বাংলাদেশি?', opts: ['ড. খলিলুর রহমান', 'হুমায়ুন রশীদ চৌধুরী', 'ড. এ কে আব্দুল মোমেন', 'সৈয়দ মুয়াজ্জেম আলী'], ans: 0, exp: 'বাংলাদেশের ড. খলিলুর রহমান জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি নির্বাচিত হন।' },
       { id: 'int3', cat: 'international', q: 'কপ-৩১ (COP31) জলবায়ু পরিবর্তন সম্মেলন ২০২৬ কোথায় অনুষ্ঠিত হয়?', opts: ['আন্তালিয়া, তুরস্ক', 'বাকু, আজারবাইজান', 'বেলেম, ব্রাজিল', 'দুবাই, সংযুক্ত আরব আমিরাত'], ans: 0, exp: 'নভেম্বর ২০২৬-এ তুরস্কের আন্তালিয়ায় COP31 সম্মেলন অনুষ্ঠিত হয়।' },
@@ -633,66 +674,40 @@
       { id: 'int6', cat: 'international', q: 'নাসার (NASA) মানববাহী চন্দ্রাভিযান ‘আর্টেমিস-২’ (Artemis II) উৎক্ষেপণ করা হয় কবে?', opts: ['১ এপ্রিল ২০২৬', '২০ জুলাই ২০২৬', '১৫ জানুয়ারি ২০২৬', '১০ মে ২০২৬'], ans: 0, exp: '১ এপ্রিল ২০২৬ নাসা চারজন নভোচারীসহ আর্টেমিস-২ মিশন উৎক্ষেপণ করে।' },
       { id: 'int7', cat: 'international', q: '‘ব্লু ইকোনমি’ (Blue Economy) নিচের কোন অর্থনৈতিক ক্ষেত্রের সাথে সম্পর্কিত?', opts: ['সমুদ্র সম্পদ ও সামুদ্রিক অর্থনীতি', 'নবায়নযোগ্য জ্বালানি ও পরিবেশ', 'ডিজিটাল ও সৃজনশীল প্রযুক্তি', 'বয়স্ক নাগরিকদের সেবা অর্থনীতি'], ans: 0, exp: 'সমুদ্র ও সামুদ্রিক সম্পদভিত্তিক টেকসই অর্থনীতিকে ব্লু ইকোনমি বলা হয়।' },
       { id: 'int8', cat: 'international', q: '‘অরেঞ্জ ইকোনমি’ (Orange Economy) বলতে কী বোঝায়?', opts: ['সৃজনশীল ও সাংস্কৃতিক শিল্প অর্থনীতি', 'কৃষি ও বনায়ন অর্থনীতি', 'কয়লা ও জীবাশ্ম জ্বালানি অর্থনীতি', 'স্বাস্থ্য ও চিকিৎসা অর্থনীতি'], ans: 0, exp: 'শিল্প, সাহিত্য, ডিজাইন ও সৃজনশীল মেধাভিত্তিক অর্থনীতি হলো অরেঞ্জ ইকোনমি।' },
-      { id: 'int9', cat: 'international', q: 'কোন প্রণালি পারস্য উপসাগরকে ওমান উপসাগরের সাথে যুক্ত করেছে?', opts: ['হরমুজ প্রণালি', 'মালাক্কা প্রণালি', 'জিব্রাল্টার প্রণালি', 'বসফরাস প্রণালি'], ans: 0, exp: 'হরমুজ প্রণালি পারস্য উপসাগর ও ওমান উপসাগরকে যুক্ত করেছে এবং বিশ্ব জ্বালানি পরিবহনের অন্যতম প্রধান পথ।' },
-      { id: 'int10', cat: 'international', q: 'আন্তর্জাতিক বিচার আদালতের (ICJ) সদর দপ্তর কোথায় অবস্থিত?', opts: ['দ্য হেগ, নেদারল্যান্ডস', 'জেনেভা, সুইজারল্যান্ড', 'নিউইয়র্ক, যুক্তরাষ্ট্র', 'ভিয়েনা, অস্ট্রিয়া'], ans: 0, exp: 'নেদারল্যান্ডসের দ্য হেগ শহরে আন্তর্জাতিক বিচার আদালতের সদর দপ্তর অবস্থিত।' },
-      { id: 'int11', cat: 'international', q: '‘গ্রিন ইকোনমি’ (Green Economy) মূলত কিসের ওপর গুরুত্বারোপ করে?', opts: ['পরিবেশবান্ধব ও টেকসই উন্নয়ন', 'গভীর সমুদ্রের মৎস্য আহরণ', 'সামরিক ও প্রতিরক্ষা শিল্প', 'মহাকাশ গবেষণা অর্থনীতি'], ans: 0, exp: 'কার্বন নিঃসরণ কমিয়ে পরিবেশবান্ধব টেকসই অর্থনৈতিক উন্নয়নই গ্রিন ইকোনমি।' },
-      { id: 'int12', cat: 'international', q: 'জাতিসংঘের নিরাপত্তা পরিষদের স্থায়ী সদস্য রাষ্ট্র কয়টি?', opts: ['৫টি', '১০টি', '১৫টি', '৭টি'], ans: 0, exp: 'যুক্তরাষ্ট্র, যুক্তরাজ্য, ফ্রান্স, রাশিয়া ও চীন—এই ৫টি রাষ্ট্র নিরাপত্তা পরিষদের স্থায়ী সদস্য।' },
-      { id: 'int13', cat: 'international', q: '‘সিলভার ইকোনমি’ (Silver Economy) কোন জনগোষ্ঠীকে কেন্দ্র করে গড়ে উঠেছে?', opts: ['প্রবীণ বা বয়স্ক নাগরিকদের চাহিদা ও সেবা', 'তরুণ উদ্যোক্তাদের স্টার্টআপ', 'নারী শ্রমশক্তি ও কুটির শিল্প', 'শিশু শিক্ষা ও স্বাস্থ্যসেবা'], ans: 0, exp: 'বয়স্ক নাগরিকদের স্বাস্থ্য, আবাসন ও জীবনযাত্রার চাহিদাভিত্তিক অর্থনীতিকে সিলভার ইকোনমি বলে।' },
-      { id: 'int14', cat: 'international', q: '‘ব্রিকস’ (BRICS) জোটের নিউ ডেভেলপমেন্ট ব্যাংকের (NDB) সদর দপ্তর কোথায়?', opts: ['সাংহাই, চীন', 'মস্কো, রাশিয়া', 'নয়াদিল্লি, ভারত', 'জোহানেসবার্গ, দক্ষিণ আফ্রিকা'], ans: 0, exp: 'চীনের সাংহাই শহরে নিউ ডেভেলপমেন্ট ব্যাংকের সদর দপ্তর অবস্থিত।' },
-      { id: 'int15', cat: 'international', q: 'বিশ্বের গভীরতম হ্রদ ‘বৈকাল হ্রদ’ কোন দেশে অবস্থিত?', opts: ['রাশিয়া', 'কানাডা', 'কাজাখস্তান', 'তানজানিয়া'], ans: 0, exp: 'রাশিয়ার সাইবেরিয়া অঞ্চলে বিশ্বের গভীরতম স্বাদুপানির হ্রদ বৈকাল অবস্থিত।' },
+      { id: 'int9', cat: 'international', q: 'বিশ্বে বৃহত্তম প্রণালি কোনটি যা পারস্য উপসাগরকে ওমান উপসাগরের সাথে যুক্ত করেছে?', opts: ['হরমুজ প্রণালি', 'মালাক্কা প্রণালি', 'জিব্রাল্টার প্রণালি', 'বসফরাস প্রণালি'], ans: 0, exp: 'হরমুজ প্রণালি পারস্য উপসাগর ও ওমান উপসাগরকে যুক্ত করেছে এবং বিশ্ব জ্বালানি পরিবহনের অন্যতম প্রধান পথ।' },
+      { id: 'int10', cat: 'international', q: 'আন্তর্জাতিক আদালতের (ICJ) সদর দপ্তর কোথায় অবস্থিত?', opts: ['দ্য হেগ, নেদারল্যান্ডস', 'জেনেভা, সুইজারল্যান্ড', 'নিউইয়র্ক, যুক্তরাষ্ট্র', 'ভিয়েনা, অস্ট্রিয়া'], ans: 0, exp: 'নেদারল্যান্ডসের দ্য হেগ শহরে আন্তর্জাতিক বিচার আদালতের সদর দপ্তর অবস্থিত।' },
 
-      // Sports & Awards (15 unique — strictly verified zero duplicates)
+      // Sports & Awards
       { id: 'sp1', cat: 'sports', q: '২০২৬ ফিফা বিশ্বকাপ ফুটবলের ফাইনাল ম্যাচ অনুষ্ঠিত হয়েছে কোন স্টেডিয়ামে?', opts: ['মেটলাইফ স্টেডিয়াম (নিউ জার্সি)', 'আজতেকা স্টেডিয়াম (মেক্সিকো সিটি)', 'সফাই স্টেডিয়াম (লস অ্যাঞ্জেলেস)', 'লুসাইল স্টেডিয়াম (কাতার)'], ans: 0, exp: 'যুক্তরাষ্ট্রের নিউ জার্সির মেটলাইফ স্টেডিয়ামে ২০২৬ ফিফা বিশ্বকাপের ফাইনাল অনুষ্ঠিত হয়।' },
       { id: 'sp2', cat: 'sports', q: '২০২৬ ফিফা বিশ্বকাপ ফুটবলে মোট কয়টি দল অংশগ্রহণ করেছে?', opts: ['৪৮টি দল', '৩২টি দল', '৩৬টি দল', '৪০টি দল'], ans: 0, exp: 'প্রথমবারের মতো ৪৮টি দল নিয়ে ২০২৬ ফিফা বিশ্বকাপ অনুষ্ঠিত হয়।' },
       { id: 'sp3', cat: 'sports', q: '২০তম এশিয়ান গেমস ২০২৬ কোথায় অনুষ্ঠিত হয়?', opts: ['আইচি-নাগোয়া, জাপান', 'হাংঝু, চীন', 'দোহা, কাতার', 'রিয়াদ, সৌদি আরব'], ans: 0, exp: 'জাপানের আইচি ও নাগোয়ায় ২০তম এশিয়ান গেমস ২০২৬ অনুষ্ঠিত হয়।' },
-      { id: 'sp4', cat: 'sports', q: 'প্রতি বছর নোবেল পুরস্কার বিজয়ীদের নাম কোন মাসে ঘোষণা করা হয়?', opts: ['অক্টোবর মাসে', 'ডিসেম্বর মাসে', 'জানুয়ারি মাসে', 'সেপ্টেম্বর মাসে'], ans: 0, exp: 'অক্টোবর মাসে নোবেল বিজয়ীদের নাম ঘোষণা করা হয় এবং ১০ ডিসেম্বর পুরস্কার প্রদান করা হয়।' },
+      { id: 'sp4', cat: 'sports', q: '২০২৬ সালে শান্তিতে নোবেল পুরস্কার ও আন্তর্জাতিক পুরস্কারসমূহ কোন মাসে ঘোষণা করা হয়?', opts: ['অক্টোবর মাসে', 'ডিসেম্বর মাসে', 'জানুয়ারি মাসে', 'সেপ্টেম্বর মাসে'], ans: 0, exp: 'প্রতি বছর অক্টোবর মাসে নোবেল পুরস্কার বিজয়ীদের নাম ঘোষণা করা হয়।' },
       { id: 'sp5', cat: 'sports', q: 'বাংলাদেশ ক্রিকেট দল কোন সালে টেস্ট স্ট্যাটাস লাভ করে?', opts: ['২০০০ সালে', '১৯৯৭ সালে', '১৯৯৯ সালে', '২০০১ সালে'], ans: 0, exp: '২৬ জুন ২০০০ সালে বাংলাদেশ আইসিসির পূর্ণ সদস্য ও টেস্ট মর্যাদা লাভ করে।' },
       { id: 'sp6', cat: 'sports', q: '‘একুশে পদক’ প্রদান করা হয় কোন মন্ত্রণালয়ের তত্ত্বাবধানে?', opts: ['সংস্কৃতি বিষয়ক মন্ত্রণালয়', 'শিক্ষা মন্ত্রণালয়', 'তথ্য ও সম্প্রচার মন্ত্রণালয়', 'মন্ত্রিপরিষদ বিভাগ'], ans: 0, exp: 'সংস্কৃতি বিষয়ক মন্ত্রণালয় প্রতি বছর একুশে পদক প্রদান করে।' },
       { id: 'sp7', cat: 'sports', q: 'আধুনিক অলিম্পিক গেমসের জনক বলা হয় কাকে?', opts: ['ব্যারন পিয়েরে দ্য কুবার্তিন', 'জুয়ান আন্তোনিও সামারাঞ্চ', 'থমাস বাখ', 'জুল রিমে'], ans: 0, exp: 'ফরাসি শিক্ষাবিদ ব্যারন পিয়েরে দ্য কুবার্তিনকে আধুনিক অলিম্পিকের জনক বলা হয়।' },
-      { id: 'sp8', cat: 'sports', q: 'ক্রিকেটে ‘ডাকওয়ার্থ-লুইস-স্টার্ন’ (DLS) পদ্ধতি ব্যবহৃত হয় কেন?', opts: ['বৃষ্টি বা দুর্যোগে বিঘ্নিত ম্যাচে লক্ষ্য নির্ধারণে', 'বোলিং অ্যাকশন যাচাইয়ে', 'আম্পায়ারের সিদ্ধান্ত পর্যালোচনায়', 'পিচের আর্দ্রতা পরিমাপে'], ans: 0, exp: 'আবহাওয়াজনিত কারণে ওভার কমে গেলে নতুন লক্ষ্যমাত্রা নির্ধারণে DLS পদ্ধতি ব্যবহৃত হয়।' },
-      { id: 'sp9', cat: 'sports', q: '২০২৬ ফিফা বিশ্বকাপ ফুটবলের যৌথ আয়োজক দেশ কোন তিনটি?', opts: ['যুক্তরাষ্ট্র, কানাডা ও মেক্সিকো', 'স্পেন, পর্তুগাল ও মরক্কো', 'ব্রাজিল, আর্জেন্টিনা ও উরুগুয়ে', 'জাপান, দক্ষিণ কোরিয়া ও চীন'], ans: 0, exp: 'উত্তর আমেরিকার তিনটি দেশ—যুক্তরাষ্ট্র, কানাডা ও মেক্সিকো ২০২৬ বিশ্বকাপ আয়োজন করে।' },
-      { id: 'sp10', cat: 'sports', q: '‘ব্যালন ডি’অর’ (Ballon d’Or) পুরস্কার কোন সাময়িকী প্রদান করে?', opts: ['ফ্রান্স ফুটবল (France Football)', 'ফিফা (FIFA)', 'উয়েফা (UEFA)', 'ওয়ার্ল্ড সকার'], ans: 0, exp: 'ফরাসি সাময়িকী ‘ফ্রান্স ফুটবল’ ১৯৫৬ সাল থেকে ব্যালন ডি’অর প্রদান করে আসছে।' },
-      { id: 'sp11', cat: 'sports', q: 'বাংলাদেশের সর্বোচ্চ বেসামরিক রাষ্ট্রীয় পুরস্কার কোনটি?', opts: ['স্বাধীনতা পুরস্কার', 'একুশে পদক', 'বাংলা একাডেমি সাহিত্য পুরস্কার', 'বীরশ্রেষ্ঠ পদক'], ans: 0, exp: '১৯৭৭ সাল থেকে প্রবর্তিত ‘স্বাধীনতা পুরস্কার’ বাংলাদেশের সর্বোচ্চ বেসামরিক সম্মাননা।' },
-      { id: 'sp12', cat: 'sports', q: 'অস্কার বা একাডেমি পুরস্কার কোন ক্ষেত্রে অবদানের জন্য দেওয়া হয়?', opts: ['চলচ্চিত্র শিল্প', 'সাহিত্য ও সাংবাদিকতা', 'চিকিৎসাবিজ্ঞান', 'স্থাপত্যকলা'], ans: 0, exp: 'যুক্তরাষ্ট্রের একাডেমি অব মোশন পিকচার আর্টস অ্যান্ড সায়েন্সেস চলচ্চিত্রের জন্য অস্কার প্রদান করে।' },
-      { id: 'sp13', cat: 'sports', q: 'আইসিসি চ্যাম্পিয়ন্স ট্রফি ২০২৫-এর শিরোপা জয় করে কোন দেশ?', opts: ['ভারত', 'নিউজিল্যান্ড', 'অস্ট্রেলিয়া', 'দক্ষিণ আফ্রিকা'], ans: 0, exp: 'ফাইনালে নিউজিল্যান্ডকে হারিয়ে ভারত ২০২৫ আইসিসি চ্যাম্পিয়ন্স ট্রফি জয় করে।' },
-      { id: 'sp14', cat: 'sports', q: '‘পুলিৎজার পুরস্কার’ (Pulitzer Prize) কোন দেশের সর্বোচ্চ সাংবাদিকতা ও সাহিত্য পুরস্কার?', opts: ['যুক্তরাষ্ট্র', 'যুক্তরাজ্য', 'সুইডেন', 'কানাডা'], ans: 0, exp: 'যুক্তরাষ্ট্রের কলাম্বিয়া বিশ্ববিদ্যালয় সাংবাদিকতা, সাহিত্য ও সংগীতে পুলিৎজার পুরস্কার প্রদান করে।' },
-      { id: 'sp15', cat: 'sports', q: 'ক্রিকেট ইতিহাসে প্রথম ‘হ্যাটট্রিক’ করেছিলেন কোন বোলার?', opts: ['ফ্রেড স্পফোর্থ', 'ওয়াসিম আকরাম', 'কপিল দেব', 'শেন ওয়ার্ন'], ans: 0, exp: '১৮৭৯ সালে মেলবোর্নে ইংল্যান্ডের বিপক্ষে অস্ট্রেলিয়ার ফ্রেড স্পফোর্থ প্রথম টেস্ট হ্যাটট্রিক করেন।' }
+      { id: 'sp8', cat: 'sports', q: 'ক্রিকেটে ‘ডাকওয়ার্থ-লুইস-স্টার্ন’ (DLS) পদ্ধতি ব্যবহৃত হয় কেন?', opts: ['বৃষ্টি বা দুর্যোগে বিঘ্নিত ম্যাচে লক্ষ্য নির্ধারণে', 'বোলিং অ্যাকশন যাচাইয়ে', 'আম্পায়ারের সিদ্ধান্ত পর্যালোচনায়', 'পিচের আর্দ্রতা পরিমাপে'], ans: 0, exp: 'আবহাওয়াজনিত কারণে ওভার কমে গেলে নতুন লক্ষ্যমাত্রা নির্ধারণে DLS পদ্ধতি ব্যবহৃত হয়।' }
     ];
 
-    // Strict Global & Per-Section Deduplication Helper
-    function normalizeText(str) {
-      return String(str)
-        .replace(/[‘’'"“”।?!,;:\-\(\)\s]+/g, '')
-        .toLowerCase();
-    }
+    const QUESTIONS = deduplicateQuestions(RAW_QUESTIONS);
 
-    function getUniqueQuestions(list) {
-      const seenIds = new Set();
-      const seenTexts = new Set();
-      return list.filter(item => {
-        const norm = normalizeText(item.q);
-        if (seenIds.has(item.id) || seenTexts.has(norm)) return false;
-        seenIds.add(item.id);
-        seenTexts.add(norm);
-        return true;
-      });
+    function getCategoryQuestions(cat) {
+      return deduplicateQuestions(QUESTIONS.filter(q => q.cat === cat));
     }
-
-    const QUESTIONS = getUniqueQuestions(RAW_QUESTIONS);
 
     // App State
     let currentSection = 'mix';
     let activeQuestions = [];
     let currentPage = 1;
     const PER_PAGE = 10;
-    let userAnswers = {};
-    let shuffledOptsMap = {};
+    let userAnswers = {}; // { index: selectedOrigOptionIndex }
+    let shuffledOptsMap = {}; // { index: [{ text, origIdx }] }
     let examMode = false;
     let examSubmitted = false;
     let timerInterval = null;
     let timeLeft = 0;
     let tabStrikes = 0;
 
+    // Shuffle helper
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -702,7 +717,7 @@
       return a;
     }
 
-    // Prepare question list (guarantees zero duplicate questions in activeQuestions)
+    // Prepare question list with mandatory option shuffling & zero duplicates
     function loadQuestionSet(list, isExam = false, minutes = 15, title = '') {
       clearInterval(timerInterval);
       examMode = isExam;
@@ -711,7 +726,7 @@
       shuffledOptsMap = {};
       currentPage = 1;
 
-      const uniqueList = getUniqueQuestions(list);
+      const uniqueList = deduplicateQuestions(list);
       activeQuestions = isExam ? shuffle(uniqueList) : uniqueList;
 
       activeQuestions.forEach((q, idx) => {
@@ -752,6 +767,7 @@
       document.getElementById('examTimer').textContent = `সময়: ${m}:${s}`;
     }
 
+    // 3-Strike Tab Switch Protection during Timed Exam
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && examMode && !examSubmitted) {
         tabStrikes++;
@@ -764,6 +780,7 @@
       }
     });
 
+    // Bengali Option Labels & Keyboard Shortcuts
     const BN_KEYS = ['ক', 'খ', 'গ', 'ঘ'];
     document.addEventListener('keydown', (e) => {
       const idx = BN_KEYS.indexOf(e.key);
@@ -845,6 +862,7 @@
       renderQuestions();
     }
 
+    // Render Questions & Pagination
     function renderQuestions() {
       const container = document.getElementById('questionList');
       const pag = document.getElementById('pagination');
@@ -914,6 +932,7 @@
       document.getElementById('questionList').scrollIntoView({ behavior: 'smooth' });
     }
 
+    // Section Switching + Silent Deep Linking (?section=...)
     function switchSection(sec, updateUrl = true) {
       currentSection = sec;
       clearInterval(timerInterval);
@@ -938,15 +957,15 @@
       if (sec === 'mix') {
         panel.innerHTML = `
           <div class="panel-title">
-            <span>মিক্স অনুশীলন (${QUESTIONS.length}টি ইউনিক প্রশ্ন)</span>
+            <span>মিক্স প্রশ্ন অনুশীলন (সব বিষয় মিলিয়ে)</span>
             <button class="btn-outline" onclick="loadQuestionSet(shuffle(QUESTIONS), false)">🔀 প্রশ্ন এলোমেলো করুন</button>
           </div>
-          <p style="font-size:13px;color:var(--text-muted);">সব বিভাগ মিলিয়ে সম্পূর্ণ রিপিট-মুক্ত ও তথ্য-সংশোধিত প্রশ্নব্যাংক।</p>
+          <p style="font-size:13px;color:var(--text-muted);">বাংলাদেশ, আন্তর্জাতিক ও সাম্প্রতিক বিষয়াবলির বাছাইকৃত ও তথ্য-সংশোধিত প্রশ্ন।</p>
         `;
         loadQuestionSet(shuffle(QUESTIONS), false);
       } else if (sec === 'bangladesh' || sec === 'international' || sec === 'sports') {
         const titles = { bangladesh: 'বাংলাদেশ বিষয়াবলি', international: 'আন্তর্জাতিক বিষয়াবলি', sports: 'খেলাধুলা ও পুরস্কার' };
-        const filtered = getUniqueQuestions(QUESTIONS.filter(q => q.cat === sec));
+        const filtered = getCategoryQuestions(sec);
         panel.innerHTML = `
           <div class="panel-title">
             <span>${titles[sec]} (${filtered.length}টি ইউনিক প্রশ্ন)</span>
@@ -961,32 +980,35 @@
           cards += `
             <div class="mt-card" onclick="startModelTest(${i})">
               <strong>মডেল টেস্ট ${num}</strong>
-              <span>৩০টি ইউনিক প্রশ্ন • ২০ মিনিট</span>
+              <span>৩০টি প্রশ্ন • ২০ মিনিট</span>
             </div>
           `;
         }
         panel.innerHTML = `
           <div class="panel-title"><span>পূর্ণাঙ্গ মডেল টেস্ট (০১–১৫)</span></div>
-          <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">প্রতিটি মডেল টেস্টে ৩০টি সম্পূর্ণ আলাদা (রিপিট-মুক্ত) প্রশ্ন থাকবে। নেগেটিভ মার্কিং: ০.২৫।</p>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">যেকোনো মডেল টেস্টে ক্লিক করলে ফুলস্ক্রিন ও টাইমড পরীক্ষা শুরু হবে (নেগেটিভ মার্কিং: ০.২৫)।</p>
           <div class="mt-grid">${cards}</div>
         `;
         activeQuestions = [];
         renderQuestions();
       } else if (sec === 'custom-exam') {
+        const bdCount = getCategoryQuestions('bangladesh').length;
+        const intCount = getCategoryQuestions('international').length;
+        const spCount = getCategoryQuestions('sports').length;
         panel.innerHTML = `
           <div class="panel-title"><span>নিজের মতো কাস্টম মডেল টেস্ট তৈরি করুন</span></div>
           <div class="grid-controls">
             <div class="field">
               <label>বিষয় নির্বাচন করুন</label>
               <select id="customCat">
-                <option value="all">সব বিষয় মিলিয়ে (${QUESTIONS.length}টি উপলব্ধ)</option>
-                <option value="bangladesh">শুধু বাংলাদেশ বিষয়াবলি (${QUESTIONS.filter(q => q.cat === 'bangladesh').length}টি উপলব্ধ)</option>
-                <option value="international">শুধু আন্তর্জাতিক বিষয়াবলি (${QUESTIONS.filter(q => q.cat === 'international').length}টি উপলব্ধ)</option>
-                <option value="sports">শুধু খেলাধুলা ও পুরস্কার (${QUESTIONS.filter(q => q.cat === 'sports').length}টি উপলব্ধ)</option>
+                <option value="all">সব বিষয় মিলিয়ে (${QUESTIONS.length}টি ইউনিক)</option>
+                <option value="bangladesh">শুধু বাংলাদেশ বিষয়াবলি (${bdCount}টি ইউনিক)</option>
+                <option value="international">শুধু আন্তর্জাতিক বিষয়াবলি (${intCount}টি ইউনিক)</option>
+                <option value="sports">শুধু খেলাধুলা ও পুরস্কার (${spCount}টি ইউনিক)</option>
               </select>
             </div>
             <div class="field">
-              <label>প্রশ্নের সংখ্যা (সর্বোচ্চ উপলব্ধ পর্যন্ত)</label>
+              <label>প্রশ্নের সংখ্যা</label>
               <input type="number" id="customCount" min="5" max="100" value="15" />
             </div>
             <div class="field">
@@ -999,7 +1021,7 @@
         activeQuestions = [];
         renderQuestions();
       } else if (sec === 'history') {
-        const wrongList = getUniqueQuestions(QUESTIONS.filter(q => userState.wrongIds.includes(q.id)));
+        const wrongList = deduplicateQuestions(QUESTIONS.filter(q => userState.wrongIds.includes(q.id)));
         const histHtml = userState.history.length
           ? userState.history.map(h => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${h.title}</strong> (${h.date}) — স্কোর: <strong>${h.score}</strong> / ${h.total} (সঠিক: ${h.correct}, ভুল: ${h.wrong})</div>`).join('')
           : '<p style="font-size:13px;color:var(--text-muted);">এখনো কোনো পরীক্ষার রেকর্ড নেই।</p>';
@@ -1016,34 +1038,28 @@
     }
 
     function startQuickCategoryExam(cat, title) {
-      const pool = getUniqueQuestions(QUESTIONS.filter(q => q.cat === cat));
+      const pool = getCategoryQuestions(cat);
       loadQuestionSet(pool, true, Math.max(5, Math.ceil(pool.length * 0.7)), `${title} মডেল টেস্ট`);
     }
 
     function startModelTest(num) {
-      // Deterministic rotation + shuffle across unique bank, capped at unique count so zero duplicates ever occur
-      const uniqueBank = getUniqueQuestions(QUESTIONS);
-      const offset = ((num - 1) * 3) % uniqueBank.length;
-      const rotated = uniqueBank.slice(offset).concat(uniqueBank.slice(0, offset));
-      const set30 = shuffle(rotated).slice(0, Math.min(30, uniqueBank.length));
-      loadQuestionSet(set30, true, 20, `মডেল টেস্ট ${String(num).padStart(2, '0')}`);
+      // Rotate through unique bank without repeating the same question inside a single test
+      const uniquePool = deduplicateQuestions(QUESTIONS);
+      const offset = ((num - 1) * 4) % uniquePool.length;
+      const rotated = uniquePool.slice(offset).concat(uniquePool.slice(0, offset));
+      const setQuestions = shuffle(rotated).slice(0, Math.min(30, uniquePool.length));
+      loadQuestionSet(setQuestions, true, 20, `মডেল টেস্ট ${String(num).padStart(2, '0')}`);
     }
 
     function startCustomExam() {
       const cat = document.getElementById('customCat').value;
-      const requested = Math.max(1, parseInt(document.getElementById('customCount').value, 10) || 15);
+      const count = Math.max(1, parseInt(document.getElementById('customCount').value, 10) || 15);
       const mins = Math.max(1, parseInt(document.getElementById('customTime').value, 10) || 10);
 
-      const base = getUniqueQuestions(cat === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.cat === cat));
-      const finalSet = shuffle(base).slice(0, Math.min(requested, base.length));
-
-      const catLabels = {
-        all: 'কাস্টম মিক্স টেস্ট',
-        bangladesh: 'কাস্টম বাংলাদেশ টেস্ট',
-        international: 'কাস্টম আন্তর্জাতিক টেস্ট',
-        sports: 'কাস্টম খেলাধুলা ও পুরস্কার টেস্ট'
-      };
-      loadQuestionSet(finalSet, true, mins, `${catLabels[cat]} (${finalSet.length}টি প্রশ্ন)`);
+      const base = cat === 'all' ? deduplicateQuestions(QUESTIONS) : getCategoryQuestions(cat);
+      const finalSet = shuffle(base).slice(0, Math.min(count, base.length));
+      const label = cat === 'all' ? 'কাস্টম মিক্স টেস্ট' : `কাস্টম টেস্ট (${cat})`;
+      loadQuestionSet(finalSet, true, mins, label);
     }
 
     function clearWrongBank() {
@@ -1079,6 +1095,7 @@
       }
     }
 
+    // Initialize App on Load
     (function init() {
       const savedTheme = localStorage.getItem('gk_theme_v1');
       const foundIdx = THEMES.findIndex(t => t.id === savedTheme);
@@ -1092,4 +1109,4 @@
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
-    </html>
+  </html>
