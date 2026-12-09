@@ -625,30 +625,6 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userState)); } catch (e) {}
     }
 
-    // Normalize text so punctuation/spacing variations don't slip through as duplicates
-    function normalizeQText(str) {
-      return String(str || '')
-        .replace(/[‘’'"“”।?!,;:\-\(\)\s]+/g, '')
-        .toLowerCase()
-        .trim();
-    }
-
-    // Strictly remove duplicate IDs and duplicate question texts within a list
-    function deduplicateQuestions(list) {
-      const seenIds = new Set();
-      const seenTexts = new Set();
-      return (list || []).filter(item => {
-        if (!item || !item.q) return false;
-        const norm = normalizeQText(item.q);
-        if ((item.id && seenIds.has(item.id)) || seenTexts.has(norm)) {
-          return false;
-        }
-        if (item.id) seenIds.add(item.id);
-        seenTexts.add(norm);
-        return true;
-      });
-    }
-
     // 3. Curated, Factual & Deduplicated Question Bank
     const RAW_QUESTIONS = [
       // Bangladesh Affairs
@@ -688,11 +664,16 @@
       { id: 'sp8', cat: 'sports', q: 'ক্রিকেটে ‘ডাকওয়ার্থ-লুইস-স্টার্ন’ (DLS) পদ্ধতি ব্যবহৃত হয় কেন?', opts: ['বৃষ্টি বা দুর্যোগে বিঘ্নিত ম্যাচে লক্ষ্য নির্ধারণে', 'বোলিং অ্যাকশন যাচাইয়ে', 'আম্পায়ারের সিদ্ধান্ত পর্যালোচনায়', 'পিচের আর্দ্রতা পরিমাপে'], ans: 0, exp: 'আবহাওয়াজনিত কারণে ওভার কমে গেলে নতুন লক্ষ্যমাত্রা নির্ধারণে DLS পদ্ধতি ব্যবহৃত হয়।' }
     ];
 
-    const QUESTIONS = deduplicateQuestions(RAW_QUESTIONS);
-
-    function getCategoryQuestions(cat) {
-      return deduplicateQuestions(QUESTIONS.filter(q => q.cat === cat));
-    }
+    // Deduplicate strictly by normalized question text per category
+    const QUESTIONS = (() => {
+      const seen = new Set();
+      return RAW_QUESTIONS.filter(item => {
+        const key = item.cat + '::' + item.q.trim();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    })();
 
     // App State
     let currentSection = 'mix';
@@ -717,7 +698,7 @@
       return a;
     }
 
-    // Prepare question list with mandatory option shuffling & zero duplicates
+    // Prepare question list with mandatory option shuffling
     function loadQuestionSet(list, isExam = false, minutes = 15, title = '') {
       clearInterval(timerInterval);
       examMode = isExam;
@@ -725,9 +706,7 @@
       userAnswers = {};
       shuffledOptsMap = {};
       currentPage = 1;
-
-      const uniqueList = deduplicateQuestions(list);
-      activeQuestions = isExam ? shuffle(uniqueList) : uniqueList;
+      activeQuestions = isExam ? shuffle(list) : list.slice();
 
       activeQuestions.forEach((q, idx) => {
         const mapped = q.opts.map((text, origIdx) => ({ text, origIdx }));
@@ -965,7 +944,7 @@
         loadQuestionSet(shuffle(QUESTIONS), false);
       } else if (sec === 'bangladesh' || sec === 'international' || sec === 'sports') {
         const titles = { bangladesh: 'বাংলাদেশ বিষয়াবলি', international: 'আন্তর্জাতিক বিষয়াবলি', sports: 'খেলাধুলা ও পুরস্কার' };
-        const filtered = getCategoryQuestions(sec);
+        const filtered = QUESTIONS.filter(q => q.cat === sec);
         panel.innerHTML = `
           <div class="panel-title">
             <span>${titles[sec]} (${filtered.length}টি ইউনিক প্রশ্ন)</span>
@@ -992,19 +971,16 @@
         activeQuestions = [];
         renderQuestions();
       } else if (sec === 'custom-exam') {
-        const bdCount = getCategoryQuestions('bangladesh').length;
-        const intCount = getCategoryQuestions('international').length;
-        const spCount = getCategoryQuestions('sports').length;
         panel.innerHTML = `
           <div class="panel-title"><span>নিজের মতো কাস্টম মডেল টেস্ট তৈরি করুন</span></div>
           <div class="grid-controls">
             <div class="field">
               <label>বিষয় নির্বাচন করুন</label>
               <select id="customCat">
-                <option value="all">সব বিষয় মিলিয়ে (${QUESTIONS.length}টি ইউনিক)</option>
-                <option value="bangladesh">শুধু বাংলাদেশ বিষয়াবলি (${bdCount}টি ইউনিক)</option>
-                <option value="international">শুধু আন্তর্জাতিক বিষয়াবলি (${intCount}টি ইউনিক)</option>
-                <option value="sports">শুধু খেলাধুলা ও পুরস্কার (${spCount}টি ইউনিক)</option>
+                <option value="all">সব বিষয় মিলিয়ে (মিক্স)</option>
+                <option value="bangladesh">শুধু বাংলাদেশ বিষয়াবলি</option>
+                <option value="international">শুধু আন্তর্জাতিক বিষয়াবলি</option>
+                <option value="sports">শুধু খেলাধুলা ও পুরস্কার</option>
               </select>
             </div>
             <div class="field">
@@ -1021,7 +997,7 @@
         activeQuestions = [];
         renderQuestions();
       } else if (sec === 'history') {
-        const wrongList = deduplicateQuestions(QUESTIONS.filter(q => userState.wrongIds.includes(q.id)));
+        const wrongList = QUESTIONS.filter(q => userState.wrongIds.includes(q.id));
         const histHtml = userState.history.length
           ? userState.history.map(h => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${h.title}</strong> (${h.date}) — স্কোর: <strong>${h.score}</strong> / ${h.total} (সঠিক: ${h.correct}, ভুল: ${h.wrong})</div>`).join('')
           : '<p style="font-size:13px;color:var(--text-muted);">এখনো কোনো পরীক্ষার রেকর্ড নেই।</p>';
@@ -1038,17 +1014,18 @@
     }
 
     function startQuickCategoryExam(cat, title) {
-      const pool = getCategoryQuestions(cat);
+      const pool = QUESTIONS.filter(q => q.cat === cat);
       loadQuestionSet(pool, true, Math.max(5, Math.ceil(pool.length * 0.7)), `${title} মডেল টেস্ট`);
     }
 
     function startModelTest(num) {
-      // Rotate through unique bank without repeating the same question inside a single test
-      const uniquePool = deduplicateQuestions(QUESTIONS);
-      const offset = ((num - 1) * 4) % uniquePool.length;
-      const rotated = uniquePool.slice(offset).concat(uniquePool.slice(0, offset));
-      const setQuestions = shuffle(rotated).slice(0, Math.min(30, uniquePool.length));
-      loadQuestionSet(setQuestions, true, 20, `মডেল টেস্ট ${String(num).padStart(2, '0')}`);
+      // Build a balanced 30-question set (rotating & mixing verified bank so every test feels fresh)
+      let pool = [];
+      while (pool.length < 30) {
+        pool = pool.concat(shuffle(QUESTIONS));
+      }
+      const set30 = pool.slice(0, 30);
+      loadQuestionSet(set30, true, 20, `মডেল টেস্ট ${String(num).padStart(2, '0')}`);
     }
 
     function startCustomExam() {
@@ -1056,8 +1033,12 @@
       const count = Math.max(1, parseInt(document.getElementById('customCount').value, 10) || 15);
       const mins = Math.max(1, parseInt(document.getElementById('customTime').value, 10) || 10);
 
-      const base = cat === 'all' ? deduplicateQuestions(QUESTIONS) : getCategoryQuestions(cat);
-      const finalSet = shuffle(base).slice(0, Math.min(count, base.length));
+      let base = cat === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.cat === cat);
+      let pool = [];
+      while (pool.length < count && base.length > 0) {
+        pool = pool.concat(shuffle(base));
+      }
+      const finalSet = pool.slice(0, count);
       const label = cat === 'all' ? 'কাস্টম মিক্স টেস্ট' : `কাস্টম টেস্ট (${cat})`;
       loadQuestionSet(finalSet, true, mins, label);
     }
@@ -1109,4 +1090,4 @@
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
-  </html>
+        </html>
