@@ -173,9 +173,9 @@
 
   <header class="surface-card sticky top-0 z-40 border-x-0 border-t-0 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <button type="button" onclick="goHome('mix')" class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full subtle-box hover:border-indigo-500 transition">
+      <button type="button" id="top-back-btn" onclick="handleTopBackButton()" class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full subtle-box hover:border-indigo-500 transition">
         <span>←</span>
-        <span>হোম</span>
+        <span id="top-back-label">হোম</span>
       </button>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -841,23 +841,71 @@
     /* ==========================================================================
        6. SILENT DEEP-LINKED SECTIONS (?section=...) & CHANGELOG VIEW
        ========================================================================== */
+    function pushAppHistory(viewName, sectionSlug) {
+      try {
+        const url = new URL(window.location.href);
+        if (sectionSlug) url.searchParams.set('section', sectionSlug);
+        window.history.pushState({ view: viewName, section: sectionSlug || state.sectionSlug }, '', url.toString());
+      } catch (e) {}
+    }
+
     function updateUrlSection(slug) {
       try {
         const url = new URL(window.location.href);
         url.searchParams.set('section', slug);
-        window.history.replaceState({ section: slug }, '', url.toString());
+        window.history.replaceState({ view: state.view, section: slug }, '', url.toString());
       } catch (e) {}
     }
 
-    function switchSection(slug) {
+    function switchSection(slug, skipHistory) {
       const sec = SECTIONS.find(function (s) { return s.slug === slug; }) || SECTIONS[0];
       state.view = 'selection';
       state.sectionSlug = sec.slug;
       state.activeTab = sec.tab;
       state.topicCat = sec.cat;
-      updateUrlSection(sec.slug);
+      if (!skipHistory) pushAppHistory('selection', sec.slug);
+      else updateUrlSection(sec.slug);
       render();
     }
+
+    function handleTopBackButton() {
+      if (state.view === 'exam') {
+        if (!confirm('পরীক্ষা থেকে বের হয়ে মেনুতে ফিরে যেতে চাও? তোমার অগ্রগতি সংরক্ষিত থাকবে।')) return;
+        saveActiveExam();
+        goHome(state.sectionSlug);
+        return;
+      }
+      if (state.view === 'result' || state.view === 'changelog') {
+        goHome(state.sectionSlug);
+        return;
+      }
+      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.hostname) !== -1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    window.addEventListener('popstate', function (e) {
+      const st = e.state;
+      if (state.view === 'exam') {
+        saveActiveExam();
+        stopTimer();
+        exitFullscreenSafe();
+      }
+      if (st && st.view === 'changelog') {
+        state.view = 'changelog';
+        render();
+        return;
+      }
+      const targetSlug = (st && st.section) ? st.section : 'mix';
+      const sec = SECTIONS.find(function (s) { return s.slug === targetSlug; }) || SECTIONS[0];
+      state.view = 'selection';
+      state.sectionSlug = sec.slug;
+      state.activeTab = sec.tab;
+      state.topicCat = sec.cat;
+      render();
+    });
 
     function restoreSectionFromUrl() {
       try {
@@ -880,6 +928,7 @@
       stopTimer();
       exitFullscreenSafe();
       state.view = 'changelog';
+      pushAppHistory('changelog', state.sectionSlug);
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -970,6 +1019,7 @@
       }
 
       saveActiveExam();
+      pushAppHistory('exam', state.sectionSlug);
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1312,6 +1362,7 @@
       saveStats();
       clearActiveExam();
       state.view = 'result';
+      pushAppHistory('result', state.sectionSlug);
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1370,6 +1421,7 @@
         switchSection(targetSlug);
         return;
       }
+      pushAppHistory('selection', state.sectionSlug);
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1425,7 +1477,18 @@
     /* ==========================================================================
        11. UI RENDERING
        ========================================================================== */
+    function updateTopBackButtonUI() {
+      const lbl = document.getElementById('top-back-label');
+      if (!lbl) return;
+      if (state.view === 'exam' || state.view === 'result' || state.view === 'changelog') {
+        lbl.textContent = 'মেনুতে ফিরুন';
+      } else {
+        lbl.textContent = 'হোম';
+      }
+    }
+
     function render() {
+      updateTopBackButtonUI();
       const root = document.getElementById('app-root');
       if (!root) return;
       try {
@@ -2210,4 +2273,4 @@
     }
   </script>
 </body>
-  </html>
+                                                         </html>
