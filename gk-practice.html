@@ -2015,7 +2015,7 @@
             <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
               <span class="text-[11px] font-bold opacity-70 mr-1">বাছাইকৃত:</span>
               ${state.selectedTopics.map(function (st) {
-                return '<button type="button" onclick="toggleTopic('' + escapeJsAttr(st) + '')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600/15 text-teal-700 dark:text-teal-300 border border-teal-600/30 hover:bg-rose-600/15 hover:text-rose-600 transition">' +
+                return '<button type="button" onclick="toggleTopic(\'' + escapeJsAttr(st) + '\')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600/15 text-teal-700 dark:text-teal-300 border border-teal-600/30 hover:bg-rose-600/15 hover:text-rose-600 transition">' +
                   '<span>' + escapeHtml(st) + '</span><span class="text-xs leading-none">×</span>' +
                 '</button>';
               }).join('')}
@@ -2033,7 +2033,7 @@
               ].map(function (c) {
                 const cnt = catTopicCounts[c.id] || 0;
                 const active = state.topicCat === c.id;
-                return '<button type="button" onclick="switchSection('' + c.slug + '')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'subtle-box opacity-85 hover:opacity-100') + '">' +
+                return '<button type="button" onclick="switchSection(\'' + c.slug + '\')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'subtle-box opacity-85 hover:opacity-100') + '">' +
                   '<span>' + c.label + '</span>' +
                   '<span class="text-[10px] px-1.5 py-0.2 rounded-full ' + (active ? 'bg-white/20 text-white' : 'surface-card opacity-80') + '">' + toBn(cnt) + '</span>' +
                 '</button>';
@@ -2649,4 +2649,4 @@
     }
   </script>
 </body>
-          </html>
+  </html>
