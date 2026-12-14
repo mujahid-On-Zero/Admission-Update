@@ -832,8 +832,7 @@
       { slug: 'sports', label: 'খেলাধুলা', tab: 'topics', cat: 'খেলাধুলা' },
       { slug: 'page-range', label: 'পেজ ভিত্তিক', tab: 'pages', cat: 'ALL' },
       { slug: 'model-tests', label: 'মডেল টেস্ট (০১–১৫)', tab: 'models', cat: 'ALL' },
-      { slug: 'review', label: 'ভুল ও ইতিহাস', tab: 'review', cat: 'ALL' },
-      { slug: 'recent-window', label: '✨ আপডেটেড ডাটা ↗', tab: 'external', cat: 'ALL' }
+      { slug: 'review', label: 'ভুল ও ইতিহাস', tab: 'review', cat: 'ALL' }
     ];
 
     const state = {
@@ -1744,8 +1743,38 @@
       const saved = getSavedExam();
       const wrongCount = state.wrongIds.length;
 
+      const totalRecentItems = ORGANIZED_RECENT_UPDATES.reduce(function (sum, s) {
+        return sum + s.items.length;
+      }, 0);
+
       return `
         <div class="space-y-4">
+          <!-- Dedicated Standalone Updated Data Section Above Everything -->
+          <div class="surface-card rounded-2xl p-3.5 sm:p-4 border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-600/15 text-teal-600 flex items-center justify-center text-lg font-bold shrink-0">
+                ⚡
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="font-heading font-bold text-sm sm:text-base">সাম্প্রতিক আপডেটেড ডাটা</h2>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-600/15 text-teal-600">
+                    ${toBn(totalRecentItems)}টি নতুন তথ্য
+                  </span>
+                </div>
+                <p class="text-xs opacity-75 mt-0.5">নিয়মিত হালনাগাদকৃত বাংলাদেশ ও আন্তর্জাতিক তথ্যসমূহ আলাদা উইন্ডোতে দেখুন</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="openUpdatedDataWindow()"
+              class="btn-pill-primary px-4 py-2 text-xs sm:text-sm font-bold shrink-0 self-start sm:self-auto"
+            >
+              আপডেটেড ডাটা দেখুন ↗
+            </button>
+          </div>
+
           ${saved && saved.activeQuestions && saved.activeQuestions.length ? `
             <div class="surface-card rounded-2xl p-3.5 sm:p-4 border-amber-400/70 bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div>
@@ -2502,4 +2531,4 @@
     }
   </script>
 </body>
-        </html>
+  </html>
