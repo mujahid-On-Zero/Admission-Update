@@ -462,128 +462,281 @@
       }
     ];
 
+    function toggleUpdatedDataDrawer() {
+      let panel = document.getElementById('updated-data-inline-panel');
+      if (panel) {
+        panel.remove();
+        return;
+      }
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      panel = document.createElement('div');
+      panel.id = 'updated-data-inline-panel';
+      panel.className = 'surface-card rounded-2xl p-4 sm:p-6 space-y-4 border-teal-500/40 animate-reveal';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-300/30';
+
+      const tBox = document.createElement('div');
+      const h = document.createElement('h3');
+      h.className = 'font-heading text-base sm:text-lg font-bold';
+      h.textContent = 'আপডেটেড সাম্প্রতিক ডাটা (প্রশ্নোত্তর সংকলন)';
+      const p = document.createElement('p');
+      p.className = 'text-xs opacity-75';
+      p.textContent = 'বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি • সর্বশেষ আপডেটকৃত তথ্যসমূহ';
+      tBox.appendChild(h);
+      tBox.appendChild(p);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'px-3 py-1 rounded-full subtle-box text-xs font-bold hover:text-rose-600';
+      closeBtn.textContent = '✕ বন্ধ করুন';
+      closeBtn.onclick = () => panel.remove();
+
+      topRow.appendChild(tBox);
+      topRow.appendChild(closeBtn);
+      panel.appendChild(topRow);
+
+      ORGANIZED_RECENT_UPDATES.forEach((sec) => {
+        const secWrap = document.createElement('div');
+        secWrap.className = 'space-y-2.5';
+
+        const secTitle = document.createElement('div');
+        secTitle.className = 'flex items-center justify-between';
+        const stH4 = document.createElement('h4');
+        stH4.className = 'font-heading font-bold text-sm text-indigo-600';
+        stH4.textContent = sec.category;
+        const cntSpan = document.createElement('span');
+        cntSpan.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full subtle-box';
+        cntSpan.textContent = toBn(sec.items.length) + 'টি';
+        secTitle.appendChild(stH4);
+        secTitle.appendChild(cntSpan);
+        secWrap.appendChild(secTitle);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+        sec.items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'subtle-box rounded-xl p-3 space-y-1.5';
+          const qDiv = document.createElement('div');
+          qDiv.className = 'text-xs sm:text-sm font-bold leading-snug';
+          qDiv.textContent = toBn(idx + 1) + '. ' + item.q;
+          const aDiv = document.createElement('div');
+          aDiv.className = 'text-xs font-bold text-teal-600 surface-card rounded-lg px-2.5 py-1.5';
+          aDiv.textContent = 'উত্তর: ' + item.a;
+          card.appendChild(qDiv);
+          card.appendChild(aDiv);
+          grid.appendChild(card);
+        });
+
+        secWrap.appendChild(grid);
+        panel.appendChild(secWrap);
+      });
+
+      root.prepend(panel);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function openUpdatedDataWindow() {
-      const payload = {
-        updatedAt: "১৩ ডিসেম্বর, ২০২৬",
-        sections: ORGANIZED_RECENT_UPDATES
-      };
-      const jsonStr = JSON.stringify(payload);
+      const win = window.open('', '_blank');
+      if (!win) {
+        toggleUpdatedDataDrawer();
+        return;
+      }
 
-      const childHtml = [
-        '<!DOCTYPE html>',
-        '<html lang="bn">',
-        '<head>',
-        '<meta charset="UTF-8" />',
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-        '<title>আপডেটেড ডাটা — GK Practice</title>',
-        '<link rel="preconnect" href="https://fonts.googleapis.com" />',
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
-        '<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />',
-        '<style>',
-        ':root{--bg:#f8fafc;--card:#ffffff;--subtle:#f1f5f9;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#4f46e5;--teal:#0d9488}',
-        'body.dark{--bg:#0b1120;--card:#111827;--subtle:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#1f2937;--accent:#6366f1;--teal:#14b8a6}',
-        '*{box-sizing:border-box;margin:0;padding:0}',
-        'body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;padding:0 16px 48px}',
-        '.container{max-width:920px;margin:0 auto}',
-        'header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);margin:0 -16px 20px;padding:14px 16px}',
-        '.header-row{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}',
-        'h1{font-family:"Hind Siliguri",sans-serif;font-size:1.15rem;font-weight:700}',
-        '.meta{font-size:0.78rem;color:var(--muted)}',
-        '.btns{display:flex;gap:8px;flex-wrap:wrap}',
-        '.btn{padding:6px 13px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.8rem;font-weight:600;cursor:pointer}',
-        '.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}',
-        '.toolbar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}',
-        '.search{width:100%;padding:9px 13px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.9rem;outline:none}',
-        '.search:focus{border-color:var(--accent)}',
-        '.tabs{display:flex;gap:6px;flex-wrap:wrap}',
-        '.tab{padding:5px 11px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.78rem;font-weight:600;cursor:pointer}',
-        '.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}',
-        '.group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}',
-        '.group-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--border)}',
-        '.group-head h2{font-family:"Hind Siliguri",sans-serif;font-size:1rem;font-weight:700}',
-        '.count{font-size:0.75rem;font-weight:700;color:var(--teal);background:rgba(13,148,136,0.12);padding:2px 9px;border-radius:999px}',
-        '.list{display:grid;grid-template-columns:1fr;gap:10px}',
-        '@media(min-width:680px){.list{grid-template-columns:1fr 1fr}}',
-        '.card{background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}',
-        '.q{font-size:0.9rem;font-weight:600}',
-        '.a{font-size:0.86rem;font-weight:700;color:var(--teal);background:var(--card);padding:6px 10px;border-radius:6px;border-left:3px solid var(--teal)}',
-        '</style>',
-        '</head>',
-        '<body>',
-        '<header><div class="header-row"><div><h1>আপডেটেড সাম্প্রতিক ডাটা</h1><p class="meta">নিয়মিত হালনাগাদকৃত তথ্যসমূহ • সর্বশেষ: ' + payload.updatedAt + '</p></div><div class="btns"><button class="btn" id="themeToggle">থিম</button><button class="btn" id="printBtn">প্রিন্ট</button><button class="btn btn-primary" id="closeWin">বন্ধ করুন</button></div></div></header>',
-        '<div class="container"><div class="toolbar"><input type="text" class="search" id="searchBox" placeholder="তথ্য বা কি-ওয়ার্ড খুঁজুন (যেমন: LDC, বগুড়া, জিআই, আকভান, Mogging)..." /><div class="tabs" id="catTabs"></div></div><div id="appBody"></div></div>',
-        '<script id="data-payload" type="application/json">' + jsonStr + '<' + '/script>',
-        '<script>',
-        '(function(){',
-        'const raw = JSON.parse(document.getElementById("data-payload").textContent);',
-        'const bn = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];',
-        'const toBn = (s) => String(s).replace(/\d/g, (d) => bn[Number(d)]);',
-        'let selectedCat = "ALL";',
-        'const tabsEl = document.getElementById("catTabs");',
-        'const bodyEl = document.getElementById("appBody");',
-        'const searchEl = document.getElementById("searchBox");',
-        'document.getElementById("themeToggle").onclick = () => document.body.classList.toggle("dark");',
-        'document.getElementById("printBtn").onclick = () => window.print();',
-        'document.getElementById("closeWin").onclick = () => window.close();',
-        'function renderTabs(){',
-        '  tabsEl.innerHTML = "";',
-        '  const makeBtn = (label, val) => {',
-        '    const btn = document.createElement("button");',
-        '    btn.type = "button";',
-        '    btn.className = "tab" + (selectedCat === val ? " active" : "");',
-        '    btn.textContent = label;',
-        '    btn.onclick = () => { selectedCat = val; renderTabs(); renderCards(); };',
-        '    return btn;',
-        '  };',
-        '  tabsEl.appendChild(makeBtn("সব বিভাগ", "ALL"));',
-        '  raw.sections.forEach((sec) => tabsEl.appendChild(makeBtn(sec.badge, sec.category)));',
-        '}',
-        'function renderCards(){',
-        '  bodyEl.innerHTML = "";',
-        '  const kw = searchEl.value.trim().toLowerCase();',
-        '  let renderedAny = false;',
-        '  raw.sections.forEach((sec) => {',
-        '    if (selectedCat !== "ALL" && sec.category !== selectedCat) return;',
-        '    const matches = sec.items.filter((x) => !kw || x.q.toLowerCase().includes(kw) || x.a.toLowerCase().includes(kw));',
-        '    if (!matches.length) return;',
-        '    renderedAny = true;',
-        '    const secBox = document.createElement("section");',
-        '    secBox.className = "group";',
-        '    const head = document.createElement("div");',
-        '    head.className = "group-head";',
-        '    const h2 = document.createElement("h2");',
-        '    h2.textContent = sec.category;',
-        '    const badge = document.createElement("span");',
-        '    badge.className = "count";',
-        '    badge.textContent = toBn(matches.length) + "টি তথ্য";',
-        '    head.appendChild(h2); head.appendChild(badge); secBox.appendChild(head);',
-        '    const grid = document.createElement("div"); grid.className = "list";',
-        '    matches.forEach((item, i) => {',
-        '      const card = document.createElement("div"); card.className = "card";',
-        '      const qEl = document.createElement("div"); qEl.className = "q"; qEl.textContent = toBn(i + 1) + ". " + item.q;',
-        '      const aEl = document.createElement("div"); aEl.className = "a"; aEl.textContent = "উত্তর: " + item.a;',
-        '      card.appendChild(qEl); card.appendChild(aEl); grid.appendChild(card);',
-        '    });',
-        '    secBox.appendChild(grid); bodyEl.appendChild(secBox);',
-        '  });',
-        '  if (!renderedAny) {',
-        '    const msg = document.createElement("div"); msg.className = "group";',
-        '    msg.innerHTML = "<p style=\"text-align:center;color:var(--muted)\">কোনো তথ্য পাওয়া যায়নি।</p>";',
-        '    bodyEl.appendChild(msg);',
-        '  }',
-        '}',
-        'searchEl.addEventListener("input", renderCards);',
-        'renderTabs(); renderCards();',
-        '})();',
-        '<' + '/script>',
-        '</body>',
-        '</html>'
-      ].join('\n');
+      const d = win.document;
+      d.open();
+      d.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>আপডেটেড ডাটা — GK Practice</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></head><body></body></html>');
+      d.close();
 
-      const blob = new Blob([childHtml], { type: 'text/html;charset=utf-8' });
-      const blobUrl = URL.createObjectURL(blob);
-      win.location.href = blobUrl;
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      const styleEl = d.createElement('style');
+      styleEl.textContent = `
+        :root{--bg:#f8fafc;--card:#ffffff;--subtle:#f1f5f9;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#4f46e5;--teal:#0d9488}
+        body.dark{--bg:#0b1120;--card:#111827;--subtle:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#1f2937;--accent:#6366f1;--teal:#14b8a6}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;padding:0 16px 48px}
+        .container{max-width:920px;margin:0 auto}
+        header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);margin:0 -16px 20px;padding:14px 16px}
+        .header-row{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+        h1{font-family:"Hind Siliguri",sans-serif;font-size:1.15rem;font-weight:700}
+        .meta{font-size:0.78rem;color:var(--muted)}
+        .btns{display:flex;gap:8px;flex-wrap:wrap}
+        .btn{padding:6px 13px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.8rem;font-weight:600;cursor:pointer}
+        .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+        .toolbar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
+        .search{width:100%;padding:9px 13px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.9rem;outline:none}
+        .search:focus{border-color:var(--accent)}
+        .tabs{display:flex;gap:6px;flex-wrap:wrap}
+        .tab{padding:5px 11px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.78rem;font-weight:600;cursor:pointer}
+        .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+        .group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+        .group-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+        .group-head h2{font-family:"Hind Siliguri",sans-serif;font-size:1rem;font-weight:700}
+        .count{font-size:0.75rem;font-weight:700;color:var(--teal);background:rgba(13,148,136,0.12);padding:2px 9px;border-radius:999px}
+        .list{display:grid;grid-template-columns:1fr;gap:10px}
+        @media(min-width:680px){.list{grid-template-columns:1fr 1fr}}
+        .card{background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+        .q{font-size:0.9rem;font-weight:600}
+        .a{font-size:0.86rem;font-weight:700;color:var(--teal);background:var(--card);padding:6px 10px;border-radius:6px;border-left:3px solid var(--teal)}
+      `;
+      d.head.appendChild(styleEl);
+
+      const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      const toBnLocal = (n) => String(n).replace(/\d/g, (ch) => bnDigits[Number(ch)]);
+      let activeCat = 'ALL';
+
+      const headerEl = d.createElement('header');
+      const topBar = d.createElement('div');
+      topBar.className = 'header-row';
+
+      const titleWrap = d.createElement('div');
+      const h1 = d.createElement('h1');
+      h1.textContent = 'আপডেটেড সাম্প্রতিক ডাটা';
+      const sub = d.createElement('p');
+      sub.className = 'meta';
+      sub.textContent = 'বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি • সর্বশেষ আপডেট: ১৪ ডিসেম্বর, ২০২৬';
+      titleWrap.appendChild(h1);
+      titleWrap.appendChild(sub);
+
+      const actions = d.createElement('div');
+      actions.className = 'btns';
+
+      const themeBtn = d.createElement('button');
+      themeBtn.className = 'btn';
+      themeBtn.textContent = 'থিম';
+      themeBtn.onclick = () => d.body.classList.toggle('dark');
+
+      const printBtn = d.createElement('button');
+      printBtn.className = 'btn';
+      printBtn.textContent = 'প্রিন্ট';
+      printBtn.onclick = () => win.print();
+
+      const closeBtn = d.createElement('button');
+      closeBtn.className = 'btn btn-primary';
+      closeBtn.textContent = 'বন্ধ করুন';
+      closeBtn.onclick = () => win.close();
+
+      actions.appendChild(themeBtn);
+      actions.appendChild(printBtn);
+      actions.appendChild(closeBtn);
+      topBar.appendChild(titleWrap);
+      topBar.appendChild(actions);
+      headerEl.appendChild(topBar);
+      d.body.appendChild(headerEl);
+
+      const mainEl = d.createElement('div');
+      mainEl.className = 'container';
+
+      const controls = d.createElement('div');
+      controls.className = 'toolbar';
+
+      const searchInput = d.createElement('input');
+      searchInput.type = 'text';
+      searchInput.className = 'search';
+      searchInput.placeholder = 'তথ্য বা কি-ওয়ার্ড খুঁজুন (যেমন: LDC, বগুড়া, জিআই, আকভান, Mogging)...';
+
+      const pillsWrap = d.createElement('div');
+      pillsWrap.className = 'tabs';
+
+      const contentRoot = d.createElement('div');
+
+      controls.appendChild(searchInput);
+      controls.appendChild(pillsWrap);
+      mainEl.appendChild(controls);
+      mainEl.appendChild(contentRoot);
+      d.body.appendChild(mainEl);
+
+      function renderPills() {
+        pillsWrap.innerHTML = '';
+        const makePill = (label, catVal) => {
+          const b = d.createElement('button');
+          b.type = 'button';
+          b.className = 'tab' + (activeCat === catVal ? ' active' : '');
+          b.textContent = label;
+          b.onclick = () => {
+            activeCat = catVal;
+            renderPills();
+            renderItems();
+          };
+          return b;
+        };
+        pillsWrap.appendChild(makePill('সব বিভাগ', 'ALL'));
+        ORGANIZED_RECENT_UPDATES.forEach((sec) => {
+          pillsWrap.appendChild(makePill(sec.badge, sec.category));
+        });
+      }
+
+      function renderItems() {
+        contentRoot.innerHTML = '';
+        const kw = searchInput.value.trim().toLowerCase();
+        let anyShown = false;
+
+        ORGANIZED_RECENT_UPDATES.forEach((sec) => {
+          if (activeCat !== 'ALL' && sec.category !== activeCat) return;
+          const filtered = sec.items.filter(
+            (it) => !kw || it.q.toLowerCase().includes(kw) || it.a.toLowerCase().includes(kw)
+          );
+          if (!filtered.length) return;
+          anyShown = true;
+
+          const card = d.createElement('section');
+          card.className = 'group';
+
+          const head = d.createElement('div');
+          head.className = 'group-head';
+
+          const h2 = d.createElement('h2');
+          h2.textContent = sec.category;
+
+          const badge = d.createElement('span');
+          badge.className = 'count';
+          badge.textContent = toBnLocal(filtered.length) + 'টি তথ্য';
+
+          head.appendChild(h2);
+          head.appendChild(badge);
+          card.appendChild(head);
+
+          const grid = d.createElement('div');
+          grid.className = 'list';
+
+          filtered.forEach((it, idx) => {
+            const itemBox = d.createElement('div');
+            itemBox.className = 'card';
+
+            const qDiv = d.createElement('div');
+            qDiv.className = 'q';
+            qDiv.textContent = toBnLocal(idx + 1) + '. ' + it.q;
+
+            const aDiv = d.createElement('div');
+            aDiv.className = 'a';
+            aDiv.textContent = 'উত্তর: ' + it.a;
+
+            itemBox.appendChild(qDiv);
+            itemBox.appendChild(aDiv);
+            grid.appendChild(itemBox);
+          });
+
+          card.appendChild(grid);
+          contentRoot.appendChild(card);
+        });
+
+        if (!anyShown) {
+          const emptyCard = d.createElement('div');
+          emptyCard.className = 'group';
+          const p = d.createElement('p');
+          p.style.textAlign = 'center';
+          p.style.color = 'var(--muted)';
+          p.textContent = 'কোনো তথ্য পাওয়া যায়নি।';
+          emptyCard.appendChild(p);
+          contentRoot.appendChild(emptyCard);
+        }
+      }
+
+      searchInput.addEventListener('input', renderItems);
+      renderPills();
+      renderItems();
     }
 
     /* ==========================================================================
@@ -2531,4 +2684,4 @@
     }
   </script>
 </body>
-  </html>
+          </html>
