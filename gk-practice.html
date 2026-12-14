@@ -463,319 +463,127 @@
     ];
 
     function openUpdatedDataWindow() {
-      const win = window.open('', '_blank');
-      if (!win) {
-        showToast('পপ-আপ ব্লক করা হয়েছে—অনুগ্রহ করে ব্রাউজারে পপ-আপ অনুমতি দিন।');
-        return;
-      }
+      const payload = {
+        updatedAt: "১৩ ডিসেম্বর, ২০২৬",
+        sections: ORGANIZED_RECENT_UPDATES
+      };
+      const jsonStr = JSON.stringify(payload);
 
-      const d = win.document;
-      d.open();
-      d.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>আপডেটেড সাম্প্রতিক সাধারণ জ্ঞান (ডিসেম্বর ২০২৬) — GK Practice</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></head><body></body></html>');
-      d.close();
+      const childHtml = [
+        '<!DOCTYPE html>',
+        '<html lang="bn">',
+        '<head>',
+        '<meta charset="UTF-8" />',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+        '<title>আপডেটেড ডাটা — GK Practice</title>',
+        '<link rel="preconnect" href="https://fonts.googleapis.com" />',
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
+        '<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />',
+        '<style>',
+        ':root{--bg:#f8fafc;--card:#ffffff;--subtle:#f1f5f9;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#4f46e5;--teal:#0d9488}',
+        'body.dark{--bg:#0b1120;--card:#111827;--subtle:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#1f2937;--accent:#6366f1;--teal:#14b8a6}',
+        '*{box-sizing:border-box;margin:0;padding:0}',
+        'body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;padding:0 16px 48px}',
+        '.container{max-width:920px;margin:0 auto}',
+        'header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);margin:0 -16px 20px;padding:14px 16px}',
+        '.header-row{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}',
+        'h1{font-family:"Hind Siliguri",sans-serif;font-size:1.15rem;font-weight:700}',
+        '.meta{font-size:0.78rem;color:var(--muted)}',
+        '.btns{display:flex;gap:8px;flex-wrap:wrap}',
+        '.btn{padding:6px 13px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.8rem;font-weight:600;cursor:pointer}',
+        '.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}',
+        '.toolbar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}',
+        '.search{width:100%;padding:9px 13px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.9rem;outline:none}',
+        '.search:focus{border-color:var(--accent)}',
+        '.tabs{display:flex;gap:6px;flex-wrap:wrap}',
+        '.tab{padding:5px 11px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-size:0.78rem;font-weight:600;cursor:pointer}',
+        '.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}',
+        '.group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}',
+        '.group-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--border)}',
+        '.group-head h2{font-family:"Hind Siliguri",sans-serif;font-size:1rem;font-weight:700}',
+        '.count{font-size:0.75rem;font-weight:700;color:var(--teal);background:rgba(13,148,136,0.12);padding:2px 9px;border-radius:999px}',
+        '.list{display:grid;grid-template-columns:1fr;gap:10px}',
+        '@media(min-width:680px){.list{grid-template-columns:1fr 1fr}}',
+        '.card{background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}',
+        '.q{font-size:0.9rem;font-weight:600}',
+        '.a{font-size:0.86rem;font-weight:700;color:var(--teal);background:var(--card);padding:6px 10px;border-radius:6px;border-left:3px solid var(--teal)}',
+        '</style>',
+        '</head>',
+        '<body>',
+        '<header><div class="header-row"><div><h1>আপডেটেড সাম্প্রতিক ডাটা</h1><p class="meta">নিয়মিত হালনাগাদকৃত তথ্যসমূহ • সর্বশেষ: ' + payload.updatedAt + '</p></div><div class="btns"><button class="btn" id="themeToggle">থিম</button><button class="btn" id="printBtn">প্রিন্ট</button><button class="btn btn-primary" id="closeWin">বন্ধ করুন</button></div></div></header>',
+        '<div class="container"><div class="toolbar"><input type="text" class="search" id="searchBox" placeholder="তথ্য বা কি-ওয়ার্ড খুঁজুন (যেমন: LDC, বগুড়া, জিআই, আকভান, Mogging)..." /><div class="tabs" id="catTabs"></div></div><div id="appBody"></div></div>',
+        '<script id="data-payload" type="application/json">' + jsonStr + '<' + '/script>',
+        '<script>',
+        '(function(){',
+        'const raw = JSON.parse(document.getElementById("data-payload").textContent);',
+        'const bn = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];',
+        'const toBn = (s) => String(s).replace(/\d/g, (d) => bn[Number(d)]);',
+        'let selectedCat = "ALL";',
+        'const tabsEl = document.getElementById("catTabs");',
+        'const bodyEl = document.getElementById("appBody");',
+        'const searchEl = document.getElementById("searchBox");',
+        'document.getElementById("themeToggle").onclick = () => document.body.classList.toggle("dark");',
+        'document.getElementById("printBtn").onclick = () => window.print();',
+        'document.getElementById("closeWin").onclick = () => window.close();',
+        'function renderTabs(){',
+        '  tabsEl.innerHTML = "";',
+        '  const makeBtn = (label, val) => {',
+        '    const btn = document.createElement("button");',
+        '    btn.type = "button";',
+        '    btn.className = "tab" + (selectedCat === val ? " active" : "");',
+        '    btn.textContent = label;',
+        '    btn.onclick = () => { selectedCat = val; renderTabs(); renderCards(); };',
+        '    return btn;',
+        '  };',
+        '  tabsEl.appendChild(makeBtn("সব বিভাগ", "ALL"));',
+        '  raw.sections.forEach((sec) => tabsEl.appendChild(makeBtn(sec.badge, sec.category)));',
+        '}',
+        'function renderCards(){',
+        '  bodyEl.innerHTML = "";',
+        '  const kw = searchEl.value.trim().toLowerCase();',
+        '  let renderedAny = false;',
+        '  raw.sections.forEach((sec) => {',
+        '    if (selectedCat !== "ALL" && sec.category !== selectedCat) return;',
+        '    const matches = sec.items.filter((x) => !kw || x.q.toLowerCase().includes(kw) || x.a.toLowerCase().includes(kw));',
+        '    if (!matches.length) return;',
+        '    renderedAny = true;',
+        '    const secBox = document.createElement("section");',
+        '    secBox.className = "group";',
+        '    const head = document.createElement("div");',
+        '    head.className = "group-head";',
+        '    const h2 = document.createElement("h2");',
+        '    h2.textContent = sec.category;',
+        '    const badge = document.createElement("span");',
+        '    badge.className = "count";',
+        '    badge.textContent = toBn(matches.length) + "টি তথ্য";',
+        '    head.appendChild(h2); head.appendChild(badge); secBox.appendChild(head);',
+        '    const grid = document.createElement("div"); grid.className = "list";',
+        '    matches.forEach((item, i) => {',
+        '      const card = document.createElement("div"); card.className = "card";',
+        '      const qEl = document.createElement("div"); qEl.className = "q"; qEl.textContent = toBn(i + 1) + ". " + item.q;',
+        '      const aEl = document.createElement("div"); aEl.className = "a"; aEl.textContent = "উত্তর: " + item.a;',
+        '      card.appendChild(qEl); card.appendChild(aEl); grid.appendChild(card);',
+        '    });',
+        '    secBox.appendChild(grid); bodyEl.appendChild(secBox);',
+        '  });',
+        '  if (!renderedAny) {',
+        '    const msg = document.createElement("div"); msg.className = "group";',
+        '    msg.innerHTML = "<p style=\"text-align:center;color:var(--muted)\">কোনো তথ্য পাওয়া যায়নি।</p>";',
+        '    bodyEl.appendChild(msg);',
+        '  }',
+        '}',
+        'searchEl.addEventListener("input", renderCards);',
+        'renderTabs(); renderCards();',
+        '})();',
+        '<' + '/script>',
+        '</body>',
+        '</html>'
+      ].join('\n');
 
-      const styleEl = d.createElement('style');
-      styleEl.textContent = `
-        :root {
-          --bg: #F8FAFC;
-          --surface: #FFFFFF;
-          --subtle: #F1F5F9;
-          --text: #0F172A;
-          --muted: #475569;
-          --border: #E2E8F0;
-          --primary: #4338CA;
-          --teal: #0D9488;
-        }
-        body.dark {
-          --bg: #0B1120;
-          --surface: #111827;
-          --subtle: #1E293B;
-          --text: #F8FAFC;
-          --muted: #94A3B8;
-          --border: #1F2937;
-          --primary: #6366F1;
-          --teal: #14B8A6;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-          font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
-          background: var(--bg);
-          color: var(--text);
-          line-height: 1.65;
-          padding-bottom: 48px;
-        }
-        header {
-          background: var(--surface);
-          border-bottom: 1px solid var(--border);
-          position: sticky;
-          top: 0;
-          z-index: 20;
-          padding: 14px 16px;
-        }
-        .wrap { max-width: 960px; margin: 0 auto; }
-        .top-bar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 10px;
-          flex-wrap: wrap;
-        }
-        h1 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.2rem; color: var(--primary); }
-        .sub { font-size: 0.8rem; color: var(--muted); }
-        .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn {
-          padding: 7px 14px;
-          border-radius: 999px;
-          border: 1px solid var(--border);
-          background: var(--subtle);
-          color: var(--text);
-          font-size: 0.82rem;
-          font-weight: 700;
-          cursor: pointer;
-        }
-        .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-        .controls {
-          margin-top: 16px;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          padding: 14px;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-        .search-input {
-          width: 100%;
-          padding: 10px 14px;
-          border-radius: 999px;
-          border: 1px solid var(--border);
-          background: var(--subtle);
-          color: var(--text);
-          font-size: 0.92rem;
-          outline: none;
-        }
-        .search-input:focus { border-color: var(--primary); }
-        .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-        .pill {
-          padding: 5px 12px;
-          border-radius: 999px;
-          border: 1px solid var(--border);
-          background: var(--subtle);
-          color: var(--text);
-          font-size: 0.78rem;
-          font-weight: 700;
-          cursor: pointer;
-        }
-        .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-        .section-card {
-          margin-top: 18px;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          padding: 16px;
-        }
-        .sec-head {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          border-bottom: 1px solid var(--border);
-          padding-bottom: 10px;
-          margin-bottom: 12px;
-        }
-        .sec-head h2 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.05rem; }
-        .badge {
-          background: rgba(13, 148, 136, 0.14);
-          color: var(--teal);
-          padding: 3px 10px;
-          border-radius: 999px;
-          font-size: 0.75rem;
-          font-weight: 700;
-        }
-        .qa-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        @media (min-width: 700px) { .qa-grid { grid-template-columns: 1fr 1fr; } }
-        .qa-item {
-          background: var(--subtle);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 11px 13px;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          gap: 6px;
-        }
-        .q-txt { font-weight: 700; font-size: 0.93rem; }
-        .a-txt {
-          font-size: 0.88rem;
-          color: var(--teal);
-          font-weight: 700;
-          background: var(--surface);
-          padding: 5px 10px;
-          border-radius: 8px;
-          border-left: 3px solid var(--teal);
-        }
-        @media print {
-          header, .controls { display: none !important; }
-          body { background: #fff; color: #000; }
-          .section-card, .qa-item { break-inside: avoid; }
-        }
-      `;
-      d.head.appendChild(styleEl);
-
-      const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-      const toBnLocal = (n) => String(n).replace(/\d/g, (ch) => bnDigits[Number(ch)]);
-      let activeCat = 'ALL';
-
-      const headerEl = d.createElement('header');
-      const topBar = d.createElement('div');
-      topBar.className = 'wrap top-bar';
-
-      const titleWrap = d.createElement('div');
-      const h1 = d.createElement('h1');
-      h1.textContent = 'সাম্প্রতিক সাধারণ জ্ঞান — আপডেটেড ডাটা শিট';
-      const sub = d.createElement('p');
-      sub.className = 'sub';
-      sub.textContent = 'বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি • গুছানো প্রশ্নোত্তর সংকলন';
-      titleWrap.appendChild(h1);
-      titleWrap.appendChild(sub);
-
-      const actions = d.createElement('div');
-      actions.className = 'actions';
-
-      const themeBtn = d.createElement('button');
-      themeBtn.className = 'btn';
-      themeBtn.textContent = '🌓 থিম';
-      themeBtn.onclick = () => d.body.classList.toggle('dark');
-
-      const printBtn = d.createElement('button');
-      printBtn.className = 'btn';
-      printBtn.textContent = '🖨️ প্রিন্ট / PDF';
-      printBtn.onclick = () => win.print();
-
-      const closeBtn = d.createElement('button');
-      closeBtn.className = 'btn btn-primary';
-      closeBtn.textContent = '✕ উইন্ডো বন্ধ করুন';
-      closeBtn.onclick = () => win.close();
-
-      actions.appendChild(themeBtn);
-      actions.appendChild(printBtn);
-      actions.appendChild(closeBtn);
-      topBar.appendChild(titleWrap);
-      topBar.appendChild(actions);
-      headerEl.appendChild(topBar);
-      d.body.appendChild(headerEl);
-
-      const mainEl = d.createElement('main');
-      mainEl.className = 'wrap';
-      mainEl.style.padding = '0 14px';
-
-      const controls = d.createElement('div');
-      controls.className = 'controls';
-
-      const searchInput = d.createElement('input');
-      searchInput.type = 'text';
-      searchInput.className = 'search-input';
-      searchInput.placeholder = 'যেকোনো শব্দ লিখে খুঁজুন... (যেমন: LDC, বগুড়া, জিআই, আকভান, Mogging)';
-
-      const pillsWrap = d.createElement('div');
-      pillsWrap.className = 'pills';
-
-      const contentRoot = d.createElement('div');
-
-      controls.appendChild(searchInput);
-      controls.appendChild(pillsWrap);
-      mainEl.appendChild(controls);
-      mainEl.appendChild(contentRoot);
-      d.body.appendChild(mainEl);
-
-      function renderPills() {
-        pillsWrap.innerHTML = '';
-        const makePill = (label, catVal) => {
-          const b = d.createElement('button');
-          b.type = 'button';
-          b.className = 'pill' + (activeCat === catVal ? ' active' : '');
-          b.textContent = label;
-          b.onclick = () => {
-            activeCat = catVal;
-            renderPills();
-            renderItems();
-          };
-          return b;
-        };
-        pillsWrap.appendChild(makePill('সব বিভাগ', 'ALL'));
-        ORGANIZED_RECENT_UPDATES.forEach((sec) => {
-          pillsWrap.appendChild(makePill(sec.badge, sec.category));
-        });
-      }
-
-      function renderItems() {
-        contentRoot.innerHTML = '';
-        const kw = searchInput.value.trim().toLowerCase();
-        let anyShown = false;
-
-        ORGANIZED_RECENT_UPDATES.forEach((sec) => {
-          if (activeCat !== 'ALL' && sec.category !== activeCat) return;
-          const filtered = sec.items.filter(
-            (it) => !kw || it.q.toLowerCase().includes(kw) || it.a.toLowerCase().includes(kw)
-          );
-          if (!filtered.length) return;
-          anyShown = true;
-
-          const card = d.createElement('section');
-          card.className = 'section-card';
-
-          const head = d.createElement('div');
-          head.className = 'sec-head';
-
-          const h2 = d.createElement('h2');
-          h2.textContent = sec.category;
-
-          const badge = d.createElement('span');
-          badge.className = 'badge';
-          badge.textContent = toBnLocal(filtered.length) + 'টি তথ্য';
-
-          head.appendChild(h2);
-          head.appendChild(badge);
-          card.appendChild(head);
-
-          const grid = d.createElement('div');
-          grid.className = 'qa-grid';
-
-          filtered.forEach((it, idx) => {
-            const itemBox = d.createElement('div');
-            itemBox.className = 'qa-item';
-
-            const qDiv = d.createElement('div');
-            qDiv.className = 'q-txt';
-            qDiv.textContent = toBnLocal(idx + 1) + '. ' + it.q;
-
-            const aDiv = d.createElement('div');
-            aDiv.className = 'a-txt';
-            aDiv.textContent = 'উত্তর: ' + it.a;
-
-            itemBox.appendChild(qDiv);
-            itemBox.appendChild(aDiv);
-            grid.appendChild(itemBox);
-          });
-
-          card.appendChild(grid);
-          contentRoot.appendChild(card);
-        });
-
-        if (!anyShown) {
-          const emptyCard = d.createElement('div');
-          emptyCard.className = 'section-card';
-          const p = d.createElement('p');
-          p.style.textAlign = 'center';
-          p.style.color = 'var(--muted)';
-          p.textContent = 'কোনো তথ্য পাওয়া যায়নি।';
-          emptyCard.appendChild(p);
-          contentRoot.appendChild(emptyCard);
-        }
-      }
-
-      searchInput.addEventListener('input', renderItems);
-      renderPills();
-      renderItems();
+      const blob = new Blob([childHtml], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      win.location.href = blobUrl;
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
     }
 
     /* ==========================================================================
@@ -2000,7 +1808,7 @@
       state.selectedTopics = Array.from(matched);
       const avail = getAvailableTopicQuestions().length;
       if (avail > 0) {
-        state.customQCount = Math.min(avail, 25);
+        state.customQCount = Math.min(avail, 20);
       }
       render();
     }
@@ -2034,141 +1842,108 @@
       const availableQ = getAvailableTopicQuestions().length;
       const effectiveQCount = availableQ > 0 ? Math.min(state.customQCount || availableQ, availableQ) : 0;
 
-      const catBadgeColors = {
-        'বাংলাদেশ': 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-        'আন্তর্জাতিক': 'bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-        'খেলাধুলা': 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
-      };
-
       return `
         <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-          <!-- Top Action & Exam Launcher Bar -->
-          <div class="rounded-2xl p-4 border border-indigo-500/25 bg-gradient-to-r from-indigo-600/10 via-teal-600/10 to-emerald-600/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-600 text-white">
-                  ✓ নির্বাচিত টপিক: ${toBn(state.selectedTopics.length)}টি
-                </span>
-                <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">
-                  📚 ইউনিক প্রশ্ন: ${toBn(availableQ)}টি
-                </span>
+          <!-- Clean Summary & Start Bar -->
+          <div class="subtle-box rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs sm:text-sm font-bold">
+                নির্বাচিত টপিক: <span class="text-teal-600">${toBn(state.selectedTopics.length)}টি</span>
+                <span class="mx-1.5 opacity-40">•</span>
+                মোট প্রশ্ন: <span class="text-indigo-600">${toBn(availableQ)}টি</span>
               </div>
-              <p class="text-[11px] sm:text-xs opacity-80">
-                নিচের কার্ডগুলোতে ট্যাপ করে এক বা একাধিক টপিক বাছাই করো — কোনো প্রশ্ন রিপিট হবে না
-              </p>
+              <p class="text-[11px] opacity-75 mt-0.5">প্রয়োজনীয় টপিক নির্বাচন করে প্রশ্ন সংখ্যা নির্ধারণ করো</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               ${availableQ > 0 ? `
-                <div class="inline-flex items-center gap-1 surface-card px-2.5 py-1 rounded-full border border-indigo-500/30">
-                  <span class="text-[11px] font-bold opacity-80 pl-1">প্রশ্ন:</span>
-                  <button type="button" onclick="setCustomQCount(${Math.max(1, effectiveQCount - 5)})" class="w-6 h-6 rounded-full subtle-box text-xs font-bold hover:border-indigo-500">−</button>
+                <label class="inline-flex items-center gap-1.5 surface-card px-3 py-1.5 rounded-lg border text-xs font-bold">
+                  <span class="opacity-75">প্রশ্ন সংখ্যা:</span>
                   <input
                     type="number"
                     min="1"
                     max="${availableQ}"
                     value="${effectiveQCount}"
                     onchange="setCustomQCount(this.value)"
-                    class="w-11 bg-transparent text-center text-xs font-bold focus:outline-none"
+                    class="w-12 bg-transparent text-center font-bold focus:outline-none"
                   />
-                  <button type="button" onclick="setCustomQCount(${Math.min(availableQ, effectiveQCount + 5)})" class="w-6 h-6 rounded-full subtle-box text-xs font-bold hover:border-indigo-500">+</button>
-                  <span class="text-[11px] opacity-65 pr-1">/ ${toBn(availableQ)}</span>
-                </div>
+                  <span class="opacity-60">/ ${toBn(availableQ)}</span>
+                </label>
               ` : ''}
 
               ${state.selectedTopics.length > 0 ? `
-                <button type="button" onclick="state.selectedTopics=[]; render();" class="px-3 py-1.5 rounded-full surface-card hover:text-rose-600 text-xs font-bold transition">
-                  ✕ রিসেট
+                <button type="button" onclick="state.selectedTopics=[]; render();" class="px-3 py-1.5 rounded-lg surface-card border text-xs font-bold hover:text-rose-600 transition">
+                  ক্লিয়ার
                 </button>
               ` : ''}
 
-              <button type="button" onclick="launchSelectedTopics()" ${availableQ === 0 ? 'disabled' : ''} class="btn-pill-primary px-5 py-2 text-xs sm:text-sm font-bold disabled:opacity-45">
-                পরীক্ষা শুরু করুন (${toBn(effectiveQCount)}টি) →
+              <button type="button" onclick="launchSelectedTopics()" ${availableQ === 0 ? 'disabled' : ''} class="btn-pill-primary px-4 py-2 text-xs sm:text-sm font-bold disabled:opacity-45">
+                শুরু করুন (${toBn(effectiveQCount)}টি) →
               </button>
             </div>
           </div>
 
-          <!-- Selected Topics Chip Strip -->
-          ${state.selectedTopics.length > 0 ? `
-            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <span class="text-[11px] font-bold opacity-70 mr-1">বাছাইকৃত:</span>
-              ${state.selectedTopics.map(function (st) {
-                return '<button type="button" onclick="toggleTopic(\'' + escapeJsAttr(st) + '\')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600/15 text-teal-700 dark:text-teal-300 border border-teal-600/30 hover:bg-rose-600/15 hover:text-rose-600 transition">' +
-                  '<span>' + escapeHtml(st) + '</span><span class="text-xs leading-none">×</span>' +
-                '</button>';
-              }).join('')}
-            </div>
-          ` : ''}
-
-          <!-- Category Filter Pills, Quick Select All & Search Input -->
+          <!-- Filter & Search Row -->
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-1.5">
               ${[
-                { id: 'ALL', label: 'সব টপিক', slug: 'mix' },
+                { id: 'ALL', label: 'সব', slug: 'mix' },
                 { id: 'বাংলাদেশ', label: 'বাংলাদেশ', slug: 'bangladesh' },
                 { id: 'আন্তর্জাতিক', label: 'আন্তর্জাতিক', slug: 'international' },
                 { id: 'খেলাধুলা', label: 'খেলাধুলা', slug: 'sports' }
               ].map(function (c) {
-                const cnt = catTopicCounts[c.id] || 0;
                 const active = state.topicCat === c.id;
-                return '<button type="button" onclick="switchSection(\'' + c.slug + '\')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'subtle-box opacity-85 hover:opacity-100') + '">' +
-                  '<span>' + c.label + '</span>' +
-                  '<span class="text-[10px] px-1.5 py-0.2 rounded-full ' + (active ? 'bg-white/20 text-white' : 'surface-card opacity-80') + '">' + toBn(cnt) + '</span>' +
+                return '<button type="button" onclick="switchSection(\'' + c.slug + '\')" class="px-3 py-1 rounded-lg text-xs font-bold border transition ' + (active ? 'bg-indigo-600 text-white border-indigo-600' : 'subtle-box opacity-85 hover:opacity-100') + '">' +
+                  c.label + ' (' + toBn(catTopicCounts[c.id] || 0) + ')' +
                 '</button>';
               }).join('')}
 
-              <button type="button" onclick="selectTopicsByFilter('${state.topicCat}')" class="px-3 py-1.5 rounded-full text-xs font-bold border border-teal-600/40 text-teal-700 dark:text-teal-300 hover:bg-teal-600/10 transition">
-                ⚡ সবগুলো নির্বাচন
+              <button type="button" onclick="selectTopicsByFilter('${state.topicCat}')" class="px-3 py-1 rounded-lg text-xs font-bold border subtle-box hover:border-teal-600 transition">
+                সব সিলেক্ট
               </button>
             </div>
 
-            <div class="relative md:w-72">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-60">🔍</span>
+            <div class="relative md:w-64">
               <input
                 type="text"
                 value="${escapeHtml(state.topicQuery)}"
                 oninput="state.topicQuery = this.value; render();"
-                placeholder="টপিক খুঁজুন... (নির্বাচন, বাজেট, বিশ্বকাপ)"
-                class="w-full pl-8 pr-8 py-1.5 rounded-full subtle-box text-xs sm:text-sm focus:outline-none focus:border-indigo-500"
+                placeholder="টপিক খুঁজুন..."
+                class="w-full px-3.5 py-1.5 pr-7 rounded-lg subtle-box text-xs sm:text-sm focus:outline-none focus:border-indigo-500"
               />
               ${state.topicQuery ? `
-                <button type="button" onclick="state.topicQuery=''; render();" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-400/25 flex items-center justify-center text-xs font-bold" aria-label="মুছুন">
+                <button type="button" onclick="state.topicQuery=''; render();" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold opacity-70 hover:opacity-100" aria-label="মুছুন">
                   ×
                 </button>
               ` : ''}
             </div>
           </div>
 
-          <!-- Polished Topic Cards Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[450px] overflow-y-auto pr-1">
-            ${topics.length === 0 ? `
-              <div class="col-span-full py-8 text-center text-sm opacity-70">কোনো টপিক পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখো।</div>
-            ` : topics.map(function (t) {
-              const checked = state.selectedTopics.includes(t.topic);
-              const pagesText = Array.from(t.pages).sort(function (a, b) { return a - b; }).map(toBn).join(', ');
-              const badgeCls = catBadgeColors[t.cat] || 'bg-teal-600/15 text-teal-700 border-teal-500/30';
-              return `
-                <div onclick="toggleTopic('${escapeJsAttr(t.topic)}')" class="group cursor-pointer p-3.5 rounded-2xl border transition-all duration-150 flex flex-col justify-between gap-2.5 select-none ${checked ? 'border-teal-600 bg-teal-600/10 ring-2 ring-teal-500/25 shadow-sm' : 'subtle-box hover:border-indigo-500/50 hover:-translate-y-0.5'}">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${escapeHtml(t.cat)}</span>
-                    <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold transition ${checked ? 'bg-teal-600 border-teal-600 text-white scale-105' : 'border-slate-400/70 text-transparent group-hover:border-indigo-500'}">✓</span>
-                  </div>
+          <!-- Clean Topic Selection Box -->
+          <div class="subtle-box rounded-xl p-3 max-h-[420px] overflow-y-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${topics.length === 0 ? `
+                <div class="col-span-full py-8 text-center text-xs sm:text-sm opacity-70">কোনো টপিক পাওয়া যায়নি।</div>
+              ` : topics.map(function (t) {
+                const checked = state.selectedTopics.includes(t.topic);
+                const pagesText = Array.from(t.pages).sort(function (a, b) { return a - b; }).map(toBn).join(', ');
+                return `
+                  <div onclick="toggleTopic('${escapeJsAttr(t.topic)}')" class="cursor-pointer p-3 rounded-xl border transition flex flex-col justify-between gap-2 select-none ${checked ? 'surface-card border-indigo-500 ring-1 ring-indigo-500/40' : 'surface-card hover:border-slate-400/70'}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-semibold opacity-75">${escapeHtml(t.cat)}</span>
+                      <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold border ${checked ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-400/60 text-transparent'}">✓</span>
+                    </div>
 
-                  <h3 class="font-heading font-bold text-sm sm:text-[15px] leading-snug">${escapeHtml(t.topic)}</h3>
+                    <h3 class="font-heading font-bold text-sm leading-snug">${escapeHtml(t.topic)}</h3>
 
-                  <div class="flex items-center justify-between text-[11px] opacity-80 pt-2 border-t border-slate-300/30">
-                    <span class="inline-flex items-center gap-1 font-semibold">
-                      <span>📝</span>
+                    <div class="flex items-center justify-between text-[11px] opacity-75 pt-1.5 border-t border-slate-300/25">
                       <span><strong>${toBn(t.count)}টি</strong> প্রশ্ন</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                      <span>📄</span>
                       <span>পৃষ্ঠা ${pagesText}</span>
-                    </span>
+                    </div>
                   </div>
-                </div>
-              `;
-            }).join('')}
+                `;
+              }).join('')}
+            </div>
           </div>
         </div>
       `;
@@ -2727,4 +2502,4 @@
     }
   </script>
 </body>
-  </html>
+        </html>
