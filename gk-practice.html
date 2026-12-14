@@ -468,236 +468,314 @@
         showToast('পপ-আপ ব্লক করা হয়েছে—অনুগ্রহ করে ব্রাউজারে পপ-আপ অনুমতি দিন।');
         return;
       }
-      const dataJson = JSON.stringify(ORGANIZED_RECENT_UPDATES);
-      const html = `<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আপডেটেড সাম্প্রতিক সাধারণ জ্ঞান (ডিসেম্বর ২০২৬) — GK Practice</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --subtle: #F1F5F9;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --primary: #4338CA;
-      --teal: #0D9488;
-    }
-    body.dark {
-      --bg: #0B1120;
-      --surface: #111827;
-      --subtle: #1E293B;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --border: #1F2937;
-      --primary: #6366F1;
-      --teal: #14B8A6;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 48px;
-    }
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      padding: 14px 16px;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    h1 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.2rem; color: var(--primary); }
-    .sub { font-size: 0.8rem; color: var(--muted); }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--subtle);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .controls {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--subtle);
-      color: var(--text);
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--primary); }
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--subtle);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .section-card {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-    .sec-head h2 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.05rem; }
-    .badge {
-      background: rgba(13, 148, 136, 0.14);
-      color: var(--teal);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-    .qa-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 700px) { .qa-grid { grid-template-columns: 1fr 1fr; } }
-    .qa-item {
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .q-txt { font-weight: 700; font-size: 0.93rem; }
-    .a-txt {
-      font-size: 0.88rem;
-      color: var(--teal);
-      font-weight: 700;
-      background: var(--surface);
-      padding: 5px 10px;
-      border-radius: 8px;
-      border-left: 3px solid var(--teal);
-    }
-    @media print {
-      header, .controls { display: none !important; }
-      body { background: #fff; color: #000; }
-      .section-card, .qa-item { break-inside: avoid; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap top-bar">
-      <div>
-        <h1>সাম্প্রতিক সাধারণ জ্ঞান — আপডেটেড ডাটা শিট</h1>
-        <p class="sub">বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি • গুছানো প্রশ্নোত্তর সংকলন</p>
-      </div>
-      <div class="actions">
-        <button class="btn" onclick="document.body.classList.toggle('dark')">🌓 থিম</button>
-        <button class="btn" onclick="window.print()">🖨️ প্রিন্ট / PDF</button>
-        <button class="btn btn-primary" onclick="window.close()">✕ উইন্ডো বন্ধ করুন</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="wrap" style="padding: 0 14px;">
-    <div class="controls">
-      <input type="text" id="qSearch" class="search-input" placeholder="যেকোনো শব্দ লিখে খুঁজুন... (যেমন: LDC, বগুড়া, জিআই, আকভান, Mogging)" />
-      <div class="pills" id="catPills"></div>
-    </div>
-    <div id="contentRoot"></div>
-  </main>
+      const d = win.document;
+      d.open();
+      d.write('<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>আপডেটেড সাম্প্রতিক সাধারণ জ্ঞান (ডিসেম্বর ২০২৬) — GK Practice</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></head><body></body></html>');
+      d.close();
 
-  <script>
-    const SECTIONS_DATA = ${dataJson};
-    const BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-    const toBn = n => String(n).replace(/\d/g, d => BN[Number(d)]);
-    let activeCat = 'ALL';
+      const styleEl = d.createElement('style');
+      styleEl.textContent = `
+        :root {
+          --bg: #F8FAFC;
+          --surface: #FFFFFF;
+          --subtle: #F1F5F9;
+          --text: #0F172A;
+          --muted: #475569;
+          --border: #E2E8F0;
+          --primary: #4338CA;
+          --teal: #0D9488;
+        }
+        body.dark {
+          --bg: #0B1120;
+          --surface: #111827;
+          --subtle: #1E293B;
+          --text: #F8FAFC;
+          --muted: #94A3B8;
+          --border: #1F2937;
+          --primary: #6366F1;
+          --teal: #14B8A6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+          font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.65;
+          padding-bottom: 48px;
+        }
+        header {
+          background: var(--surface);
+          border-bottom: 1px solid var(--border);
+          position: sticky;
+          top: 0;
+          z-index: 20;
+          padding: 14px 16px;
+        }
+        .wrap { max-width: 960px; margin: 0 auto; }
+        .top-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        h1 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.2rem; color: var(--primary); }
+        .sub { font-size: 0.8rem; color: var(--muted); }
+        .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+          padding: 7px 14px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--subtle);
+          color: var(--text);
+          font-size: 0.82rem;
+          font-weight: 700;
+          cursor: pointer;
+        }
+        .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .controls {
+          margin-top: 16px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .search-input {
+          width: 100%;
+          padding: 10px 14px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--subtle);
+          color: var(--text);
+          font-size: 0.92rem;
+          outline: none;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pill {
+          padding: 5px 12px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--subtle);
+          color: var(--text);
+          font-size: 0.78rem;
+          font-weight: 700;
+          cursor: pointer;
+        }
+        .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .section-card {
+          margin-top: 18px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 16px;
+        }
+        .sec-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid var(--border);
+          padding-bottom: 10px;
+          margin-bottom: 12px;
+        }
+        .sec-head h2 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.05rem; }
+        .badge {
+          background: rgba(13, 148, 136, 0.14);
+          color: var(--teal);
+          padding: 3px 10px;
+          border-radius: 999px;
+          font-size: 0.75rem;
+          font-weight: 700;
+        }
+        .qa-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 700px) { .qa-grid { grid-template-columns: 1fr 1fr; } }
+        .qa-item {
+          background: var(--subtle);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 11px 13px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        .q-txt { font-weight: 700; font-size: 0.93rem; }
+        .a-txt {
+          font-size: 0.88rem;
+          color: var(--teal);
+          font-weight: 700;
+          background: var(--surface);
+          padding: 5px 10px;
+          border-radius: 8px;
+          border-left: 3px solid var(--teal);
+        }
+        @media print {
+          header, .controls { display: none !important; }
+          body { background: #fff; color: #000; }
+          .section-card, .qa-item { break-inside: avoid; }
+        }
+      `;
+      d.head.appendChild(styleEl);
 
-    function renderPills() {
-      const root = document.getElementById('catPills');
-      const allBtn = '<button class="pill ' + (activeCat === 'ALL' ? 'active' : '') + '" onclick="setCat(\'ALL\')">সব বিভাগ</button>';
-      const catBtns = SECTIONS_DATA.map(s =>
-        '<button class="pill ' + (activeCat === s.category ? 'active' : '') + '" onclick="setCat(\'' + s.category + '\')">' + s.badge + '</button>'
-      ).join('');
-      root.innerHTML = allBtn + catBtns;
-    }
+      const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      const toBnLocal = (n) => String(n).replace(/\d/g, (ch) => bnDigits[Number(ch)]);
+      let activeCat = 'ALL';
 
-    function setCat(cat) {
-      activeCat = cat;
+      const headerEl = d.createElement('header');
+      const topBar = d.createElement('div');
+      topBar.className = 'wrap top-bar';
+
+      const titleWrap = d.createElement('div');
+      const h1 = d.createElement('h1');
+      h1.textContent = 'সাম্প্রতিক সাধারণ জ্ঞান — আপডেটেড ডাটা শিট';
+      const sub = d.createElement('p');
+      sub.className = 'sub';
+      sub.textContent = 'বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি • গুছানো প্রশ্নোত্তর সংকলন';
+      titleWrap.appendChild(h1);
+      titleWrap.appendChild(sub);
+
+      const actions = d.createElement('div');
+      actions.className = 'actions';
+
+      const themeBtn = d.createElement('button');
+      themeBtn.className = 'btn';
+      themeBtn.textContent = '🌓 থিম';
+      themeBtn.onclick = () => d.body.classList.toggle('dark');
+
+      const printBtn = d.createElement('button');
+      printBtn.className = 'btn';
+      printBtn.textContent = '🖨️ প্রিন্ট / PDF';
+      printBtn.onclick = () => win.print();
+
+      const closeBtn = d.createElement('button');
+      closeBtn.className = 'btn btn-primary';
+      closeBtn.textContent = '✕ উইন্ডো বন্ধ করুন';
+      closeBtn.onclick = () => win.close();
+
+      actions.appendChild(themeBtn);
+      actions.appendChild(printBtn);
+      actions.appendChild(closeBtn);
+      topBar.appendChild(titleWrap);
+      topBar.appendChild(actions);
+      headerEl.appendChild(topBar);
+      d.body.appendChild(headerEl);
+
+      const mainEl = d.createElement('main');
+      mainEl.className = 'wrap';
+      mainEl.style.padding = '0 14px';
+
+      const controls = d.createElement('div');
+      controls.className = 'controls';
+
+      const searchInput = d.createElement('input');
+      searchInput.type = 'text';
+      searchInput.className = 'search-input';
+      searchInput.placeholder = 'যেকোনো শব্দ লিখে খুঁজুন... (যেমন: LDC, বগুড়া, জিআই, আকভান, Mogging)';
+
+      const pillsWrap = d.createElement('div');
+      pillsWrap.className = 'pills';
+
+      const contentRoot = d.createElement('div');
+
+      controls.appendChild(searchInput);
+      controls.appendChild(pillsWrap);
+      mainEl.appendChild(controls);
+      mainEl.appendChild(contentRoot);
+      d.body.appendChild(mainEl);
+
+      function renderPills() {
+        pillsWrap.innerHTML = '';
+        const makePill = (label, catVal) => {
+          const b = d.createElement('button');
+          b.type = 'button';
+          b.className = 'pill' + (activeCat === catVal ? ' active' : '');
+          b.textContent = label;
+          b.onclick = () => {
+            activeCat = catVal;
+            renderPills();
+            renderItems();
+          };
+          return b;
+        };
+        pillsWrap.appendChild(makePill('সব বিভাগ', 'ALL'));
+        ORGANIZED_RECENT_UPDATES.forEach((sec) => {
+          pillsWrap.appendChild(makePill(sec.badge, sec.category));
+        });
+      }
+
+      function renderItems() {
+        contentRoot.innerHTML = '';
+        const kw = searchInput.value.trim().toLowerCase();
+        let anyShown = false;
+
+        ORGANIZED_RECENT_UPDATES.forEach((sec) => {
+          if (activeCat !== 'ALL' && sec.category !== activeCat) return;
+          const filtered = sec.items.filter(
+            (it) => !kw || it.q.toLowerCase().includes(kw) || it.a.toLowerCase().includes(kw)
+          );
+          if (!filtered.length) return;
+          anyShown = true;
+
+          const card = d.createElement('section');
+          card.className = 'section-card';
+
+          const head = d.createElement('div');
+          head.className = 'sec-head';
+
+          const h2 = d.createElement('h2');
+          h2.textContent = sec.category;
+
+          const badge = d.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = toBnLocal(filtered.length) + 'টি তথ্য';
+
+          head.appendChild(h2);
+          head.appendChild(badge);
+          card.appendChild(head);
+
+          const grid = d.createElement('div');
+          grid.className = 'qa-grid';
+
+          filtered.forEach((it, idx) => {
+            const itemBox = d.createElement('div');
+            itemBox.className = 'qa-item';
+
+            const qDiv = d.createElement('div');
+            qDiv.className = 'q-txt';
+            qDiv.textContent = toBnLocal(idx + 1) + '. ' + it.q;
+
+            const aDiv = d.createElement('div');
+            aDiv.className = 'a-txt';
+            aDiv.textContent = 'উত্তর: ' + it.a;
+
+            itemBox.appendChild(qDiv);
+            itemBox.appendChild(aDiv);
+            grid.appendChild(itemBox);
+          });
+
+          card.appendChild(grid);
+          contentRoot.appendChild(card);
+        });
+
+        if (!anyShown) {
+          const emptyCard = d.createElement('div');
+          emptyCard.className = 'section-card';
+          const p = d.createElement('p');
+          p.style.textAlign = 'center';
+          p.style.color = 'var(--muted)';
+          p.textContent = 'কোনো তথ্য পাওয়া যায়নি।';
+          emptyCard.appendChild(p);
+          contentRoot.appendChild(emptyCard);
+        }
+      }
+
+      searchInput.addEventListener('input', renderItems);
       renderPills();
-      renderData();
-    }
-
-    function renderData() {
-      const kw = document.getElementById('qSearch').value.trim().toLowerCase();
-      const root = document.getElementById('contentRoot');
-      let html = '';
-      SECTIONS_DATA.forEach(sec => {
-        if (activeCat !== 'ALL' && sec.category !== activeCat) return;
-        const filtered = sec.items.filter(it => !kw || it.q.toLowerCase().includes(kw) || it.a.toLowerCase().includes(kw));
-        if (!filtered.length) return;
-        html += '<section class="section-card">' +
-          '<div class="sec-head"><h2>' + sec.category + '</h2><span class="badge">' + toBn(filtered.length) + 'টি তথ্য</span></div>' +
-          '<div class="qa-grid">' +
-          filtered.map((it, idx) =>
-            '<div class="qa-item">' +
-              '<div class="q-txt">' + toBn(idx + 1) + '. ' + it.q + '</div>' +
-              '<div class="a-txt">উত্তর: ' + it.a + '</div>' +
-            '</div>'
-          ).join('') +
-          '</div></section>';
-      });
-      root.innerHTML = html || '<div class="section-card"><p style="text-align:center;color:var(--muted);">কোনো তথ্য পাওয়া যায়নি।</p></div>';
-    }
-
-    document.getElementById('qSearch').addEventListener('input', renderData);
-    renderPills();
-    renderData();
-  </script>
-</body>
-</html>`;
-      win.document.open();
-      win.document.write(html);
-      win.document.close();
+      renderItems();
     }
 
     /* ==========================================================================
