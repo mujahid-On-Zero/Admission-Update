@@ -400,6 +400,307 @@
     ];
 
     /* ==========================================================================
+       2B. ORGANIZED RECENT PDF UPDATES (OPENS IN NEW WINDOW)
+       ========================================================================== */
+    const ORGANIZED_RECENT_UPDATES = [
+      {
+        category: "বাংলাদেশ ও নীতিমালা",
+        badge: "বাংলাদেশ",
+        items: [
+          { q: "বাংলাদেশ বিমান বাহিনীর ইউএভি (UAV) প্রস্তুত ও সংযোজন কারখানা কোথায় স্থাপিত হচ্ছে?", a: "বগুড়া।" },
+          { q: "সিউল ইন্টারন্যাশনাল ইনভেনশন ফেয়ার ২০২৬-এ বাংলাদেশের কোন উদ্ভাবন ব্রোঞ্জপদক অর্জন করেছে?", a: "AquaTrap-AI।" },
+          { q: "বাংলাদেশ-ভারত ষষ্ঠ যৌথ সীমান্ত সম্মেলন কোথায় অনুষ্ঠিত হয়েছে?", a: "ভারতের নয়াদিল্লিতে।" },
+          { q: "বাংলাদেশের একমাত্র সরকারি কমিউনিটি রেডিও কোনটি?", a: "কৃষি রেডিও।" },
+          { q: "৯৯তম অস্কারে বাংলাদেশ থেকে অংশগ্রহণ করবে কোন সিনেমা?", a: "রইদ।" },
+          { q: "নির্বাচন কমিশনের সিদ্ধান্ত অনুযায়ী, নিবন্ধনের কত মাসের মধ্যে বায়োমেট্রিক সম্পন্ন করা বাধ্যতামূলক?", a: "৬ মাস।" },
+          { q: "জাতীয় পরিবেশ ও জলবায়ু পরিবর্তন কমিটির বর্তমান সভাপতি কে?", a: "তারেক রহমান।" },
+          { q: "উপজেলাভিত্তিক তরুণ উদ্যোক্তা চিহ্নিতকরণ ও তাদের অর্থায়নে বাংলাদেশ ব্যাংকের সাম্প্রতিক কর্মসূচির নাম কী?", a: "উদ্যোগ।" },
+          { q: "দেশের প্রতিটি গ্রামে কোন ধরনের পল্লি গড়ে তোলার ঘোষণা দেওয়া হয়?", a: "বায়োগ্যাস পল্লি।" },
+          { q: "জাতীয় সংসদে 'বিশেষ সৌরবিদ্যুৎ স্থাপন বিল, ২০২৬' পাস হয় কবে?", a: "১৮ নভেম্বর, ২০২৬।" }
+        ]
+      },
+      {
+        category: "অর্থনীতি, জিআই পণ্য ও এলডিসি",
+        badge: "অর্থনীতি ও GI",
+        items: [
+          { q: "নতুন নিবন্ধিত ৩টি জিআই (GI) পণ্য কী কী?", a: "৬৫তম: রাজবাড়ীর ক্ষীর চমচম (আবেদন: ০৯-১০-২০২৫); ৬৬তম: সাতক্ষীরার মাটির টালি (আবেদন: ১৬-০৭-২০২৪); ৬৭তম: চাঁপাইনবাবগঞ্জের গোপালভোগ আম (আবেদন: ০৭-১০-২০২৫)।" },
+          { q: "বাংলাদেশের নিবন্ধিত ৬৪টি জিআই পণ্যের ব্র্যান্ডিংয়ে সরকার কত দফা রোডম্যাপ প্রণয়ন করেছে?", a: "১৭ দফা।" },
+          { q: "২০২৬ সালে পোশাক শ্রমিকদের ন্যূনতম মাসিক মজুরি কত নির্ধারণ করা হয়েছে?", a: "১৭ হাজার টাকা।" },
+          { q: "লাওস কবে এবং কততম দেশ হিসেবে স্বল্পোন্নত দেশের (LDC) তালিকা থেকে উত্তরণ করে?", a: "২৪ নভেম্বর, ২০২৬ তারিখে (১৯৭১ সালে তালিকাভুক্ত হওয়ার ৫৫ বছর পর দক্ষিণ-পূর্ব এশিয়ার প্রথম এবং বিশ্বে ৯ম দেশ হিসেবে উত্তরণ; বর্তমানে বিশ্বে LDC দেশের সংখ্যা ৪৩টি)।" },
+          { q: "যুক্তরাষ্ট্রে রপ্তানি হওয়া বাংলাদেশের পণ্যের প্রায় কত শতাংশ তৈরি পোশাক?", a: "প্রায় ৮৬%।" },
+          { q: "সম্প্রতি তৈরি পোশাকের নতুন ক্রেতা খুঁজতে 'বাংলাদেশ অ্যাপারেল রোড শো' অনুষ্ঠিত হবে কোন দেশে?", a: "হংকং।" },
+          { q: "বাংলাদেশ ও জাপানের মধ্যে দ্বিপক্ষীয় অর্থনৈতিক উদ্যোগ 'BIG-B'-এর নতুন নাম কোনটি?", a: "BIG-B for Shared Prosperity।" },
+          { q: "প্রস্তাবিত চীন-মিয়ানমার-বাংলাদেশ অর্থনৈতিক করিডোরে কয়টি দেশ যুক্ত হবে?", a: "৩টি দেশ (CMBEC)।" },
+          { q: "বিশ্বের বৃহত্তম ইস্পাত উৎপাদনকারী দেশের নাম কী?", a: "চীন।" }
+        ]
+      },
+      {
+        category: "আন্তর্জাতিক ও বৈশ্বিক রাজনীতি",
+        badge: "আন্তর্জাতিক",
+        items: [
+          { q: "এল নিনো পরিস্থিতির কারণে কোন দুটি দেশের পানি ও খাদ্যসংকটের আশঙ্কা বেড়েছে?", a: "ভারত ও দক্ষিণ আফ্রিকা।" },
+          { q: "কলিন্স ডিকশনারির ২০২৬ সালের বর্ষসেরা শব্দ কোনটি?", a: "Mogging।" },
+          { q: "SDG Moment-২০২৬ আয়োজন করেন কে?", a: "আন্তোনিও গুতেরেস।" },
+          { q: "'Ocean of Peace Alliance' চুক্তি স্বাক্ষর করে কোন দুটি দেশ?", a: "অস্ট্রেলিয়া ও ফিজি।" },
+          { q: "ওয়ার্ল্ড ইকোনমি ফোরাম ২০২৬-এর তথ্য অনুযায়ী জ্বালানি রূপান্তরে শীর্ষ দেশ কোনটি?", a: "সুইডেন।" },
+          { q: "পিউ রিসার্চ সেন্টারের জরিপে বর্তমানে জনসংখ্যায় বিশ্বের বৃহত্তম মুসলিম দেশ কোনটি?", a: "ইন্দোনেশিয়া।" },
+          { q: "২০২৬ সালের সপ্তম কোয়াড (QUAD) শীর্ষ সম্মেলন কোথায় অনুষ্ঠিত হয়?", a: "ম্যানিলা, ফিলিপাইন।" },
+          { q: "'ওয়ান ইন, ওয়ান আউট' (One-in, One-out) আশ্রয়প্রার্থী বিনিময় কর্মসূচি কোন দুই দেশের মধ্যে চালু হয়?", a: "যুক্তরাজ্য ও ফ্রান্স।" }
+        ]
+      },
+      {
+        category: "বিজ্ঞান, পরিবেশ ও খেলাধুলা",
+        badge: "বিজ্ঞান ও খেলাধুলা",
+        items: [
+          { q: "স্পেসএক্সের মহাকাশ ডেটা সেন্টার প্রকল্পের নাম কী?", a: "স্টারমাইন্ড (StarMind)।" },
+          { q: "জলবায়ু সম্মেলন ২০২৬-এ UNFCCC-এর সদস্য হিসেবে মোট কয়টি পক্ষ যুক্ত রয়েছে?", a: "১৯৮টি।" },
+          { q: "নভেম্বর ২০২৬-এ বঙ্গোপসাগরে সৃষ্ট ঘূর্ণিঝড় 'আকভান'-এর অর্থ কী?", a: "রাক্ষস বা দৈত্য।" },
+          { q: "কার্বন ব্রিফের বিশ্লেষণে সর্বাধিক কার্বন ডাই-অক্সাইড 'রপ্তানিকারক' দেশ কোনটি?", a: "রাশিয়া।" },
+          { q: "বাংলাদেশ ও দক্ষিণ আফ্রিকার ওয়ানডে সিরিজে কোন দল জয়লাভ করেছে?", a: "দক্ষিণ আফ্রিকা।" },
+          { q: "কোপা আমেরিকা ২০২৮-এর আয়োজক দেশ কোনটি?", a: "যুক্তরাষ্ট্র।" }
+        ]
+      }
+    ];
+
+    function openUpdatedDataWindow() {
+      const win = window.open('', '_blank');
+      if (!win) {
+        showToast('পপ-আপ ব্লক করা হয়েছে—অনুগ্রহ করে ব্রাউজারে পপ-আপ অনুমতি দিন।');
+        return;
+      }
+      const dataJson = JSON.stringify(ORGANIZED_RECENT_UPDATES);
+      const html = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আপডেটেড সাম্প্রতিক সাধারণ জ্ঞান (ডিসেম্বর ২০২৬) — GK Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --subtle: #F1F5F9;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --primary: #4338CA;
+      --teal: #0D9488;
+    }
+    body.dark {
+      --bg: #0B1120;
+      --surface: #111827;
+      --subtle: #1E293B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1F2937;
+      --primary: #6366F1;
+      --teal: #14B8A6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 14px 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.2rem; color: var(--primary); }
+    .sub { font-size: 0.8rem; color: var(--muted); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .controls {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .section-card {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-head h2 { font-family: 'Hind Siliguri', sans-serif; font-size: 1.05rem; }
+    .badge {
+      background: rgba(13, 148, 136, 0.14);
+      color: var(--teal);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .qa-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 700px) { .qa-grid { grid-template-columns: 1fr 1fr; } }
+    .qa-item {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .q-txt { font-weight: 700; font-size: 0.93rem; }
+    .a-txt {
+      font-size: 0.88rem;
+      color: var(--teal);
+      font-weight: 700;
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--teal);
+    }
+    @media print {
+      header, .controls { display: none !important; }
+      body { background: #fff; color: #000; }
+      .section-card, .qa-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1>সাম্প্রতিক সাধারণ জ্ঞান — আপডেটেড ডাটা শিট</h1>
+        <p class="sub">বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি • গুছানো প্রশ্নোত্তর সংকলন</p>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="document.body.classList.toggle('dark')">🌓 থিম</button>
+        <button class="btn" onclick="window.print()">🖨️ প্রিন্ট / PDF</button>
+        <button class="btn btn-primary" onclick="window.close()">✕ উইন্ডো বন্ধ করুন</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding: 0 14px;">
+    <div class="controls">
+      <input type="text" id="qSearch" class="search-input" placeholder="যেকোনো শব্দ লিখে খুঁজুন... (যেমন: LDC, বগুড়া, জিআই, আকভান, Mogging)" />
+      <div class="pills" id="catPills"></div>
+    </div>
+    <div id="contentRoot"></div>
+  </main>
+
+  <script>
+    const SECTIONS_DATA = ${dataJson};
+    const BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    const toBn = n => String(n).replace(/\d/g, d => BN[Number(d)]);
+    let activeCat = 'ALL';
+
+    function renderPills() {
+      const root = document.getElementById('catPills');
+      const allBtn = '<button class="pill ' + (activeCat === 'ALL' ? 'active' : '') + '" onclick="setCat(\'ALL\')">সব বিভাগ</button>';
+      const catBtns = SECTIONS_DATA.map(s =>
+        '<button class="pill ' + (activeCat === s.category ? 'active' : '') + '" onclick="setCat(\'' + s.category + '\')">' + s.badge + '</button>'
+      ).join('');
+      root.innerHTML = allBtn + catBtns;
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      renderPills();
+      renderData();
+    }
+
+    function renderData() {
+      const kw = document.getElementById('qSearch').value.trim().toLowerCase();
+      const root = document.getElementById('contentRoot');
+      let html = '';
+      SECTIONS_DATA.forEach(sec => {
+        if (activeCat !== 'ALL' && sec.category !== activeCat) return;
+        const filtered = sec.items.filter(it => !kw || it.q.toLowerCase().includes(kw) || it.a.toLowerCase().includes(kw));
+        if (!filtered.length) return;
+        html += '<section class="section-card">' +
+          '<div class="sec-head"><h2>' + sec.category + '</h2><span class="badge">' + toBn(filtered.length) + 'টি তথ্য</span></div>' +
+          '<div class="qa-grid">' +
+          filtered.map((it, idx) =>
+            '<div class="qa-item">' +
+              '<div class="q-txt">' + toBn(idx + 1) + '. ' + it.q + '</div>' +
+              '<div class="a-txt">উত্তর: ' + it.a + '</div>' +
+            '</div>'
+          ).join('') +
+          '</div></section>';
+      });
+      root.innerHTML = html || '<div class="section-card"><p style="text-align:center;color:var(--muted);">কোনো তথ্য পাওয়া যায়নি।</p></div>';
+    }
+
+    document.getElementById('qSearch').addEventListener('input', renderData);
+    renderPills();
+    renderData();
+  </script>
+</body>
+</html>`;
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    }
+
+    /* ==========================================================================
        3. PAGE HIGHLIGHTS (PAGES 2–34) & FACT-VERIFIED QUESTION BANK
        ========================================================================== */
     const PAGE_HIGHLIGHTS = {
@@ -645,7 +946,8 @@
       { slug: 'sports', label: 'খেলাধুলা', tab: 'topics', cat: 'খেলাধুলা' },
       { slug: 'page-range', label: 'পেজ ভিত্তিক', tab: 'pages', cat: 'ALL' },
       { slug: 'model-tests', label: 'মডেল টেস্ট (০১–১৫)', tab: 'models', cat: 'ALL' },
-      { slug: 'review', label: 'ভুল ও ইতিহাস', tab: 'review', cat: 'ALL' }
+      { slug: 'review', label: 'ভুল ও ইতিহাস', tab: 'review', cat: 'ALL' },
+      { slug: 'recent-window', label: '✨ আপডেটেড ডাটা ↗', tab: 'external', cat: 'ALL' }
     ];
 
     const state = {
@@ -859,6 +1161,10 @@
     }
 
     function switchSection(slug, skipHistory) {
+      if (slug === 'recent-window') {
+        openUpdatedDataWindow();
+        return;
+      }
       const sec = SECTIONS.find(function (s) { return s.slug === slug; }) || SECTIONS[0];
       state.view = 'selection';
       state.sectionSlug = sec.slug;
@@ -1606,11 +1912,30 @@
       `;
     }
 
+    function selectTopicsByFilter(catFilter) {
+      const matched = new Set();
+      QUESTION_BANK.forEach(function (q) {
+        if (catFilter === 'ALL' || q.cat === catFilter) {
+          matched.add(q.topic);
+        }
+      });
+      state.selectedTopics = Array.from(matched);
+      const avail = getAvailableTopicQuestions().length;
+      if (avail > 0) {
+        state.customQCount = Math.min(avail, 25);
+      }
+      render();
+    }
+
     function renderTopicsSection() {
       const topicMap = new Map();
+      const catTopicCounts = { ALL: 0, 'বাংলাদেশ': 0, 'আন্তর্জাতিক': 0, 'খেলাধুলা': 0 };
+
       QUESTION_BANK.forEach(function (q) {
         if (!topicMap.has(q.topic)) {
           topicMap.set(q.topic, { topic: q.topic, cat: q.cat, pages: new Set(), seenQ: new Set(), count: 0 });
+          catTopicCounts.ALL++;
+          if (catTopicCounts[q.cat] !== undefined) catTopicCounts[q.cat]++;
         }
         const entry = topicMap.get(q.topic);
         const norm = normalizeQuestionKey(q.q);
@@ -1631,87 +1956,137 @@
       const availableQ = getAvailableTopicQuestions().length;
       const effectiveQCount = availableQ > 0 ? Math.min(state.customQCount || availableQ, availableQ) : 0;
 
+      const catBadgeColors = {
+        'বাংলাদেশ': 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+        'আন্তর্জাতিক': 'bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+        'খেলাধুলা': 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
+      };
+
       return `
         <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
-          <div class="subtle-box rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-teal-500/40">
+          <!-- Top Action & Exam Launcher Bar -->
+          <div class="rounded-2xl p-4 border border-indigo-500/25 bg-gradient-to-r from-indigo-600/10 via-teal-600/10 to-emerald-600/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
             <div class="space-y-1">
-              <div class="text-xs sm:text-sm font-bold">
-                নির্বাচিত টপিক: <span class="text-teal-600">${toBn(state.selectedTopics.length)}টি</span> •
-                মোট ইউনিক প্রশ্ন: <span class="text-indigo-600">${toBn(availableQ)}টি</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-600 text-white">
+                  ✓ নির্বাচিত টপিক: ${toBn(state.selectedTopics.length)}টি
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">
+                  📚 ইউনিক প্রশ্ন: ${toBn(availableQ)}টি
+                </span>
               </div>
-              <p class="text-[11px] opacity-75">কোনো প্রশ্ন রিপিট হবে না; সর্বোচ্চ উপলব্ধ (${toBn(availableQ)}টি) সংখ্যার ভেতরে প্রশ্ন সংখ্যা নির্ধারণ করো</p>
+              <p class="text-[11px] sm:text-xs opacity-80">
+                নিচের কার্ডগুলোতে ট্যাপ করে এক বা একাধিক টপিক বাছাই করো — কোনো প্রশ্ন রিপিট হবে না
+              </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               ${availableQ > 0 ? `
-                <label class="inline-flex items-center gap-1.5 text-xs font-bold surface-card px-3 py-1.5 rounded-full">
-                  <span>প্রশ্ন সংখ্যা:</span>
+                <div class="inline-flex items-center gap-1 surface-card px-2.5 py-1 rounded-full border border-indigo-500/30">
+                  <span class="text-[11px] font-bold opacity-80 pl-1">প্রশ্ন:</span>
+                  <button type="button" onclick="setCustomQCount(${Math.max(1, effectiveQCount - 5)})" class="w-6 h-6 rounded-full subtle-box text-xs font-bold hover:border-indigo-500">−</button>
                   <input
                     type="number"
                     min="1"
                     max="${availableQ}"
                     value="${effectiveQCount}"
                     onchange="setCustomQCount(this.value)"
-                    class="w-14 bg-transparent text-center font-bold focus:outline-none"
+                    class="w-11 bg-transparent text-center text-xs font-bold focus:outline-none"
                   />
-                  <span class="opacity-70">/ ${toBn(availableQ)}</span>
-                </label>
+                  <button type="button" onclick="setCustomQCount(${Math.min(availableQ, effectiveQCount + 5)})" class="w-6 h-6 rounded-full subtle-box text-xs font-bold hover:border-indigo-500">+</button>
+                  <span class="text-[11px] opacity-65 pr-1">/ ${toBn(availableQ)}</span>
+                </div>
               ` : ''}
 
               ${state.selectedTopics.length > 0 ? `
-                <button type="button" onclick="state.selectedTopics=[]; render();" class="px-3 py-1.5 rounded-full subtle-box text-xs font-bold">সব বাতিল</button>
+                <button type="button" onclick="state.selectedTopics=[]; render();" class="px-3 py-1.5 rounded-full surface-card hover:text-rose-600 text-xs font-bold transition">
+                  ✕ রিসেট
+                </button>
               ` : ''}
 
-              <button type="button" onclick="launchSelectedTopics()" ${availableQ === 0 ? 'disabled' : ''} class="btn-pill-primary px-4 py-2 text-xs font-bold disabled:opacity-45">
+              <button type="button" onclick="launchSelectedTopics()" ${availableQ === 0 ? 'disabled' : ''} class="btn-pill-primary px-5 py-2 text-xs sm:text-sm font-bold disabled:opacity-45">
                 পরীক্ষা শুরু করুন (${toBn(effectiveQCount)}টি) →
               </button>
             </div>
           </div>
 
-          <div class="flex flex-col md:flex-row gap-2">
-            <div class="flex flex-wrap gap-1.5">
+          <!-- Selected Topics Chip Strip -->
+          ${state.selectedTopics.length > 0 ? `
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span class="text-[11px] font-bold opacity-70 mr-1">বাছাইকৃত:</span>
+              ${state.selectedTopics.map(function (st) {
+                return '<button type="button" onclick="toggleTopic('' + escapeJsAttr(st) + '')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600/15 text-teal-700 dark:text-teal-300 border border-teal-600/30 hover:bg-rose-600/15 hover:text-rose-600 transition">' +
+                  '<span>' + escapeHtml(st) + '</span><span class="text-xs leading-none">×</span>' +
+                '</button>';
+              }).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Category Filter Pills, Quick Select All & Search Input -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               ${[
-                { id: 'ALL', label: 'সব', slug: 'mix' },
+                { id: 'ALL', label: 'সব টপিক', slug: 'mix' },
                 { id: 'বাংলাদেশ', label: 'বাংলাদেশ', slug: 'bangladesh' },
                 { id: 'আন্তর্জাতিক', label: 'আন্তর্জাতিক', slug: 'international' },
                 { id: 'খেলাধুলা', label: 'খেলাধুলা', slug: 'sports' }
               ].map(function (c) {
-                return '<button type="button" onclick="switchSection(\'' + c.slug + '\')" class="px-3 py-1 rounded-full text-xs font-bold transition ' + (state.topicCat === c.id ? 'bg-indigo-700 text-white' : 'subtle-box opacity-80 hover:opacity-100') + '">' + c.label + '</button>';
+                const cnt = catTopicCounts[c.id] || 0;
+                const active = state.topicCat === c.id;
+                return '<button type="button" onclick="switchSection('' + c.slug + '')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'subtle-box opacity-85 hover:opacity-100') + '">' +
+                  '<span>' + c.label + '</span>' +
+                  '<span class="text-[10px] px-1.5 py-0.2 rounded-full ' + (active ? 'bg-white/20 text-white' : 'surface-card opacity-80') + '">' + toBn(cnt) + '</span>' +
+                '</button>';
               }).join('')}
+
+              <button type="button" onclick="selectTopicsByFilter('${state.topicCat}')" class="px-3 py-1.5 rounded-full text-xs font-bold border border-teal-600/40 text-teal-700 dark:text-teal-300 hover:bg-teal-600/10 transition">
+                ⚡ সবগুলো নির্বাচন
+              </button>
             </div>
 
-            <div class="relative flex-1">
+            <div class="relative md:w-72">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-60">🔍</span>
               <input
                 type="text"
                 value="${escapeHtml(state.topicQuery)}"
                 oninput="state.topicQuery = this.value; render();"
-                placeholder="টপিক খুঁজুন... (যেমন: নির্বাচন, বাজেট, হরমুজ, বিশ্বকাপ)"
-                class="w-full pl-3.5 pr-8 py-1.5 rounded-full subtle-box text-xs sm:text-sm focus:outline-none focus:border-teal-600"
+                placeholder="টপিক খুঁজুন... (নির্বাচন, বাজেট, বিশ্বকাপ)"
+                class="w-full pl-8 pr-8 py-1.5 rounded-full subtle-box text-xs sm:text-sm focus:outline-none focus:border-indigo-500"
               />
               ${state.topicQuery ? `
-                <button type="button" onclick="state.topicQuery=''; render();" class="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-400/25 flex items-center justify-center text-xs font-bold" aria-label="মুছুন">
+                <button type="button" onclick="state.topicQuery=''; render();" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-400/25 flex items-center justify-center text-xs font-bold" aria-label="মুছুন">
                   ×
                 </button>
               ` : ''}
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+          <!-- Polished Topic Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[450px] overflow-y-auto pr-1">
             ${topics.length === 0 ? `
-              <div class="col-span-full py-6 text-center text-sm opacity-70">কোনো টপিক পাওয়া যায়নি।</div>
+              <div class="col-span-full py-8 text-center text-sm opacity-70">কোনো টপিক পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখো।</div>
             ` : topics.map(function (t) {
               const checked = state.selectedTopics.includes(t.topic);
               const pagesText = Array.from(t.pages).sort(function (a, b) { return a - b; }).map(toBn).join(', ');
+              const badgeCls = catBadgeColors[t.cat] || 'bg-teal-600/15 text-teal-700 border-teal-500/30';
               return `
-                <div onclick="toggleTopic('${escapeJsAttr(t.topic)}')" class="cursor-pointer p-3 rounded-xl border transition flex flex-col justify-between gap-1.5 select-none ${checked ? 'border-teal-600 bg-teal-600/10' : 'subtle-box hover:border-teal-500/50'}">
-                  <div class="flex items-start justify-between gap-2">
-                    <span class="text-[11px] font-bold text-teal-600">${escapeHtml(t.cat)}</span>
-                    <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px] font-bold ${checked ? 'bg-teal-600 border-teal-600 text-white' : 'border-slate-400 text-transparent'}">✓</span>
+                <div onclick="toggleTopic('${escapeJsAttr(t.topic)}')" class="group cursor-pointer p-3.5 rounded-2xl border transition-all duration-150 flex flex-col justify-between gap-2.5 select-none ${checked ? 'border-teal-600 bg-teal-600/10 ring-2 ring-teal-500/25 shadow-sm' : 'subtle-box hover:border-indigo-500/50 hover:-translate-y-0.5'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${escapeHtml(t.cat)}</span>
+                    <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold transition ${checked ? 'bg-teal-600 border-teal-600 text-white scale-105' : 'border-slate-400/70 text-transparent group-hover:border-indigo-500'}">✓</span>
                   </div>
-                  <h3 class="font-heading font-bold text-sm leading-snug">${escapeHtml(t.topic)}</h3>
-                  <div class="flex items-center justify-between text-[11px] opacity-75 pt-1.5 border-t border-slate-300/30">
-                    <span>প্রশ্ন: <strong>${toBn(t.count)}টি</strong></span>
-                    <span>পৃষ্ঠা: ${pagesText}</span>
+
+                  <h3 class="font-heading font-bold text-sm sm:text-[15px] leading-snug">${escapeHtml(t.topic)}</h3>
+
+                  <div class="flex items-center justify-between text-[11px] opacity-80 pt-2 border-t border-slate-300/30">
+                    <span class="inline-flex items-center gap-1 font-semibold">
+                      <span>📝</span>
+                      <span><strong>${toBn(t.count)}টি</strong> প্রশ্ন</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                      <span>📄</span>
+                      <span>পৃষ্ঠা ${pagesText}</span>
+                    </span>
                   </div>
                 </div>
               `;
@@ -2274,4 +2649,4 @@
     }
   </script>
 </body>
-      </html>
+          </html>
