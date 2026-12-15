@@ -13,60 +13,65 @@
       --bg-canvas: #F8FAFC;
       --bg-surface: #FFFFFF;
       --bg-subtle: #F1F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.84);
       --text-primary: #0F172A;
       --text-secondary: #475569;
       --border-subtle: #E2E8F0;
       --accent-primary: #4F46E5;
       --accent-teal: #0D9488;
-      --card-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+      --card-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
     }
 
     body.theme-paper {
       --bg-canvas: #F5F2EB;
       --bg-surface: #FDFBF7;
       --bg-subtle: #EAE5D9;
+      --bg-glass: rgba(253, 251, 247, 0.86);
       --text-primary: #292524;
       --text-secondary: #57534E;
       --border-subtle: #E7E0D2;
       --accent-primary: #B45309;
       --accent-teal: #0F766E;
-      --card-shadow: 0 2px 10px -2px rgba(41, 37, 36, 0.06);
+      --card-shadow: 0 4px 16px -4px rgba(41, 37, 36, 0.07);
     }
 
     body.theme-mint {
       --bg-canvas: #F0FDF4;
       --bg-surface: #FFFFFF;
       --bg-subtle: #DCFCE7;
+      --bg-glass: rgba(255, 255, 255, 0.86);
       --text-primary: #064E3B;
       --text-secondary: #047857;
       --border-subtle: #BBF7D0;
       --accent-primary: #059669;
       --accent-teal: #0D9488;
-      --card-shadow: 0 2px 10px -2px rgba(6, 78, 59, 0.06);
+      --card-shadow: 0 4px 16px -4px rgba(6, 78, 59, 0.07);
     }
 
     body.theme-dark {
       --bg-canvas: #0F172A;
       --bg-surface: #1E293B;
       --bg-subtle: #283548;
+      --bg-glass: rgba(30, 41, 59, 0.85);
       --text-primary: #F1F5F9;
       --text-secondary: #94A3B8;
       --border-subtle: #334155;
       --accent-primary: #6366F1;
       --accent-teal: #14B8A6;
-      --card-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.45);
     }
 
     body.theme-amoled {
       --bg-canvas: #09090B;
       --bg-surface: #141417;
       --bg-subtle: #1E1E24;
+      --bg-glass: rgba(20, 20, 23, 0.88);
       --text-primary: #FAFAFA;
       --text-secondary: #A1A1AA;
       --border-subtle: #27272A;
       --accent-primary: #8B5CF6;
       --accent-teal: #2DD4BF;
-      --card-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.75);
+      --card-shadow: 0 6px 22px -4px rgba(0, 0, 0, 0.75);
     }
 
     .goog-te-banner-frame.skiptranslate,
@@ -82,18 +87,32 @@
       font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
-      line-height: 1.65;
+      line-height: 1.72;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     h1, h2, h3, .font-heading {
       font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    .glass-bar {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: var(--border-subtle);
+      box-shadow: 0 2px 14px -4px rgba(15, 23, 42, 0.06);
     }
 
     .surface-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--card-shadow);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .surface-card:hover {
+      border-color: rgba(79, 70, 229, 0.28);
     }
 
     .subtle-box {
@@ -101,34 +120,48 @@
       border: 1px solid var(--border-subtle);
     }
 
+    .topic-card-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left-width: 4px;
+      box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .topic-card-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.12);
+    }
+
     .q-card-compact {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 0.85rem;
-      padding: 12px 13px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      border-radius: 1.05rem;
+      padding: 15px 16px;
+      box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.05);
     }
 
     .q-text {
-      font-size: 1.03rem;
-      line-height: 1.65;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.72;
     }
 
     .opt-text {
-      font-size: 0.94rem;
-      line-height: 1.5;
+      font-size: 0.95rem;
+      line-height: 1.56;
     }
 
     .exp-text {
-      font-size: 0.87rem;
-      line-height: 1.58;
+      font-size: 0.89rem;
+      line-height: 1.64;
     }
 
     .mcq-option {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
-      border-radius: 0.65rem;
-      padding: 7px 10px;
+      border-radius: 0.75rem;
+      padding: 8px 12px;
       transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -137,7 +170,7 @@
     }
 
     .mcq-option:active:not(:disabled) {
-      transform: scale(0.995);
+      transform: scale(0.994);
     }
 
     @keyframes slideFadeIn {
@@ -171,12 +204,18 @@
 
   <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
 
-  <header class="surface-card sticky top-0 z-40 border-x-0 border-t-0 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <button type="button" id="top-back-btn" onclick="handleTopBackButton()" class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full subtle-box hover:border-indigo-500 transition">
-        <span>←</span>
-        <span id="top-back-label">হোম</span>
-      </button>
+  <header class="glass-bar sticky top-0 z-40 border-b">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-15 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="top-back-btn" onclick="handleTopBackButton()" class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full subtle-box hover:border-indigo-500 transition">
+          <span>←</span>
+          <span id="top-back-label">হোম</span>
+        </button>
+        <span class="notranslate hidden sm:inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide px-3 py-1 rounded-full bg-indigo-600/10 text-indigo-600">
+          <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+          GK PRACTICE
+        </span>
+      </div>
 
       <div class="flex items-center gap-2 shrink-0">
         <button
@@ -211,15 +250,27 @@
   </main>
 
   <div class="max-w-5xl w-full mx-auto px-3 sm:px-6 pb-3 text-center">
-    <button
-      type="button"
-      id="bottom-update-log-btn"
-      onclick="openChangelogView()"
-      class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-indigo-500 transition"
-    >
-      <span>🔄</span>
-      <span id="bottom-update-log-text">আপডেট লগ ও ভার্সন হিস্ট্রি (v2.8) দেখুন →</span>
-    </button>
+    <div class="inline-flex flex-wrap items-center justify-center gap-2.5">
+      <button
+        type="button"
+        id="bottom-site-guide-btn"
+        onclick="openSiteGuideView()"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-teal-500 transition"
+      >
+        <span>📖</span>
+        <span>সাইটে কী কী আছে ও কীভাবে কাজ করে? →</span>
+      </button>
+
+      <button
+        type="button"
+        id="bottom-update-log-btn"
+        onclick="openChangelogView()"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-indigo-500 transition"
+      >
+        <span>🔄</span>
+        <span id="bottom-update-log-text">আপডেট লগ ও ভার্সন হিস্ট্রি (v2.8) দেখুন →</span>
+      </button>
+    </div>
   </div>
 
   <footer class="surface-card border-x-0 border-b-0 mt-auto">
@@ -488,7 +539,7 @@
             </span>
           </div>
 
-          <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
             <div class="pb-3 border-b border-slate-300/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h1 class="font-heading text-lg sm:text-xl font-bold">সাম্প্রতিক আপডেটেড ডাটা</h1>
@@ -632,7 +683,7 @@
       { id: "Q-031", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 17, mt: 3, q: "ইরানের ওপর পরিচালিত যুক্তরাষ্ট্রের সামরিক অভিযানের নাম কী?", opts: ["অপারেশন রোরিং লায়ন", "অপারেশন এপিক ফিউরি", "অপারেশন ট্রু প্রমিজ-৪", "অপারেশন অ্যাবসলিউট রিসলভ"], ans: 1, exp: "ইরানের ওপর যুক্তরাষ্ট্রের সামরিক অভিযান অপারেশন এপিক ফিউরি।" },
       { id: "Q-032", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 18, mt: 3, q: "ইরানের প্রধান তেল রপ্তানি কেন্দ্র খারগ দ্বীপ কোন সাগরে অবস্থিত?", opts: ["ওমান উপসাগর", "এডেন উপসাগর", "পারস্য উপসাগর", "লোহিত সাগর"], ans: 2, exp: "ইরানের প্রধান তেল রপ্তানি কেন্দ্র খারগ দ্বীপ পারস্য উপসাগরে অবস্থিত।" },
       { id: "Q-033", cat: "আন্তর্জাতিক", topic: "মধ্যপ্রাচ্য সংকট ও প্রণালী", page: 18, mt: 4, q: "ইরান যুদ্ধে ইরানকে সহায়তাকারী রাশিয়ার নজরদারি স্যাটেলাইটের নাম কী?", opts: ["লিয়ানা", "খৈয়াম", "বাইদু", "শাহেদ"], ans: 0, exp: "রাশিয়ার তৈরি নজরদারি স্যাটেলাইটের নাম লিয়ানা।" },
-      { id: "Q-033", cat: "আন্তর্জাতিক", topic: "বৈশ্বিক রিপোর্ট ও সূচক ২০২৬", page: 26, mt: 4, q: "জাতিসংঘের মানব উন্নয়ন প্রতিবেদন ২০২৬ (HDR 2026) অনুযায়ী মানব উন্নয়ন সূচকে বাংলাদেশের অবস্থান কততম এবং শীর্ষ দেশ কোনটি?", opts: ["১৩৪তম; শীর্ষ দেশ আইসল্যান্ড", "১৩০তম; শীর্ষ দেশ আইসল্যান্ড", "১২৭তম; শীর্ষ দেশ নরওয়ে", "১৩৪তম; শীর্ষ দেশ সুইজারল্যান্ড"], ans: 0, exp: "১ ডিসেম্বর, ২০২৬ প্রকাশিত মানব উন্নয়ন প্রতিবেদন ২০২৬ অনুযায়ী বাংলাদেশের অবস্থান ১৩৪তম (স্কোর ০.৬৮১), শীর্ষ দেশ আইসল্যান্ড (০.৯৭৫) এবং সর্বনিম্ন দেশ দক্ষিণ সুদান (০.৪১০)।" },
+      { id: "Q-033B", cat: "আন্তর্জাতিক", topic: "বৈশ্বিক রিপোর্ট ও সূচক ২০২৬", page: 26, mt: 4, q: "জাতিসংঘের মানব উন্নয়ন প্রতিবেদন ২০২৬ (HDR 2026) অনুযায়ী মানব উন্নয়ন সূচকে বাংলাদেশের অবস্থান কততম এবং শীর্ষ দেশ কোনটি?", opts: ["১৩৪তম; শীর্ষ দেশ আইসল্যান্ড", "১৩০তম; শীর্ষ দেশ আইসল্যান্ড", "১২৭তম; শীর্ষ দেশ নরওয়ে", "১৩৪তম; শীর্ষ দেশ সুইজারল্যান্ড"], ans: 0, exp: "১ ডিসেম্বর, ২০২৬ প্রকাশিত মানব উন্নয়ন প্রতিবেদন ২০২৬ অনুযায়ী বাংলাদেশের অবস্থান ১৩৪তম (স্কোর ০.৬৮১), শীর্ষ দেশ আইসল্যান্ড (০.৯৭৫) এবং সর্বনিম্ন দেশ দক্ষিণ সুদান (০.৪১০)।" },
       { id: "Q-034", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, mt: 4, q: "৩ জানুয়ারি, ২০২৬ ভেনিজুয়েলার প্রেসিডেন্ট নিকোলাস মাদুরোকে গ্রেফতারের জন্য মার্কিন সেনাবাহিনীর পরিচালিত অপারেশনের নাম কী?", opts: ["অপারেশন অ্যাবসলিউট রিসলভ", "অপারেশন এপিক ফিউরি", "অপারেশন ট্রু প্রমিজ-৪", "অপারেশন শিল্ড অব জুদাহ"], ans: 0, exp: "৩ জানুয়ারি, ২০২৬ মার্কিন বাহিনী অপারেশন অ্যাবসলিউট রিসলভ পরিচালনা করে।" },
       { id: "Q-035", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, mt: 4, q: "নিউইয়র্কের প্রথম মুসলিম ও ১১২তম মেয়র কে?", opts: ["জোহরান মামদানি", "আব্দুল এল সাঈদ", "হাকিম জেফ্রিস", "ফাতেমা জাহরা"], ans: 0, exp: "নিউইয়র্কের প্রথম মুসলিম মেয়র জোহরান মামদানি এবং প্রথম মুসলিম সিনেটর আব্দুল এল সাঈদ।" },
       { id: "Q-036", cat: "আন্তর্জাতিক", topic: "মহাকাশ অভিযান ও জাতিসংঘ", page: 20, mt: 5, q: "দীর্ঘ ৫৩ বছর পর নাসা কর্তৃক প্রেরিত মানববাহী চন্দ্র প্রদক্ষিণ মিশনের নাম কী?", opts: ["আর্টেমিস-১", "আর্টেমিস-২", "আর্টেমিস-৩", "ওরিয়ন-২"], ans: 1, exp: "১–১০ এপ্রিল, ২০২৬ নাসার মানববাহী চন্দ্র প্রদক্ষিণ মিশন আর্টেমিস-২ পরিচালিত হয়।" },
@@ -699,7 +750,7 @@
       { id: "R-038", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 18, q: "সম্প্রতি আলোচিত চীনের তৈরি গ্লোবাল স্যাটেলাইট নেভিগেশন সিস্টেমের নাম কী?", opts: ["GPS", "Galileo", "GLONASS", "BeiDou"], ans: 3, exp: "চীনের গ্লোবাল স্যাটেলাইট নেভিগেশন সিস্টেমের নাম BeiDou।" },
       { id: "R-039", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 18, q: "সম্প্রতি আলোচিত E-3 কোন দেশগুলো নিয়ে গঠিত?", opts: ["যুক্তরাষ্ট্র, ফ্রান্স ও জার্মানি", "যুক্তরাজ্য, ফ্রান্স ও জার্মানি", "যুক্তরাজ্য, জার্মানি ও স্পেন", "জার্মানি, ইতালি ও যুক্তরাজ্য"], ans: 1, exp: "যুক্তরাজ্য, ফ্রান্স ও জার্মানি—এই তিনটি দেশকে একত্রে E-3 বলা হয়।" },
       { id: "R-040", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "৩ জানুয়ারি, ২০২৬ ভেনিজুয়েলার প্রেসিডেন্ট নিকোলাস মাদুরোকে গ্রেফতারের জন্য মার্কিন সেনাবাহিনীর যে বিশেষ শাখা অভিযান পরিচালনা করে?", opts: ["আলফা ফোর্স", "বিটা ফোর্স", "ডেল্টা ফোর্স", "গামা ফোর্স"], ans: 2, exp: "মার্কিন সেনাবাহিনীর বিশেষ শাখা ডেল্টা ফোর্স এই অভিযান পরিচালনা করে।" },
-      { id: "R-041", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "ভেনিজুয়েলার বর্তমান ভারপ্রাপ্ত রাষ্ট্রপতি কে?", opts: ["ডেলসি রদ্রিগেস", "সান্তিয়াগো পেনা", "পেদ্রো আলিয়ানা", "লুলা দা সিলভা"], ans: 0, exp: "ভেনিজুয়েলার বর্তমান রাষ্ট্রপতি ডেলসি রদ্রিগেস।" },
+      { id: "R-041", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "ভেনিজুয়েলার বর্তমান রাষ্ট্রপতি কে?", opts: ["ডেলসি রদ্রিগেস", "সান্তিয়াগো পেনা", "পেদ্রো আলিয়ানা", "লুলা দা সিলভা"], ans: 0, exp: "ভেনিজুয়েলার বর্তমান রাষ্ট্রপতি ডেলসি রদ্রিগেস।" },
       { id: "R-042", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "যুক্তরাষ্ট্রের প্রতিরক্ষা মন্ত্রণালয়ের নতুন নাম কী?", opts: ["Department of Defense", "Department of War", "Department of Defense and War", "Department of Just War"], ans: 1, exp: "যুক্তরাষ্ট্রের প্রতিরক্ষা মন্ত্রণালয়ের নতুন নাম Department of War।" },
       { id: "R-043", cat: "আন্তর্জাতিক", topic: "যুক্তরাষ্ট্র ও লাতিন আমেরিকা", page: 19, q: "যুক্তরাষ্ট্রের ইতিহাসে প্রথম মুসলিম সিনেটর আব্দুল এল সাঈদ কোন অঙ্গরাজ্য থেকে সিনেটর নির্বাচিত হন?", opts: ["মিনিসোটা", "নিউইয়র্ক", "ওহিও", "মিশিগান"], ans: 3, exp: "আব্দুল এল সাঈদ মিশিগান অঙ্গরাজ্য থেকে যুক্তরাষ্ট্রের ইতিহাসে প্রথম মুসলিম সিনেটর নির্বাচিত হন।" },
       { id: "R-044", cat: "আন্তর্জাতিক", topic: "ভূরাজনীতি ও করিডোর", page: 21, q: "বিশ্বের বৃহত্তম গ্যাসক্ষেত্র সাউথ পার্স/নর্থ ডোম-এর অবস্থান কোথায়?", opts: ["ইরান", "কাতার", "ইরান ও কাতার", "ইরাক"], ans: 2, exp: "পারস্য উপসাগরে ইরান ও কাতারের যৌথ জলসীমায় বিশ্বের বৃহত্তম গ্যাসক্ষেত্রটি অবস্থিত।" },
@@ -1068,6 +1119,11 @@
         render();
         return;
       }
+      if (st && st.view === 'site-guide') {
+        state.view = 'site-guide';
+        render();
+        return;
+      }
       const targetSlug = (st && st.section) ? st.section : 'mix';
       const sec = SECTIONS.find(function (s) { return s.slug === targetSlug; }) || SECTIONS[0];
       state.view = 'selection';
@@ -1082,6 +1138,8 @@
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === 'updated-data') {
           state.view = 'updated-data';
+        } else if (params.get('view') === 'site-guide') {
+          state.view = 'site-guide';
         }
         const secParam = params.get('section');
         if (secParam) {
@@ -1102,6 +1160,15 @@
       exitFullscreenSafe();
       state.view = 'changelog';
       pushAppHistory('changelog', state.sectionSlug);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSiteGuideView() {
+      stopTimer();
+      exitFullscreenSafe();
+      state.view = 'site-guide';
+      pushAppHistory('site-guide', state.sectionSlug);
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1653,7 +1720,7 @@
     function updateTopBackButtonUI() {
       const lbl = document.getElementById('top-back-label');
       if (!lbl) return;
-      if (state.view === 'exam' || state.view === 'result' || state.view === 'changelog') {
+      if (state.view === 'exam' || state.view === 'result' || state.view === 'changelog' || state.view === 'site-guide') {
         lbl.textContent = 'মেনুতে ফিরুন';
       } else {
         lbl.textContent = 'হোম';
@@ -1668,6 +1735,7 @@
         if (state.view === 'exam') root.innerHTML = renderExamView();
         else if (state.view === 'result') root.innerHTML = renderResultView();
         else if (state.view === 'changelog') root.innerHTML = renderChangelogView();
+        else if (state.view === 'site-guide') root.innerHTML = renderSiteGuideView();
         else if (state.view === 'updated-data') root.innerHTML = renderUpdatedDataPageView();
         else root.innerHTML = renderSelectionView();
       } catch (err) {
@@ -1680,6 +1748,57 @@
       }
     }
 
+    function renderSiteGuideView() {
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="goHome('mix')" class="px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-indigo-500 transition">
+              ← অনুশীলনে ফিরে যান
+            </button>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-600/15 text-teal-600">সাইট গাইড</span>
+          </div>
+
+          <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-5">
+            <div class="pb-3 border-b border-slate-300/30">
+              <h1 class="font-heading text-lg sm:text-xl font-bold">এই সাইটে কী কী আছে ও কীভাবে কাজ করে?</h1>
+              <p class="text-xs sm:text-sm opacity-80 mt-0.5">বিশ্ববিদ্যালয় ভর্তি ও চাকরির প্রস্তুতির সাধারণ জ্ঞান অনুশীলনের সহজ নির্দেশিকা</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
+                <div class="font-heading font-bold text-sm sm:text-base text-indigo-600">১. অনুশীলনের বিভাগসমূহ</div>
+                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+                  মিক্স সেকশন, বাংলাদেশ, আন্তর্জাতিক ও খেলাধুলা টপিক বেছে নিয়ে পছন্দমতো প্রশ্ন সংখ্যায় পরীক্ষা দেওয়া যায়। এছাড়া পৃষ্ঠা ২–৩৪ অনুযায়ী পেজ ভিত্তিক অনুশীলন ও ১৫টি মডেল টেস্ট রয়েছে।
+                </p>
+              </div>
+
+              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
+                <div class="font-heading font-bold text-sm sm:text-base text-teal-600">২. দুই ধরনের পরীক্ষার মোড</div>
+                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+                  <strong>টাইমড পরীক্ষা:</strong> নির্ধারিত সময়ে ফুলস্ক্রিন ও টাইমারসহ মূল পরীক্ষার অনুশীলন।<br />
+                  <strong>প্র্যাকটিস মোড:</strong> উত্তর দেওয়ার সাথে সাথেই ব্যাখ্যা ও মূল তথ্য দেখে শেখার সুবিধা।
+                </p>
+              </div>
+
+              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
+                <div class="font-heading font-bold text-sm sm:text-base text-rose-600">৩. ভুল প্রশ্ন ব্যাংক ও ইতিহাস</div>
+                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+                  পরীক্ষায় ভুল করা প্রশ্নগুলো স্বয়ংক্রিয়ভাবে জমে থাকে এবং আলাদা রিভিশন সেট তৈরি করে অনুশীলন করা যায়। আগের পরীক্ষার স্কোর ও ইতিহাসও সংরক্ষিত থাকে।
+                </p>
+              </div>
+
+              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
+                <div class="font-heading font-bold text-sm sm:text-base text-amber-600">৪. সাম্প্রতিক আপডেটেড ডাটা ও সহায়তা</div>
+                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+                  সর্বশেষ আপডেটেড তথ্য আলাদা ভিউতে দেখা যায়। ওপরে থিম বদলানো, বাংলা/ইংরেজি ভাষা পরিবর্তন এবং নিচে আপডেট লগ বা ইমেইলে অসঙ্গতি জানানোর সুযোগ রয়েছে।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderChangelogView() {
       return `
         <div class="space-y-4">
@@ -1690,7 +1809,7 @@
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-600/15 text-indigo-600">ভার্সন লগ</span>
           </div>
 
-          <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
             <div class="pb-3 border-b border-slate-300/30">
               <h1 class="font-heading text-lg sm:text-xl font-bold">আপডেট লগ ও ভার্সন হিস্ট্রি</h1>
               <p class="text-xs opacity-80 mt-0.5">সর্বশেষ যেসব তথ্য ও ফিচার আপডেট করা হয়েছে তার বিস্তারিত তালিকা</p>
@@ -1732,26 +1851,26 @@
       return `
         <div class="space-y-4">
           <!-- Dedicated Standalone Updated Data Section Above Everything -->
-          <div class="surface-card rounded-2xl p-3.5 sm:p-4 border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-teal-600/15 text-teal-600 flex items-center justify-center text-lg font-bold shrink-0">
+          <div class="surface-card rounded-3xl p-4 sm:p-5 border-teal-500/40 bg-gradient-to-r from-teal-500/10 via-indigo-500/5 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-indigo-600 text-white shadow-md flex items-center justify-center text-lg font-bold shrink-0">
                 ⚡
               </div>
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h2 class="font-heading font-bold text-sm sm:text-base">সাম্প্রতিক আপডেটেড ডাটা</h2>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-600/15 text-teal-600">
+                  <h2 class="font-heading font-bold text-base sm:text-lg">সাম্প্রতিক আপডেটেড ডাটা</h2>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-600 text-white shadow-xs">
                     ${toBn(totalRecentItems)}টি নতুন তথ্য
                   </span>
                 </div>
-                <p class="text-xs opacity-75 mt-0.5">নিয়মিত হালনাগাদকৃত বাংলাদেশ ও আন্তর্জাতিক তথ্যসমূহ আলাদা উইন্ডোতে দেখুন</p>
+                <p class="text-xs opacity-80 mt-0.5">নিয়মিত হালনাগাদকৃত বাংলাদেশ ও আন্তর্জাতিক তথ্যসমূহ এক নজরে দেখুন</p>
               </div>
             </div>
 
             <button
               type="button"
               onclick="openUpdatedDataWindow()"
-              class="btn-pill-primary px-4 py-2 text-xs sm:text-sm font-bold shrink-0 self-start sm:self-auto"
+              class="btn-pill-primary px-5 py-2.5 text-xs sm:text-sm font-bold shrink-0 self-start sm:self-auto"
             >
               আপডেটেড ডাটা দেখুন ↗
             </button>
@@ -1770,7 +1889,7 @@
             </div>
           ` : ''}
 
-          <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <h1 class="font-heading text-lg sm:text-xl font-bold">সাধারণ জ্ঞান পরীক্ষা ও অনুশীলন</h1>
@@ -1787,7 +1906,7 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 subtle-box p-1.5 rounded-xl">
+            <div class="flex flex-wrap gap-1.5 subtle-box p-2 rounded-2xl border-indigo-500/15">
               ${SECTIONS.map(function (sec) {
                 const active = state.sectionSlug === sec.slug;
                 let lbl = sec.label;
@@ -1854,7 +1973,7 @@
       const effectiveQCount = availableQ > 0 ? Math.min(state.customQCount || availableQ, availableQ) : 0;
 
       return `
-        <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
           <!-- Clean Summary & Start Bar -->
           <div class="subtle-box rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -1938,17 +2057,23 @@
               ` : topics.map(function (t) {
                 const checked = state.selectedTopics.includes(t.topic);
                 const pagesText = Array.from(t.pages).sort(function (a, b) { return a - b; }).map(toBn).join(', ');
+                const stripCls = t.cat === 'বাংলাদেশ'
+                  ? '!border-l-emerald-500'
+                  : (t.cat === 'আন্তর্জাতিক' ? '!border-l-indigo-500' : '!border-l-amber-500');
+                const catPillCls = t.cat === 'বাংলাদেশ'
+                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  : (t.cat === 'আন্তর্জাতিক' ? 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300' : 'bg-amber-500/12 text-amber-700 dark:text-amber-300');
                 return `
-                  <div onclick="toggleTopic('${escapeJsAttr(t.topic)}')" class="cursor-pointer p-3 rounded-xl border transition flex flex-col justify-between gap-2 select-none ${checked ? 'surface-card border-indigo-500 ring-1 ring-indigo-500/40' : 'surface-card hover:border-slate-400/70'}">
+                  <div onclick="toggleTopic('${escapeJsAttr(t.topic)}')" class="topic-card-item ${stripCls} cursor-pointer p-3.5 rounded-2xl flex flex-col justify-between gap-2.5 select-none ${checked ? '!border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-500/5' : ''}">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] font-semibold opacity-75">${escapeHtml(t.cat)}</span>
-                      <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold border ${checked ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-400/60 text-transparent'}">✓</span>
+                      <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${catPillCls}">${escapeHtml(t.cat)}</span>
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold border transition ${checked ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs' : 'border-slate-400/50 text-transparent'}">✓</span>
                     </div>
 
-                    <h3 class="font-heading font-bold text-sm leading-snug">${escapeHtml(t.topic)}</h3>
+                    <h3 class="font-heading font-bold text-sm sm:text-[15px] leading-snug">${escapeHtml(t.topic)}</h3>
 
-                    <div class="flex items-center justify-between text-[11px] opacity-75 pt-1.5 border-t border-slate-300/25">
-                      <span><strong>${toBn(t.count)}টি</strong> প্রশ্ন</span>
+                    <div class="flex items-center justify-between text-[11px] opacity-80 pt-2 border-t border-slate-300/25">
+                      <span class="font-semibold">📝 <strong>${toBn(t.count)}টি</strong> প্রশ্ন</span>
                       <span>পৃষ্ঠা ${pagesText}</span>
                     </div>
                   </div>
@@ -2021,7 +2146,7 @@
 
     function renderModelsSection() {
       return `
-        <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-heading text-base sm:text-lg font-bold">পূর্ণাঙ্গ মডেল টেস্ট (০১ থেকে ১৫)</h2>
@@ -2072,7 +2197,7 @@
 
       return `
         <div class="space-y-4">
-          <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-300/30">
               <div>
                 <h2 class="font-heading text-base sm:text-lg font-bold text-rose-600">সঞ্চিত ভুল প্রশ্নের ব্যাংক (${toBn(allWrong.length)}টি)</h2>
@@ -2166,7 +2291,7 @@
 
       return `
         <div class="pb-20 sm:pb-6 space-y-2.5">
-          <div class="surface-card rounded-2xl px-3.5 py-2.5 sticky top-14 z-30 backdrop-blur-md">
+          <div class="glass-bar border rounded-2xl px-4 py-3 sticky top-15 z-30">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -2268,7 +2393,7 @@
                           onclick="event.stopPropagation(); chooseOption(${qIdx}, ${oIdx});"
                           class="mcq-option w-full text-left flex items-center gap-2.5 ${optStyle}"
                         >
-                          <span class="notranslate w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 border border-slate-300/40 ${badgeStyle}">
+                          <span class="notranslate w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 border border-slate-300/40 shadow-2xs ${badgeStyle}">
                             ${BN_OPTIONS[oIdx]}
                           </span>
                           <span class="opt-text">${escapeHtml(optText)}</span>
@@ -2340,7 +2465,7 @@
             </div>
           ` : ''}
 
-          <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-300/30">
               <div>
                 <span class="text-xs font-bold text-teal-600 uppercase">ফলাফল ও বিশ্লেষণ</span>
@@ -2513,4 +2638,4 @@
     }
   </script>
 </body>
-    </html>
+      </html>
