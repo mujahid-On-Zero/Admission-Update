@@ -601,12 +601,6 @@
     }
 
     function openUpdatedDataWindow() {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('view', 'updated-data');
-        const win = window.open(url.toString(), '_blank', 'noopener,noreferrer');
-        if (win) return;
-      } catch (e) {}
       openUpdatedDataView();
     }
 
@@ -2638,4 +2632,4 @@
     }
   </script>
 </body>
-      </html>
+  </html>
