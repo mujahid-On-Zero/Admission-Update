@@ -233,6 +233,15 @@
       transform: translateX(0);
     }
 
+  
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2152,7 +2161,7 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 subtle-box p-2 rounded-2xl border-indigo-500/15">
+            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar subtle-box p-1.5 rounded-2xl border-indigo-500/15 scroll-smooth" role="tablist" aria-label="সেকশনসমূহ">
               ${SECTIONS.map(function (sec) {
                 const active = state.sectionSlug === sec.slug;
                 let lbl = sec.label;
@@ -2161,7 +2170,7 @@
                 } else if (sec.slug === 'review' && wrongCount > 0) {
                   lbl = 'ভুল ও ইতিহাস (' + toBn(wrongCount) + ')';
                 }
-                return '<button type="button" onclick="switchSection(\'' + sec.slug + '\')" class="py-1.5 px-3 rounded-lg text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'opacity-80 hover:opacity-100') + '">' + lbl + '</button>';
+                return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" onclick="switchSection('' + sec.slug + '')" class="shrink-0 py-1.5 px-3.5 rounded-xl text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'opacity-80 hover:opacity-100 hover:bg-white/40 dark:hover:bg-slate-700/40') + '">' + lbl + '</button>';
               }).join('')}
             </div>
           </div>
@@ -3212,4 +3221,4 @@
     }
   </script>
 </body>
-  </html>
+              </html>
