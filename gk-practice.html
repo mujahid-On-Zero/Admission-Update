@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> Recent GK Practice — Admission Preparation</title>
+  <title>GK Practice — Admission & Job Preparation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -198,6 +198,41 @@
     .btn-pill-primary:active:not(:disabled) {
       transform: scale(0.985);
     }
+  
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(2, 6, 23, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 61;
+      width: min(82vw, 320px);
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -12px 0 32px -8px rgba(15, 23, 42, 0.28);
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -220,28 +255,87 @@
       <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
-          id="lang-toggle-btn"
-          onclick="toggleSiteLanguage()"
+          id="open-drawer-btn"
+          onclick="openUtilityDrawer()"
           class="notranslate inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full subtle-box text-xs font-bold hover:border-indigo-500 transition"
-          title="এক ক্লিকে ইংরেজি / বাংলা পরিবর্তন করুন"
+          title="সাইডবার ড্রয়ার খুলুন (থিম ও ভাষা)"
+          aria-label="সাইডবার ড্রয়ার খুলুন"
         >
-          <span>🌐</span>
-          <span id="lang-toggle-label">EN</span>
-        </button>
-
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          onclick="cycleTheme()"
-          class="notranslate w-9 h-9 rounded-full subtle-box inline-flex items-center justify-center text-base leading-none hover:border-indigo-500 transition"
-          title="আলো থিম"
-          aria-label="থিম পরিবর্তন করুন"
-        >
-          ☀️
+          <span>☰</span>
+          <span>মেনু ও থিম</span>
         </button>
       </div>
     </div>
   </header>
+
+  
+  <!-- Slide-over Utility Drawer (থিম ও ভাষা) -->
+  <div id="utility-drawer-backdrop" class="drawer-backdrop" onclick="closeUtilityDrawer()"></div>
+  <aside id="utility-drawer-panel" class="drawer-panel p-4 sm:p-5 justify-between" aria-label="সাইডবার সেটিংস">
+    <div class="space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-300/30">
+        <div>
+          <span class="notranslate text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">SIDEBAR DRAWER</span>
+          <h2 class="font-heading text-base font-bold">থিম ও ভাষা সেটিংস</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeUtilityDrawer()"
+          class="w-8 h-8 rounded-full subtle-box inline-flex items-center justify-center text-xs font-bold hover:border-rose-500 transition"
+          aria-label="বন্ধ করুন"
+        >✕</button>
+      </div>
+
+      <!-- Language Switcher inside Drawer -->
+      <div class="subtle-box rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold opacity-80">ভাষা (Language)</span>
+          <span class="notranslate text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600/15 text-indigo-600" id="drawer-lang-badge">বাংলা</span>
+        </div>
+        <button
+          type="button"
+          id="lang-toggle-btn"
+          onclick="toggleSiteLanguage()"
+          class="notranslate w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold hover:border-indigo-500 transition"
+          title="এক ক্লিকে ইংরেজি / বাংলা পরিবর্তন করুন"
+        >
+          <span class="inline-flex items-center gap-2">
+            <span>🌐</span>
+            <span>ভাষা পরিবর্তন করুন</span>
+          </span>
+          <span id="lang-toggle-label" class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[11px]">EN</span>
+        </button>
+      </div>
+
+      <!-- Theme Switcher inside Drawer -->
+      <div class="subtle-box rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold opacity-80">ডিসপ্লে থিম</span>
+          <span id="drawer-theme-name" class="text-[11px] font-bold text-teal-600">আলো থিম</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            onclick="cycleTheme()"
+            class="notranslate flex-1 py-2.5 px-3.5 rounded-xl surface-card inline-flex items-center justify-between text-xs font-bold hover:border-indigo-500 transition"
+            title="আলো থিম"
+            aria-label="থিম পরিবর্তন করুন"
+          >
+            <span class="inline-flex items-center gap-2">
+              <span id="theme-toggle-icon" class="text-base leading-none">☀️</span>
+              <span>পরবর্তী থিম</span>
+            </span>
+            <span class="text-[11px] opacity-75">↻</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-3 border-t border-slate-300/25 text-[11px] opacity-70 text-center">
+      পাশে সোয়াইপ করে বা বাইরে ট্যাপ করে বন্ধ করুন
+    </div>
+  </aside>
 
   <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
     <div class="surface-card rounded-2xl p-8 text-center">
@@ -1139,8 +1233,11 @@
       }
       const current = THEMES.find(function (t) { return t.id === state.themeId; }) || THEMES[0];
       const btn = document.getElementById('theme-toggle-btn');
+      const iconEl = document.getElementById('theme-toggle-icon');
+      const nameEl = document.getElementById('drawer-theme-name');
+      if (iconEl) iconEl.textContent = current.icon;
+      if (nameEl) nameEl.textContent = current.title;
       if (btn) {
-        btn.textContent = current.icon;
         btn.title = current.title;
         btn.setAttribute('aria-label', current.title);
       }
@@ -1174,13 +1271,54 @@
 
     function updateLangToggleUI() {
       const lbl = document.getElementById('lang-toggle-label');
+      const badge = document.getElementById('drawer-lang-badge');
       const btn = document.getElementById('lang-toggle-btn');
       if (lbl) lbl.textContent = state.siteLang === 'en' ? 'বাংলা' : 'EN';
+      if (badge) badge.textContent = state.siteLang === 'en' ? 'English' : 'বাংলা';
       if (btn) {
         btn.classList.toggle('!border-indigo-500', state.siteLang === 'en');
         btn.classList.toggle('!bg-indigo-600/15', state.siteLang === 'en');
       }
     }
+
+    function openUtilityDrawer() {
+      const panel = document.getElementById('utility-drawer-panel');
+      const backdrop = document.getElementById('utility-drawer-backdrop');
+      if (panel) panel.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
+    }
+
+    function closeUtilityDrawer() {
+      const panel = document.getElementById('utility-drawer-panel');
+      const backdrop = document.getElementById('utility-drawer-backdrop');
+      if (panel) panel.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    (function initDrawerSwipe() {
+      let startX = 0;
+      let startY = 0;
+      document.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+        const panel = document.getElementById('utility-drawer-panel');
+        const isOpen = panel && panel.classList.contains('open');
+        // Swipe left from right edge to open drawer, or swipe right to close
+        if (!isOpen && dx < -60 && startX > window.innerWidth - 56) {
+          openUtilityDrawer();
+        } else if (isOpen && dx > 60) {
+          closeUtilityDrawer();
+        }
+      }, { passive: true });
+    })();
 
     function toggleSiteLanguage() {
       const next = state.siteLang === 'bn' ? 'en' : 'bn';
@@ -3002,14 +3140,19 @@
             }).join('')}
           </div>
 
-          <div class="surface-card rounded-2xl p-4 text-center">
-            <a
-              href="mailto:Knock.Mujahid@gmail.com?subject=${encodeURIComponent('GK Practice Result Issue: ' + state.examTitle)}"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold underline decoration-indigo-500/60 hover:text-indigo-500 transition"
-            >
-              <span>✉️</span>
-              <span>কোনো অসঙ্গতি থাকলে আমাদের জানাও</span>
-            </a>
+          <div class="surface-card rounded-2xl p-4 sm:p-5 text-center space-y-1.5">
+            <p class="text-xs sm:text-sm font-semibold opacity-85">
+              আমাদের দেওয়া কোনো উত্তর বা তথ্য যদি তোমার কাছে ভুল বা অসঙ্গতিপূর্ণ মনে হয়,
+            </p>
+            <div>
+              <a
+                href="mailto:Knock.Mujahid@gmail.com?subject=${encodeURIComponent('GK Practice Answer Dispute: ' + state.examTitle)}"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-indigo-600 underline decoration-indigo-500/60 hover:opacity-85 transition"
+              >
+                <span>✉️</span>
+                <span>তাহলে নির্দ্বিধায় আমাদের জানাও</span>
+              </a>
+            </div>
           </div>
         </div>
       `;
@@ -3069,4 +3212,4 @@
     }
   </script>
 </body>
-      </html>
+  </html>
