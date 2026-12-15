@@ -261,6 +261,18 @@
     </button>
   </div>
 
+  <!-- Floating Back-to-Top Button -->
+  <button
+    type="button"
+    id="back-to-top-btn"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-40 hidden w-11 h-11 rounded-full btn-pill-primary items-center justify-center text-lg font-bold shadow-lg transition-transform hover:scale-105"
+    title="উপরে যান"
+    aria-label="উপরে যান"
+  >
+    ↑
+  </button>
+
   <footer class="surface-card border-x-0 border-b-0 mt-auto">
     <div class="max-w-5xl mx-auto px-4 py-4 text-center space-y-1">
       <p class="notranslate text-xs sm:text-sm font-semibold opacity-85">
@@ -777,36 +789,39 @@
 
       const uniqueMaster = deduplicateQuestions(merged);
 
-      for (let m = 1; m <= 15; m++) {
-        const usedTexts = new Set();
-        const selected = [];
-        const pool = m <= 10 ? uniqueMaster : deduplicateQuestions(RECENT_200_MCQ);
-        const startIdx = ((m - 1) * 7) % pool.length;
+      // Interleave BASE and RECENT questions evenly and partition all 129 unique questions across 6 model tests with zero overlap
+      const basePool = uniqueMaster.filter(function (q) { return String(q.id).startsWith('Q-'); });
+      const recentPool = uniqueMaster.filter(function (q) { return String(q.id).startsWith('R-'); });
+      const mixedPool = [];
+      const maxLen = Math.max(basePool.length, recentPool.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (i < basePool.length) mixedPool.push(basePool[i]);
+        if (i < recentPool.length) mixedPool.push(recentPool[i]);
+      }
 
-        for (let step = 0; step < pool.length && selected.length < 30; step++) {
-          const tpl = pool[(startIdx + step) % pool.length];
-          const norm = normalizeQuestionKey(tpl.q);
-          if (!usedTexts.has(norm)) {
-            usedTexts.add(norm);
-            selected.push({
-              id: "MT" + String(m).padStart(2, "0") + "-" + (selected.length + 1),
-              cat: tpl.cat,
-              topic: tpl.topic,
-              page: tpl.page,
-              mt: m,
-              q: tpl.q,
-              opts: tpl.opts.slice(),
-              ans: tpl.ans,
-              exp: tpl.exp,
-              qf: PAGE_HIGHLIGHTS[tpl.page] || tpl.exp
-            });
-          }
-        }
+      const TOTAL_MT = 6;
+      const buckets = Array.from({ length: TOTAL_MT }, function () { return []; });
+      mixedPool.forEach(function (tpl, idx) {
+        const m = (idx % TOTAL_MT) + 1;
+        buckets[m - 1].push({
+          id: "MT" + String(m).padStart(2, "0") + "-" + (buckets[m - 1].length + 1),
+          cat: tpl.cat,
+          topic: tpl.topic,
+          page: tpl.page,
+          mt: m,
+          q: tpl.q,
+          opts: tpl.opts.slice(),
+          ans: tpl.ans,
+          exp: tpl.exp,
+          qf: PAGE_HIGHLIGHTS[tpl.page] || tpl.exp
+        });
+      });
 
-        selected.forEach(function (item) {
+      buckets.forEach(function (items) {
+        items.forEach(function (item) {
           uniqueMaster.push(item);
         });
-      }
+      });
 
       return uniqueMaster;
     })();
@@ -837,7 +852,8 @@
       { slug: 'international', label: 'আন্তর্জাতিক', tab: 'topics', cat: 'আন্তর্জাতিক' },
       { slug: 'sports', label: 'খেলাধুলা', tab: 'topics', cat: 'খেলাধুলা' },
       { slug: 'page-range', label: 'পেজ ভিত্তিক', tab: 'pages', cat: 'ALL' },
-      { slug: 'model-tests', label: 'মডেল টেস্ট (০১–১৫)', tab: 'models', cat: 'ALL' },
+      { slug: 'model-tests', label: 'মডেল টেস্ট (০১–০৬)', tab: 'models', cat: 'ALL' },
+      { slug: 'flashcards', label: 'ফ্লাশকার্ড', tab: 'flashcards', cat: 'ALL' },
       { slug: 'review', label: 'ভুল ও ইতিহাস', tab: 'review', cat: 'ALL' }
     ];
 
@@ -870,6 +886,13 @@
       lastViolationTs: 0,
       autoSubmitReason: '',
       resultFilter: 'all',
+      fcCat: 'ALL',
+      fcQuery: '',
+      fcIdx: 0,
+      fcFlipped: false,
+      fcViewMode: 'single',
+      fcReviewOnly: false,
+      fcReviewIds: [],
       themeId: 'light',
       siteLang: 'bn',
       wrongIds: [],
@@ -1837,6 +1860,7 @@
           ${state.activeTab === 'topics' ? renderTopicsSection() : ''}
           ${state.activeTab === 'pages' ? renderPagesSection() : ''}
           ${state.activeTab === 'models' ? renderModelsSection() : ''}
+          ${state.activeTab === 'flashcards' ? renderFlashcardsSection() : ''}
           ${state.activeTab === 'review' ? renderReviewSection() : ''}
 
           <!-- Home Screen Bottom Overview: সাইটে কী কী আছে ও কীভাবে কাজ করে? -->
@@ -1863,7 +1887,7 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-card">টপিক • পেজ • মডেল</span>
                 </div>
                 <p class="text-xs opacity-85 leading-relaxed">
-                  ফোকাসের <strong>GK Recent Highlights</strong> বইকে ভিত্তি করে পৃষ্ঠা ২–৩৪-এর পেজ ভিত্তিক সেট, বাংলাদেশ, আন্তর্জাতিক ও খেলাধুলার টপিকভিত্তিক প্রশ্ন, ১৫টি মডেল টেস্ট এবং সাম্প্রতিক আপডেটেড ডাটা রয়েছে।
+                  ফোকাসের <strong>GK Recent Highlights</strong> বইকে ভিত্তি করে পৃষ্ঠা ২–৩৪-এর পেজ ভিত্তিক সেট, বাংলাদেশ, আন্তর্জাতিক ও খেলাধুলার টপিকভিত্তিক প্রশ্ন, ৬টি মডেল টেস্ট এবং সাম্প্রতিক আপডেটেড ডাটা রয়েছে।
                 </p>
               </div>
 
@@ -2123,25 +2147,24 @@
         <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="font-heading text-base sm:text-lg font-bold">পূর্ণাঙ্গ মডেল টেস্ট (০১ থেকে ১৫)</h2>
-              <p class="text-xs opacity-80 mt-0.5">মডেল টেস্ট ০১–১০ এবং ১১–১৫ (সাম্প্রতিক MCQ মিক্স) • রিপিট-মুক্ত প্রশ্ন সেট</p>
+              <h2 class="font-heading text-base sm:text-lg font-bold">পূর্ণাঙ্গ মডেল টেস্ট (০১ থেকে ০৬)</h2>
+              <p class="text-xs opacity-80 mt-0.5">সকল ১২৯টি প্রশ্ন ৬টি আলাদা সেটে মিক্স করা • এক সেটের সাথে অন্য সেটের কোনো প্রশ্ন রিপিট নেই</p>
             </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-teal-600/15 text-teal-600 self-start">মোট ১৫টি সেট</span>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-teal-600/15 text-teal-600 self-start">মোট ৬টি সেট</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            ${Array.from({ length: 15 }, function (_, i) { return i + 1; }).map(function (mt) {
+            ${Array.from({ length: 6 }, function (_, i) { return i + 1; }).map(function (mt) {
               const mtCount = deduplicateQuestions(QUESTION_BANK.filter(function (q) { return q.mt === mt; })).length;
               const saved = state.mtScores['MT_' + mt];
               const label = 'মডেল টেস্ট ' + toBn(String(mt).padStart(2, '0'));
-              const isNew = mt >= 11;
               return `
                 <div class="subtle-box rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
                   <div>
                     <div class="flex items-center justify-between text-[11px] mb-0.5 gap-1">
                       <span class="font-bold text-indigo-600">MODEL TEST ${toBn(String(mt).padStart(2, '0'))}</span>
                       <div class="flex items-center gap-1">
-                        ${isNew ? '<span class="bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">নতুন MCQ</span>' : ''}
+                        <span class="bg-teal-500/15 text-teal-700 dark:text-teal-300 text-[10px] font-bold px-2 py-0.5 rounded-full">১০০% ইউনিক</span>
                         ${saved ? '<span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">✓ ' + saved.score + '/' + toBn(saved.total) + '</span>' : ''}
                       </div>
                     </div>
@@ -2155,6 +2178,245 @@
               `;
             }).join('')}
           </div>
+        </div>
+      `;
+    }
+
+    function getFlashcardPool() {
+      const uniqueAll = deduplicateQuestions(QUESTION_BANK);
+      const qLower = (state.fcQuery || '').trim().toLowerCase();
+      return uniqueAll.filter(function (q) {
+        if (state.fcCat && state.fcCat !== 'ALL' && q.cat !== state.fcCat) return false;
+        if (state.fcReviewOnly && !state.fcReviewIds.includes(q.id)) return false;
+        if (qLower) {
+          const hay = [q.q, q.exp, q.topic, q.cat, 'পৃষ্ঠা ' + q.page, toBn(q.page)].join(' ').toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      });
+    }
+
+    function setFcCategory(cat) {
+      state.fcCat = cat;
+      state.fcIdx = 0;
+      state.fcFlipped = false;
+      render();
+    }
+
+    function toggleFcFlip() {
+      state.fcFlipped = !state.fcFlipped;
+      render();
+    }
+
+    function moveFlashcard(delta) {
+      const list = getFlashcardPool();
+      if (!list.length) return;
+      state.fcIdx = (state.fcIdx + delta + list.length) % list.length;
+      state.fcFlipped = false;
+      render();
+    }
+
+    function selectFlashcardAt(idx) {
+      const list = getFlashcardPool();
+      if (!list.length) return;
+      state.fcIdx = Math.max(0, Math.min(idx, list.length - 1));
+      state.fcFlipped = false;
+      state.fcViewMode = 'single';
+      render();
+    }
+
+    function toggleFcNeedsRevision(qid) {
+      const pos = state.fcReviewIds.indexOf(qid);
+      if (pos === -1) {
+        state.fcReviewIds.push(qid);
+        showToast('কার্ডটি আবার রিভিশনের তালিকায় যুক্ত হয়েছে');
+      } else {
+        state.fcReviewIds.splice(pos, 1);
+        showToast('কার্ডটি রিভিশন তালিকা থেকে সরানো হয়েছে');
+      }
+      render();
+    }
+
+    function shuffleFlashcardsNow() {
+      const list = getFlashcardPool();
+      if (list.length <= 1) return;
+      state.fcIdx = Math.floor(Math.random() * list.length);
+      state.fcFlipped = false;
+      render();
+      showToast('র‍্যান্ডম কার্ডে যাওয়া হয়েছে');
+    }
+
+    function renderFlashcardsSection() {
+      const allUniqueCount = deduplicateQuestions(QUESTION_BANK).length;
+      const cards = getFlashcardPool();
+      const safeIdx = cards.length > 0 ? Math.min(state.fcIdx, cards.length - 1) : 0;
+      state.fcIdx = safeIdx;
+      const current = cards[safeIdx] || null;
+      const isMarkedRev = current ? state.fcReviewIds.includes(current.id) : false;
+
+      return `
+        <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-300/30">
+            <div>
+              <h2 class="font-heading text-base sm:text-lg font-bold">ফ্লাশকার্ড অনুশীলন (প্রতি কার্ডে ১টি প্রশ্ন)</h2>
+              <p class="text-xs opacity-80 mt-0.5">ওয়েবসাইটের সব ${toBn(allUniqueCount)}টি ইউনিক প্রশ্ন • কার্ডে ট্যাপ করে উত্তর ও ব্যাখ্যা দেখুন</p>
+            </div>
+            <div class="inline-flex subtle-box p-1 rounded-full self-start">
+              <button type="button" onclick="state.fcViewMode='single'; state.fcFlipped=false; render();" class="px-3 py-1 rounded-full text-xs font-bold transition ${state.fcViewMode === 'single' ? 'bg-indigo-600 text-white shadow-xs' : 'opacity-75 hover:opacity-100'}">
+                🃏 একক কার্ড
+              </button>
+              <button type="button" onclick="state.fcViewMode='grid'; render();" class="px-3 py-1 rounded-full text-xs font-bold transition ${state.fcViewMode === 'grid' ? 'bg-teal-600 text-white shadow-xs' : 'opacity-75 hover:opacity-100'}">
+                ▦ সব কার্ড (${toBn(cards.length)})
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { id: 'ALL', label: 'সব (' + toBn(allUniqueCount) + ')' },
+                { id: 'বাংলাদেশ', label: 'বাংলাদেশ' },
+                { id: 'আন্তর্জাতিক', label: 'আন্তর্জাতিক' },
+                { id: 'খেলাধুলা', label: 'খেলাধুলা' }
+              ].map(function (c) {
+                const active = state.fcCat === c.id && !state.fcReviewOnly;
+                return '<button type="button" onclick="state.fcReviewOnly=false; setFcCategory(\'\'' + c.id + \'\');" class="px-3 py-1 rounded-lg text-xs font-bold border transition ' + (active ? 'bg-indigo-600 text-white border-indigo-600' : 'subtle-box opacity-85 hover:opacity-100') + '">' + c.label + '</button>';
+              }).join('')}
+
+              <button type="button" onclick="state.fcReviewOnly=!state.fcReviewOnly; state.fcIdx=0; state.fcFlipped=false; render();" class="px-3 py-1 rounded-lg text-xs font-bold border transition ${state.fcReviewOnly ? 'bg-rose-600 text-white border-rose-600' : 'subtle-box opacity-85 hover:opacity-100'}">
+                রিভিশন মার্ক (${toBn(state.fcReviewIds.length)})
+              </button>
+            </div>
+
+            <div class="relative md:w-64">
+              <input
+                type="text"
+                value="${escapeHtml(state.fcQuery)}"
+                oninput="state.fcQuery=this.value; state.fcIdx=0; state.fcFlipped=false; render();"
+                placeholder="প্রশ্ন বা পৃষ্ঠা খুঁজুন..."
+                class="w-full px-3.5 py-1.5 pr-7 rounded-lg subtle-box text-xs sm:text-sm focus:outline-none focus:border-indigo-500"
+              />
+              ${state.fcQuery ? `
+                <button type="button" onclick="state.fcQuery=''; state.fcIdx=0; state.fcFlipped=false; render();" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold opacity-70 hover:opacity-100" aria-label="মুছুন">
+                  ×
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${cards.length === 0 ? `
+            <div class="subtle-box rounded-2xl p-8 text-center space-y-2">
+              <p class="font-heading font-bold text-sm">এই ফিল্টারে কোনো ফ্লাশকার্ড পাওয়া যায়নি</p>
+              <button type="button" onclick="state.fcCat='ALL'; state.fcQuery=''; state.fcReviewOnly=false; state.fcIdx=0; state.fcFlipped=false; render();" class="btn-pill-primary px-4 py-1.5 text-xs font-bold">
+                সব কার্ড দেখুন
+              </button>
+            </div>
+          ` : state.fcViewMode === 'grid' ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto pr-1">
+              ${cards.map(function (c, idx) {
+                const marked = state.fcReviewIds.includes(c.id);
+                return `
+                  <div onclick="selectFlashcardAt(${idx})" class="topic-card-item ${c.cat === 'বাংলাদেশ' ? '!border-l-emerald-500' : (c.cat === 'আন্তর্জাতিক' ? '!border-l-indigo-500' : '!border-l-amber-500')} cursor-pointer p-3.5 rounded-2xl flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center justify-between gap-1.5 text-[10px] font-bold">
+                      <span class="px-2 py-0.5 rounded-full subtle-box">#${toBn(idx + 1)} • ${escapeHtml(c.cat)}</span>
+                      <span class="opacity-75">পৃষ্ঠা ${toBn(c.page)}</span>
+                    </div>
+                    <p class="font-heading font-bold text-xs sm:text-sm leading-snug">${escapeHtml(c.q)}</p>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-300/25 text-[11px] font-bold text-indigo-600">
+                      <span>কার্ড উল্টে দেখুন →</span>
+                      ${marked ? '<span class="text-rose-600">★ রিভিশন</span>' : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold px-1">
+                <span>কার্ড ${toBn(safeIdx + 1)} / ${toBn(cards.length)}</span>
+                <span class="opacity-75">${escapeHtml(current.topic)} • পৃষ্ঠা ${toBn(current.page)}</span>
+              </div>
+
+              <!-- Interactive Flip Card (1 Question per Card) -->
+              <div
+                onclick="toggleFcFlip()"
+                class="subtle-box cursor-pointer rounded-3xl p-5 sm:p-8 min-h-[230px] flex flex-col justify-between gap-4 border-2 ${state.fcFlipped ? 'border-teal-500/60' : 'border-indigo-500/35'} hover:border-indigo-500 transition select-none"
+              >
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-[11px] font-bold px-3 py-0.5 rounded-full ${state.fcFlipped ? 'bg-teal-600 text-white' : 'bg-indigo-600/15 text-indigo-600'}">
+                    ${state.fcFlipped ? 'উত্তর ও ব্যাখ্যা (পেছনের পিঠ)' : 'প্রশ্ন (সামনের পিঠ)'}
+                  </span>
+                  <span class="text-[11px] font-semibold opacity-75">
+                    ${escapeHtml(current.cat)} • পৃষ্ঠা ${toBn(current.page)}
+                  </span>
+                </div>
+
+                ${!state.fcFlipped ? `
+                  <div class="my-auto py-2 text-center space-y-3">
+                    <h3 class="font-heading text-lg sm:text-xl font-bold leading-relaxed">${escapeHtml(current.q)}</h3>
+                    <p class="text-xs opacity-65">উত্তর দেখতে কার্ডে ট্যাপ করো</p>
+                  </div>
+                ` : `
+                  <div class="my-auto py-1 space-y-3 animate-reveal">
+                    <div class="text-xs font-bold opacity-75">${escapeHtml(current.q)}</div>
+                    <div class="surface-card rounded-2xl p-3.5 border-emerald-600/50">
+                      <div class="text-[11px] font-bold text-emerald-600 mb-0.5">✓ সঠিক উত্তর</div>
+                      <div class="font-heading text-base sm:text-lg font-bold">${escapeHtml(current.opts[current.ans])}</div>
+                    </div>
+                    <div class="surface-card rounded-xl p-3 text-xs sm:text-sm leading-relaxed opacity-90">
+                      <strong class="text-indigo-600">ব্যাখ্যা:</strong> ${escapeHtml(current.exp)}
+                    </div>
+                  </div>
+                `}
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-300/25">
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); toggleFcNeedsRevision('${escapeJsAttr(current.id)}');"
+                    class="px-3 py-1 rounded-full text-xs font-bold border transition ${isMarkedRev ? 'bg-rose-600 text-white border-rose-600' : 'surface-card opacity-85 hover:opacity-100'}"
+                  >
+                    ${isMarkedRev ? '★ আবার রিভিশন দেবো' : '☆ রিভিশনে রাখুন'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); toggleFcFlip();"
+                    class="px-3.5 py-1 rounded-full surface-card text-xs font-bold text-indigo-600 hover:border-indigo-500 transition"
+                  >
+                    ${state.fcFlipped ? '↺ প্রশ্ন দেখুন' : '👁 উত্তর দেখুন'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card Navigation Controls -->
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onclick="moveFlashcard(-1)"
+                  class="px-4 py-2 rounded-full subtle-box font-bold text-xs sm:text-sm hover:border-indigo-500 transition"
+                >
+                  ← আগের কার্ড
+                </button>
+
+                <button
+                  type="button"
+                  onclick="shuffleFlashcardsNow()"
+                  class="px-3.5 py-2 rounded-full subtle-box font-bold text-xs hover:border-teal-600 transition"
+                >
+                  🔀 র‍্যান্ডম কার্ড
+                </button>
+
+                <button
+                  type="button"
+                  onclick="moveFlashcard(1)"
+                  class="btn-pill-primary px-5 py-2 font-bold text-xs sm:text-sm"
+                >
+                  পরের কার্ড →
+                </button>
+              </div>
+            </div>
+          `}
         </div>
       `;
     }
@@ -2585,8 +2847,19 @@
        12. BENGALI KEYBOARD SHORTCUTS (ক, খ, গ, ঘ) & BOOTSTRAP
        ========================================================================== */
     document.addEventListener('keydown', function (e) {
-      if (state.view !== 'exam' || state.isPaused) return;
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+      if (state.view === 'selection' && state.activeTab === 'flashcards' && state.fcViewMode === 'single') {
+        if (e.key === 'ArrowRight') moveFlashcard(1);
+        else if (e.key === 'ArrowLeft') moveFlashcard(-1);
+        else if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          toggleFcFlip();
+        }
+        return;
+      }
+
+      if (state.view !== 'exam' || state.isPaused) return;
 
       const idx = BN_OPTIONS.indexOf(e.key);
       if (idx !== -1) {
@@ -2595,6 +2868,18 @@
         changeExamPage(state.currentPageIdx + 1);
       } else if (e.key === 'ArrowLeft') {
         changeExamPage(state.currentPageIdx - 1);
+      }
+    });
+
+    window.addEventListener('scroll', function () {
+      const btn = document.getElementById('back-to-top-btn');
+      if (!btn) return;
+      if (window.scrollY > 280) {
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
       }
     });
 
@@ -2612,4 +2897,4 @@
     }
   </script>
 </body>
-  </html>
+    </html>
