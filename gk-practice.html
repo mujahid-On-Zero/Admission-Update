@@ -213,7 +213,7 @@
         </button>
         <span class="notranslate hidden sm:inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide px-3 py-1 rounded-full bg-indigo-600/10 text-indigo-600">
           <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-          GK PRACTICE
+          GK PRACTICE • Recent
         </span>
       </div>
 
@@ -250,27 +250,15 @@
   </main>
 
   <div class="max-w-5xl w-full mx-auto px-3 sm:px-6 pb-3 text-center">
-    <div class="inline-flex flex-wrap items-center justify-center gap-2.5">
-      <button
-        type="button"
-        id="bottom-site-guide-btn"
-        onclick="openSiteGuideView()"
-        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-teal-500 transition"
-      >
-        <span>📖</span>
-        <span>সাইটে কী কী আছে ও কীভাবে কাজ করে? →</span>
-      </button>
-
-      <button
-        type="button"
-        id="bottom-update-log-btn"
-        onclick="openChangelogView()"
-        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-indigo-500 transition"
-      >
-        <span>🔄</span>
-        <span id="bottom-update-log-text">আপডেট লগ ও ভার্সন হিস্ট্রি (v2.8) দেখুন →</span>
-      </button>
-    </div>
+    <button
+      type="button"
+      id="bottom-update-log-btn"
+      onclick="openChangelogView()"
+      class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-indigo-500 transition"
+    >
+      <span>🔄</span>
+      <span id="bottom-update-log-text">আপডেট লগ ও ভার্সন হিস্ট্রি (v2.8) দেখুন →</span>
+    </button>
   </div>
 
   <footer class="surface-card border-x-0 border-b-0 mt-auto">
@@ -1113,11 +1101,6 @@
         render();
         return;
       }
-      if (st && st.view === 'site-guide') {
-        state.view = 'site-guide';
-        render();
-        return;
-      }
       const targetSlug = (st && st.section) ? st.section : 'mix';
       const sec = SECTIONS.find(function (s) { return s.slug === targetSlug; }) || SECTIONS[0];
       state.view = 'selection';
@@ -1132,8 +1115,6 @@
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === 'updated-data') {
           state.view = 'updated-data';
-        } else if (params.get('view') === 'site-guide') {
-          state.view = 'site-guide';
         }
         const secParam = params.get('section');
         if (secParam) {
@@ -1158,16 +1139,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openSiteGuideView() {
-      stopTimer();
-      exitFullscreenSafe();
-      state.view = 'site-guide';
-      pushAppHistory('site-guide', state.sectionSlug);
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* ==========================================================================
+        /* ==========================================================================
        7. SHUFFLING, EXAM LAUNCHER, FULLSCREEN & 3-STRIKE TAB PROTECTION
        ========================================================================== */
     function shuffleArray(arr) {
@@ -1714,7 +1686,7 @@
     function updateTopBackButtonUI() {
       const lbl = document.getElementById('top-back-label');
       if (!lbl) return;
-      if (state.view === 'exam' || state.view === 'result' || state.view === 'changelog' || state.view === 'site-guide') {
+      if (state.view === 'exam' || state.view === 'result' || state.view === 'changelog') {
         lbl.textContent = 'মেনুতে ফিরুন';
       } else {
         lbl.textContent = 'হোম';
@@ -1729,7 +1701,6 @@
         if (state.view === 'exam') root.innerHTML = renderExamView();
         else if (state.view === 'result') root.innerHTML = renderResultView();
         else if (state.view === 'changelog') root.innerHTML = renderChangelogView();
-        else if (state.view === 'site-guide') root.innerHTML = renderSiteGuideView();
         else if (state.view === 'updated-data') root.innerHTML = renderUpdatedDataPageView();
         else root.innerHTML = renderSelectionView();
       } catch (err) {
@@ -1740,57 +1711,6 @@
             '<button type="button" onclick="location.reload()" class="btn-pill-primary px-5 py-2 text-xs font-bold">রিলোড করুন</button>' +
           '</div>';
       }
-    }
-
-    function renderSiteGuideView() {
-      return `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onclick="goHome('mix')" class="px-4 py-2 rounded-full surface-card text-xs sm:text-sm font-bold hover:border-indigo-500 transition">
-              ← অনুশীলনে ফিরে যান
-            </button>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-600/15 text-teal-600">সাইট গাইড</span>
-          </div>
-
-          <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-5">
-            <div class="pb-3 border-b border-slate-300/30">
-              <h1 class="font-heading text-lg sm:text-xl font-bold">এই সাইটে কী কী আছে ও কীভাবে কাজ করে?</h1>
-              <p class="text-xs sm:text-sm opacity-80 mt-0.5">বিশ্ববিদ্যালয় ভর্তি ও চাকরির প্রস্তুতির সাধারণ জ্ঞান অনুশীলনের সহজ নির্দেশিকা</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
-                <div class="font-heading font-bold text-sm sm:text-base text-indigo-600">১. অনুশীলনের বিভাগসমূহ</div>
-                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
-                  মিক্স সেকশন, বাংলাদেশ, আন্তর্জাতিক ও খেলাধুলা টপিক বেছে নিয়ে পছন্দমতো প্রশ্ন সংখ্যায় পরীক্ষা দেওয়া যায়। এছাড়া পৃষ্ঠা ২–৩৪ অনুযায়ী পেজ ভিত্তিক অনুশীলন ও ১৫টি মডেল টেস্ট রয়েছে।
-                </p>
-              </div>
-
-              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
-                <div class="font-heading font-bold text-sm sm:text-base text-teal-600">২. দুই ধরনের পরীক্ষার মোড</div>
-                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
-                  <strong>টাইমড পরীক্ষা:</strong> নির্ধারিত সময়ে ফুলস্ক্রিন ও টাইমারসহ মূল পরীক্ষার অনুশীলন।<br />
-                  <strong>প্র্যাকটিস মোড:</strong> উত্তর দেওয়ার সাথে সাথেই ব্যাখ্যা ও মূল তথ্য দেখে শেখার সুবিধা।
-                </p>
-              </div>
-
-              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
-                <div class="font-heading font-bold text-sm sm:text-base text-rose-600">৩. ভুল প্রশ্ন ব্যাংক ও ইতিহাস</div>
-                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
-                  পরীক্ষায় ভুল করা প্রশ্নগুলো স্বয়ংক্রিয়ভাবে জমে থাকে এবং আলাদা রিভিশন সেট তৈরি করে অনুশীলন করা যায়। আগের পরীক্ষার স্কোর ও ইতিহাসও সংরক্ষিত থাকে।
-                </p>
-              </div>
-
-              <div class="subtle-box rounded-2xl p-4 space-y-1.5">
-                <div class="font-heading font-bold text-sm sm:text-base text-amber-600">৪. সাম্প্রতিক আপডেটেড ডাটা ও সহায়তা</div>
-                <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
-                  সর্বশেষ আপডেটেড তথ্য আলাদা ভিউতে দেখা যায়। ওপরে থিম বদলানো, বাংলা/ইংরেজি ভাষা পরিবর্তন এবং নিচে আপডেট লগ বা ইমেইলে অসঙ্গতি জানানোর সুযোগ রয়েছে।
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
     }
 
     function renderChangelogView() {
@@ -1886,7 +1806,7 @@
           <div class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
-                <h1 class="font-heading text-lg sm:text-xl font-bold">সাধারণ জ্ঞান পরীক্ষা ও অনুশীলন</h1>
+                <h1 class="font-heading text-lg sm:text-xl font-bold">সাম্প্রতিক সাধারণ জ্ঞান অনুশীলন</h1>
                 <p class="text-xs opacity-80">প্রতি পেজে ডিফল্ট ১০টি প্রশ্ন • প্রশ্ন ও অপশন (ক, খ, গ, ঘ) অটো-শাফল</p>
               </div>
 
@@ -1918,6 +1838,66 @@
           ${state.activeTab === 'pages' ? renderPagesSection() : ''}
           ${state.activeTab === 'models' ? renderModelsSection() : ''}
           ${state.activeTab === 'review' ? renderReviewSection() : ''}
+
+          <!-- Home Screen Bottom Overview: সাইটে কী কী আছে ও কীভাবে কাজ করে? -->
+          <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4 border-indigo-500/20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-300/30">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-600/12 text-indigo-600 flex items-center justify-center text-lg font-bold shrink-0">
+                  🧭
+                </div>
+                <div>
+                  <h2 class="font-heading text-base sm:text-lg font-bold">সাইটে কী কী আছে ও কীভাবে কাজ করে?</h2>
+                  <p class="text-xs opacity-75">এক নজরে পুরো সাইটের ফিচার ও অনুশীলনের নিয়মাবলি</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-teal-600/15 text-teal-600 self-start sm:self-auto">
+                হোম গাইড
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="subtle-box rounded-2xl p-3.5 space-y-1.5 border-l-4 border-l-indigo-600">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-heading font-bold text-sm text-indigo-600">📚 কী কী আছে এই সাইটে?</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-card">টপিক • পেজ • মডেল</span>
+                </div>
+                <p class="text-xs opacity-85 leading-relaxed">
+                  ফোকাসের <strong>GK Recent Highlights</strong> বইকে ভিত্তি করে পৃষ্ঠা ২–৩৪-এর পেজ ভিত্তিক সেট, বাংলাদেশ, আন্তর্জাতিক ও খেলাধুলার টপিকভিত্তিক প্রশ্ন, ১৫টি মডেল টেস্ট এবং সাম্প্রতিক আপডেটেড ডাটা রয়েছে।
+                </p>
+              </div>
+
+              <div class="subtle-box rounded-2xl p-3.5 space-y-1.5 border-l-4 border-l-teal-600">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-heading font-bold text-sm text-teal-600">⚡ কীভাবে পরীক্ষা দেয়?</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-card">টাইমড • প্র্যাকটিস</span>
+                </div>
+                <p class="text-xs opacity-85 leading-relaxed">
+                  ওপরে <strong>টাইমড পরীক্ষা</strong> বা <strong>প্র্যাকটিস মোড</strong> বেছে নিয়ে টপিক, পেজ বা মডেল টেস্টে ক্লিক করলেই প্রশ্ন ও অপশন শাফল হয়ে শুরু হয়।
+                </p>
+              </div>
+
+              <div class="subtle-box rounded-2xl p-3.5 space-y-1.5 border-l-4 border-l-rose-600">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-heading font-bold text-sm text-rose-600">🎯 ভুল প্রশ্ন ও স্কোর ট্র্যাকিং</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-card">রিভিশন ব্যাংক</span>
+                </div>
+                <p class="text-xs opacity-85 leading-relaxed">
+                  ভুল করা প্রশ্নগুলো <strong>ভুল ও ইতিহাস</strong> ট্যাবে জমে থাকে, যেখান থেকে আলাদা রিভিশন পরীক্ষা দেওয়া যায় এবং আগের পরীক্ষার ফলাফল দেখা যায়।
+                </p>
+              </div>
+
+              <div class="subtle-box rounded-2xl p-3.5 space-y-1.5 border-l-4 border-l-amber-500">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-heading font-bold text-sm text-amber-600">🎨 থিম, ভাষা ও আপডেট</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-card">EN / বাংলা • লগ</span>
+                </div>
+                <p class="text-xs opacity-85 leading-relaxed">
+                  হেডার থেকে থিম ও <strong>EN / বাংলা</strong> ভাষা বদলানো যায়; আর নিচের ভার্সন লগ বা ইমেইল লিংক থেকে আপডেট ও অসঙ্গতি জানানো যায়।
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
       `;
     }
@@ -2632,4 +2612,4 @@
     }
   </script>
 </body>
-  </html>
+        </html>
