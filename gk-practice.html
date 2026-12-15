@@ -2170,7 +2170,7 @@
                 } else if (sec.slug === 'review' && wrongCount > 0) {
                   lbl = 'ভুল ও ইতিহাস (' + toBn(wrongCount) + ')';
                 }
-                return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" onclick="switchSection('' + sec.slug + '')" class="shrink-0 py-1.5 px-3.5 rounded-xl text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'opacity-80 hover:opacity-100 hover:bg-white/40 dark:hover:bg-slate-700/40') + '">' + lbl + '</button>';
+                return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" onclick="switchSection(\'' + sec.slug + '\')" class="shrink-0 py-1.5 px-3.5 rounded-xl text-xs font-bold transition ' + (active ? 'bg-indigo-600 text-white shadow-xs' : 'opacity-80 hover:opacity-100 hover:bg-white/40 dark:hover:bg-slate-700/40') + '">' + lbl + '</button>';
               }).join('')}
             </div>
           </div>
@@ -3221,4 +3221,4 @@
     }
   </script>
 </body>
-              </html>
+  </html>
