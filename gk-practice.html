@@ -264,28 +264,39 @@
       <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
+          id="theme-toggle-btn"
+          onclick="cycleTheme()"
+          class="notranslate w-9 h-9 rounded-full subtle-box inline-flex items-center justify-center text-base leading-none hover:border-indigo-500 transition"
+          title="আলো থিম"
+          aria-label="থিম পরিবর্তন করুন"
+        >
+          ☀️
+        </button>
+
+        <button
+          type="button"
           id="open-drawer-btn"
           onclick="openUtilityDrawer()"
           class="notranslate inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full subtle-box text-xs font-bold hover:border-indigo-500 transition"
-          title="সাইডবার ড্রয়ার খুলুন (থিম ও ভাষা)"
-          aria-label="সাইডবার ড্রয়ার খুলুন"
+          title="সাইডবার মেনু খুলুন"
+          aria-label="সাইডবার মেনু খুলুন"
         >
           <span>☰</span>
-          <span>মেনু ও থিম</span>
+          <span>মেনু</span>
         </button>
       </div>
     </div>
   </header>
 
   
-  <!-- Slide-over Utility Drawer (থিম ও ভাষা) -->
+  <!-- Slide-over Utility Drawer (ভাষা ও সেকশনসমূহ) -->
   <div id="utility-drawer-backdrop" class="drawer-backdrop" onclick="closeUtilityDrawer()"></div>
-  <aside id="utility-drawer-panel" class="drawer-panel p-4 sm:p-5 justify-between" aria-label="সাইডবার সেটিংস">
-    <div class="space-y-5">
+  <aside id="utility-drawer-panel" class="drawer-panel p-4 sm:p-5 justify-between overflow-y-auto" aria-label="সাইডবার মেনু">
+    <div class="space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-slate-300/30">
         <div>
-          <span class="notranslate text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">SIDEBAR DRAWER</span>
-          <h2 class="font-heading text-base font-bold">থিম ও ভাষা সেটিংস</h2>
+          <span class="notranslate text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">NAVIGATION &amp; LANG</span>
+          <h2 class="font-heading text-base font-bold">মেনু ও ভাষা</h2>
         </div>
         <button
           type="button"
@@ -296,16 +307,16 @@
       </div>
 
       <!-- Language Switcher inside Drawer -->
-      <div class="subtle-box rounded-2xl p-3.5 space-y-2.5">
+      <div class="subtle-box rounded-2xl p-3 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold opacity-80">ভাষা (Language)</span>
-          <span class="notranslate text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600/15 text-indigo-600" id="drawer-lang-badge">বাংলা</span>
+          <span class="notranslate text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-600/15 text-indigo-600" id="drawer-lang-badge">বাংলা</span>
         </div>
         <button
           type="button"
           id="lang-toggle-btn"
           onclick="toggleSiteLanguage()"
-          class="notranslate w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold hover:border-indigo-500 transition"
+          class="notranslate w-full inline-flex items-center justify-between px-3 py-2 rounded-xl surface-card text-xs font-bold hover:border-indigo-500 transition"
           title="এক ক্লিকে ইংরেজি / বাংলা পরিবর্তন করুন"
         >
           <span class="inline-flex items-center gap-2">
@@ -316,32 +327,17 @@
         </button>
       </div>
 
-      <!-- Theme Switcher inside Drawer -->
-      <div class="subtle-box rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold opacity-80">ডিসপ্লে থিম</span>
-          <span id="drawer-theme-name" class="text-[11px] font-bold text-teal-600">আলো থিম</span>
+      <!-- 8 Sections List inside Drawer for New Users -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-bold opacity-80">সব সেকশনসমূহ</span>
+          <span class="text-[10px] font-bold opacity-65">৮টি সেকশন</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="theme-toggle-btn"
-            onclick="cycleTheme()"
-            class="notranslate flex-1 py-2.5 px-3.5 rounded-xl surface-card inline-flex items-center justify-between text-xs font-bold hover:border-indigo-500 transition"
-            title="আলো থিম"
-            aria-label="থিম পরিবর্তন করুন"
-          >
-            <span class="inline-flex items-center gap-2">
-              <span id="theme-toggle-icon" class="text-base leading-none">☀️</span>
-              <span>পরবর্তী থিম</span>
-            </span>
-            <span class="text-[11px] opacity-75">↻</span>
-          </button>
-        </div>
+        <div id="drawer-sections-list" class="space-y-1.5"></div>
       </div>
     </div>
 
-    <div class="pt-3 border-t border-slate-300/25 text-[11px] opacity-70 text-center">
+    <div class="pt-3 mt-4 border-t border-slate-300/25 text-[11px] opacity-70 text-center">
       পাশে সোয়াইপ করে বা বাইরে ট্যাপ করে বন্ধ করুন
     </div>
   </aside>
@@ -1242,11 +1238,8 @@
       }
       const current = THEMES.find(function (t) { return t.id === state.themeId; }) || THEMES[0];
       const btn = document.getElementById('theme-toggle-btn');
-      const iconEl = document.getElementById('theme-toggle-icon');
-      const nameEl = document.getElementById('drawer-theme-name');
-      if (iconEl) iconEl.textContent = current.icon;
-      if (nameEl) nameEl.textContent = current.title;
       if (btn) {
+        btn.textContent = current.icon;
         btn.title = current.title;
         btn.setAttribute('aria-label', current.title);
       }
@@ -2034,8 +2027,32 @@
       }
     }
 
+    function syncDrawerSections() {
+      const box = document.getElementById('drawer-sections-list');
+      if (!box) return;
+      const wrongCount = state.wrongIds.length;
+      box.innerHTML = SECTIONS.map(function (sec, idx) {
+        const active = state.view === 'selection' && state.sectionSlug === sec.slug;
+        let lbl = sec.label;
+        if (sec.slug === 'mix' && state.selectedTopics.length > 0) {
+          lbl = 'মিক্স সেকশন (' + toBn(state.selectedTopics.length) + ')';
+        } else if (sec.slug === 'review' && wrongCount > 0) {
+          lbl = 'ভুল ও ইতিহাস (' + toBn(wrongCount) + ')';
+        }
+        return '<button type="button" onclick="closeUtilityDrawer(); switchSection(\'' + sec.slug + '\');" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-2 border transition ' +
+          (active
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+            : 'surface-card opacity-90 hover:border-indigo-500') +
+          '">' +
+          '<span class="truncate">' + toBn(idx + 1) + '. ' + escapeHtml(lbl) + '</span>' +
+          '<span class="text-[11px] opacity-75">→</span>' +
+          '</button>';
+      }).join('');
+    }
+
     function render() {
       updateTopBackButtonUI();
+      syncDrawerSections();
       const root = document.getElementById('app-root');
       if (!root) return;
       try {
@@ -3066,6 +3083,19 @@
                 ভুল প্রশ্ন ব্যাংক (${toBn(state.wrongIds.length)})
               </button>
             </div>
+
+            <div class="pt-3 border-t border-slate-300/25 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
+              <span class="opacity-85 font-medium">
+                আমাদের দেওয়া কোনো উত্তর বা তথ্য যদি তোমার কাছে ভুল বা অসঙ্গতিপূর্ণ মনে হয়,
+              </span>
+              <a
+                href="mailto:Knock.Mujahid@gmail.com?subject=${encodeURIComponent('GK Practice Answer Dispute: ' + state.examTitle)}"
+                class="inline-flex items-center gap-1 font-bold text-indigo-600 underline decoration-indigo-500/60 hover:opacity-85 transition shrink-0"
+              >
+                <span>✉️</span>
+                <span>তাহলে নির্দ্বিধায় আমাদের জানাও</span>
+              </a>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -3149,20 +3179,7 @@
             }).join('')}
           </div>
 
-          <div class="surface-card rounded-2xl p-4 sm:p-5 text-center space-y-1.5">
-            <p class="text-xs sm:text-sm font-semibold opacity-85">
-              আমাদের দেওয়া কোনো উত্তর বা তথ্য যদি তোমার কাছে ভুল বা অসঙ্গতিপূর্ণ মনে হয়,
-            </p>
-            <div>
-              <a
-                href="mailto:Knock.Mujahid@gmail.com?subject=${encodeURIComponent('GK Practice Answer Dispute: ' + state.examTitle)}"
-                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-indigo-600 underline decoration-indigo-500/60 hover:opacity-85 transition"
-              >
-                <span>✉️</span>
-                <span>তাহলে নির্দ্বিধায় আমাদের জানাও</span>
-              </a>
-            </div>
-          </div>
+
         </div>
       `;
     }
